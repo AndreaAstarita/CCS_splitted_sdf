@@ -1,0 +1,367 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<%
+var formatFileSize = function(size){
+try {
+if(size) {
+var parsedSize = parseFloat(size, 10);
+var mbParsedSize = parsedSize / 1024;
+if (mbParsedSize < 1) {
+return _formatNumber({number: parsedSize}) + ' KB'
+} else {
+return _formatNumber({number: mbParsedSize}) + ' MB'
+}
+}else{
+nlapiLogExecution('ERROR', 'formatFileSize', 'an error occured while reading func parameter, size: ' + size);
+}
+}
+catch (err) {
+nlapiLogExecution('ERROR', 'formatFileSize', 'error parsing size parameter');
+}
+}
+
+_formatNumber = function(params) {
+var number = params.number;         // numero da formattare
+var sepDecimale = params.sepDecimale||',';           // separatore decimale
+var sepMigliaia = params.sepMigliaia||'.';           // separatore delle migliaia
+var decimali = params.decimali||2;             // numero di cifre decimali
+var bArrotonda = params.bArrotonda||true;           // se vale true, il numero viene arrotondato, altrimenti troncato
+
+if (bArrotonda)
+{
+number = arrotondaNumero({
+number: number,
+decimali: decimali
+});
+}
+
+// ----------------------------
+number = '' + safeParseFloat(number);
+// ----------------------------
+var saParti = number.split('.');
+// ----------------------------
+var parteDecimale = '';
+if (saParti.length > 1)
+{
+parteDecimale = saParti[1];
+}
+for (var i = 0; i < decimali; i++)
+{
+parteDecimale += '0';
+}
+parteDecimale = parteDecimale.substr(0, decimali);
+if (parteDecimale.length > 0)
+{
+parteDecimale = sepDecimale + parteDecimale;
+}
+// ----------------------------
+var parteIntera = saParti[0];
+if (sepMigliaia != '')
+{
+var regexp = /(\d+)(\d{3})/;
+while (regexp.test(parteIntera))
+{
+parteIntera = parteIntera.replace(regexp, '$1' + sepMigliaia + '$2');
+}
+}
+// ----------------------------
+return parteIntera + parteDecimale;
+};
+
+var arrotondaNumero = function(params) {
+var number = params.number;
+var decimali = params.decimali||2;
+
+var potenza10 = 1;
+for (var i = 0; i < decimali; i++)
+{
+potenza10 *= 10;
+}
+
+var numberShifted = Math.round(number * potenza10);
+
+return numberShifted / potenza10;
+};
+
+var safeParseFloat = function(numberString) {
+if (numberString == null
+|| typeof(numberString) == 'undefined')
+{
+numberString = '';
+}
+
+var b1stParamIsArray = (typeof numberString == 'object');
+
+var saStrings = numberString;
+var numbers = new Array();
+if (!b1stParamIsArray)
+{
+saStrings = new Array(''+saStrings);
+}
+for (var i = 0; i < saStrings.length; i++)
+{
+var nFloat = parseFloat(''+saStrings[i], 10);
+if (isNaN(nFloat))
+nFloat = 0;
+numbers.push(nFloat);
+}
+
+if (!b1stParamIsArray)
+{
+return numbers[0];
+}
+
+return numbers;
+};
+
+var IL_formatDate = function(datetimestamp){
+var formattedDate = '';
+if(datetimestamp){
+var date = new Date(datetimestamp);
+var day = date.getDate();
+var monthIndex = date.getMonth();
+var year = date.getFullYear();
+var minutes = date.getMinutes();
+var hours = date.getHours();
+formattedDate = (day + '/' + (monthIndex+1) + '/' + year + ' ' + hours + ':' + (minutes > 9 ? minutes : ('0' + minutes))) || '';
+}
+return formattedDate;
+}
+%>
+<script>
+	var IL_formatDate = function(datetimestamp){
+		var formattedDate = '';
+		if(datetimestamp){
+			var date = new Date(datetimestamp);
+			var day = date.getDate();
+			var monthIndex = date.getMonth();
+			var year = date.getFullYear();
+			var minutes = date.getMinutes();
+			var hours = date.getHours();
+			formattedDate = (day + '/' + (monthIndex+1) + '/' + year + ' ' + hours + ':' + (minutes > 9 ? minutes : ('0' + minutes))) || '';
+		}
+		return formattedDate;
+	}
+</script>
+<div style="font-size:10px; width:98%; margin-top:10px" ><div align="left" style="font-size:14px; width: 400px; float: left; color: #255599"><b></b></div><div align="right" style="width: 400px; float: right"></div></div>
+<div style="width:100%; margin-top: 10px;">
+    <table class="table table-bordered table-striped" style="margin-top:20px;"  border="0" cellpadding="2" cellspacing="1">
+        <tr>
+            <th width="1%" nowrap><b>Subsidiary</b></th>
+            <th width="1%" nowrap><b>Definitivo</b></th>
+            <th width="1%" nowrap><b>Ultima pagina</b></th>
+            <th width="1%" nowrap><b>Ultima riga</b></th>
+            <th width="1%" nowrap><b>Debit</b></th>
+            <th width="1%" nowrap><b>Credit</b></th>
+            <th width="1%" nowrap><b>Aggiornato il</b></th>
+            <th><b>PDF Files</b></th>
+            <th><b>PDF Files V2</b></th>
+            <%if (isAdmin){%>
+            <th></th>
+            <%}%>
+        </tr>
+        <%
+        var firstPeriod = SubsidiaryFiscalPeriods[0].custrecord_clu_il_fiscal_period;
+        var lastPeriod = SubsidiaryFiscalPeriods[SubsidiaryFiscalPeriods.length-1].custrecord_clu_il_fiscal_period;
+        var fiscalYearText = fiscalYear;
+        var annualRow = false;
+        _.each(SubsidiaryFiscalPeriods, function(SubsidiaryFiscalPeriod, index){%>
+
+        <%  if(SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period == firstPeriod){
+        var annualFiles = _.filter(pdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period], function(fl, ind){
+        var desc = JSON.parse(fl.description)
+        if(desc.startPeriod == firstPeriod && desc.endPeriod == lastPeriod){
+        annualRow = true;
+        return true;
+        }
+        });
+        var bigDataAnnualFiles = _.filter(bigDataPdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period], function(fl, ind){
+        var desc = JSON.parse(fl.description)
+        if(desc.startPeriod == firstPeriod && desc.endPeriod == lastPeriod){
+        annualRow = true;
+        return true;
+        }
+        });
+        if(annualFiles.length>0){
+        var notAnnualFiles = _.filter(pdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period], function(fl, ind){
+        var desc = JSON.parse(fl.description)
+        if(desc.startPeriod != firstPeriod || desc.endPeriod != lastPeriod){
+        return true;
+        }
+        });
+        pdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period] = notAnnualFiles;
+        }
+
+        if(bigDataAnnualFiles.length>0){
+        var bigDataNotAnnualFiles = _.filter(bigDataPdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period], function(fl, ind){
+        var desc = JSON.parse(fl.description)
+        if(desc.startPeriod != firstPeriod || desc.endPeriod != lastPeriod){
+        return true;
+        }
+        });
+        bigDataPdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period] = bigDataNotAnnualFiles;
+        }
+
+        }
+        %>
+        <%var pdfFiles = pdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period];%>
+        <%var bigDataPdfFiles = bigDataPdfFilesAuto_GrpByStartPeriod[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period];%>
+        <%if(annualRow){%>
+        <%annualRow = false;%>
+        <tr>
+            <td><%=fiscalYearText%></td>
+            <td></td>
+            <td><div align="right"></div></td>
+            <td><div align="right"></div></td>
+            <td><div align="right"></div></td>
+            <td><div align="right"></div></td>
+            <td><div align="right"></div></td>
+            <td><%_.each(annualFiles, function(file){%>
+                <div class="fileDiv">
+                    <table>
+                        <tr>
+                            <td align="center" rowspan="2">
+                                <a href="<%=file.url%>&_xd=T">
+                                    <img class="fileImg" src="<%=pdfIcon%>"/>                                    </a>                                </td>
+                            <td>
+                                <%= formatFileSize(file.documentsize)%></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <script>
+									document.write(IL_formatDate(<%=file.lastRefresh%>))
+                                </script></td>
+                        </tr>
+                    </table>
+                </div>
+                <%});%></td>
+            <td><%if(typeof bigDataFoldersGrpByName[fiscalYearText] != 'undefined'){%>
+                <div class="fileDiv" style="width:auto;">
+                    <table>
+                        <tr>
+                            <td align="center" rowspan="2">
+                                <a href="<%=bigDataFoldersGrpByName[fiscalYearText][0].url%>">
+                                    <img class="fileImg" src="<%=zipIcon%>"/>
+                                </a>
+                            </td>
+                            <td>
+                                <%= formatFileSize(bigDataFoldersGrpByName[fiscalYearText][0].foldersize)%>
+                            </td>
+                            <td style="padding-left:15px;" rowspan="2">
+                                <a target="_blank" href="/app/common/media/mediaitemfolders.nl?folder=<%=bigDataFoldersGrpByName[fiscalYearText][0].internalid%>"><span style="color:#337ab7;">Apri cartella</span></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <%=bigDataFoldersGrpByName[fiscalYearText][0].lastmodifieddate.replace(' am', ''). replace(' pm', '')%>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <%}%></td>
+            <%if (isAdmin){%>
+            <td></td>
+            <%}%>
+        </tr>
+        <%}%>
+        <tr>
+            <td><%=SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text%></td>
+            <td>
+                <div align="center">
+                    <% if (SubsidiaryFiscalPeriod.custrecord_clu_il_definitivo == 'T') { %>
+                    <input name="checkbox" type="checkbox" id="definitive_<%=(index+1)%>" checked <%if(isView){%>disabled<%}%> onClick="manageDefinitive(<%=(index+1)%>,this.checked,<%=SubsidiaryFiscalPeriods.length%>)">
+                    <% } else {%>
+                    <input type="checkbox" name="checkbox" id="definitive_<%=(index+1)%>" <%if(isView){%>disabled<%}%> onClick="manageDefinitive(<%=(index+1)%>,this.checked,<%=SubsidiaryFiscalPeriods.length%>)">
+                    <%}%>
+                    <input name="hiddenField" type="hidden" id="period_<%=(index+1)%>" value="<%=SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period%>">
+                </div>        </td>
+            <td><div align="right"><%=SubsidiaryFiscalPeriod.custrecord_clu_il_final_page_number%></div></td>
+            <td><div align="right"><%=SubsidiaryFiscalPeriod.custrecord_clu_il_final_row_number%></div></td>
+            <td><div align="right"><%=_formatNumber({number: SubsidiaryFiscalPeriod.custrecord_clu_il_final_debit_amount})%></div></td>
+            <td><div align="right"><%=_formatNumber({number:SubsidiaryFiscalPeriod.custrecord_clu_il_final_credit_amount})%></div></td>
+            <td><div align="right"><%if(SubsidiaryFiscalPeriod.custrecord_clu_il_last_refresh){%><script>document.write(IL_formatDate(<%=SubsidiaryFiscalPeriod.custrecord_clu_il_last_refresh%>))</script><%}%></div></td>
+            <td><%_.each(pdfFiles, function(pdfFile, i){%>
+
+                <div class="fileDiv">
+                    <table>
+                        <tr>
+                            <td align="center" rowspan="2">
+                                <a href="<%=pdfFile.url%>&_xd=T"><img class="fileImg" src="<%=pdfIcon%>"/></a>
+                            </td>
+                            <td>
+                                <%= formatFileSize(pdfFile.documentsize)%></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <script>
+									document.write(IL_formatDate(<%=pdfFile.lastRefresh%>))
+                                </script>                                    </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <%});%>
+            </td>
+            <td><%if(typeof bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text] != 'undefined'){%>
+                <%if(bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].numfiles>1){%>
+                <div class="fileDiv" style="width:auto;">
+                    <table>
+                        <tr>
+                            <td align="center" rowspan="2">
+                                <a href="<%=bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].url%>"><img class="fileImg" src="<%=zipIcon%>"/></a>
+                            </td>
+                            <td>
+                                <%=formatFileSize(bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].foldersize)%>
+                            </td>
+                            <td style="padding-left:15px;" rowspan="2">
+                                <a target="_blank" href="/app/common/media/mediaitemfolders.nl?folder=<%=bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].internalid%>"><span style="color:#337ab7;">Apri cartella</span></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <%=bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].lastmodifieddate.replace(' am', ''). replace(' pm', '')%>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <%}else if(bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].numfiles==1){%>
+                    <%_.each(bigDataPdfFiles, function(pdfFile, i){%>
+                        <div class="fileDiv" style="width:auto;">
+                            <table>
+                                <tr>
+                                    <td align="center" rowspan="2">
+                                        <a href="<%=pdfFile.url%>&_xd=T"><img class="fileImg" src="<%=pdfIcon%>"/></a>
+                                    </td>
+                                    <td>
+                                        <%= formatFileSize(pdfFile.documentsize)%>
+                                    </td>
+                                    <td style="padding-left:15px;" rowspan="2">
+                                        <a target="_blank" href="/app/common/media/mediaitemfolders.nl?folder=<%=bigDataFoldersGrpByName[SubsidiaryFiscalPeriod.custrecord_clu_il_fiscal_period_text][0].internalid%>&sortcol=sortname&sortdir=ASC"><span style="color:#337ab7;">Apri cartella</span></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <script>
+                                            document.write(IL_formatDate(<%=pdfFile.lastRefresh%>))
+                                        </script>                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    <%});%>
+                <%}%>
+                <%}%>
+            </td>
+            <%if (isAdmin){%>
+            <td><a style="color: #337ab7; text-decoration: none;" href="<%=SubsidiaryFiscalPeriod.url%>">EDIT</a></td>
+            <%}%>
+        </tr>
+        <%if (SubsidiaryFiscalPeriod.custrecord_clu_il_gl_period_error){%>
+        <tr>
+            <td colspan="9"><div align="left"><%=SubsidiaryFiscalPeriod.custrecord_clu_il_gl_period_error%></div></td>
+            <%if (isAdmin){%>
+            <td>&nbsp;</td>
+            <%}%>
+        </tr>
+        <%}%>
+        <%});%>
+    </table>
+</div>

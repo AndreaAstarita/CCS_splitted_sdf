@@ -1,0 +1,446 @@
+<%if (!generatePdf){%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<%}else{%>
+<!DOCTYPE pdf>
+<pdf>
+    <%}%>
+    <head>
+        <%if (!generatePdf){%>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <%}%>
+        <style>
+            <%if (generatePdf){%>
+            table {
+                font-size: 7px;
+            }
+            <%}%>
+
+        </style>
+    </head>
+    <body>
+    <%if (!generatePdf){%>
+    <table width="1120" border="0" cellspacing="0" cellpadding="10" align="center">
+        <tr>
+            <td><%}%>
+                <% _.each(VendorsMainlines, function(VendorMainlines, VendorID){ %>
+
+                <%if (!generatePdf){%>
+                <div style="padding:5px 5px 0 5px; margin-bottom:4px; border:1px solid #787878;">
+                    <%}%>
+                    <table width="100%" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td style="padding:0;">
+                                <div width="100%" valign="top" nowrap="nowrap" style="padding-left:3px; background-color: #B7D0E6;">
+                                    <p style="font-size:14px"><b><%=VendorMainlines.vendorname%></b></p>
+                                </div>
+
+                                <% _.each(VendorMainlines.mainlines, function(VendorMainlineId, index){ %>
+                                <% var WhtRecord = mainlines[VendorMainlineId]; %>
+                                <% var TransactionId = WhtRecord[0].internalid; %>
+                                <div>
+                                    <table style="margin-top:10px;background-color: #999999;" width="100%" border="0" align="center" cellpadding="2"
+                                           cellspacing="1">
+                                        <tr>
+                                            <td colspan="8" style="background-color: #FFD469;"><b><%=WhtRecord[0].type_text%> - <span><%=WhtRecord[0].trandate%> - <%=WhtRecord[0].tranid%></span></b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td width="20%" style="background-color: #EEEEEE;"><b>Stato: <%=WhtRecord[0].statusref_text%></b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Imponibile</b></td>
+                                            <td width="8%" style="background-color: #EEEEEE;" align="right"><b>IVA</b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Lordo</b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Imponibile R.A.</b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Codice R.A. (%)</b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Importo R.A.</b></td>
+                                            <td width="12%" style="background-color: #EEEEEE;" align="right"><b>Importo ns R.A.</b></td>
+                                        </tr>
+                                        <% if (isDetailed) { %>
+                                        <% _.each(WhtRecord[0].childLines_GrpByTaxCodeId, function(WhtRecordTaxCodeLine){ %>
+                                        <tr>
+                                            <td colspan="5" style="background-color: #FFFFFF;"></td>
+                                            <td style="background-color: #FFFFFF;" align="right"><b><%=WhtRecordTaxCodeLine.wtc_name%></b></td>
+                                            <td style="background-color: #FFFFFF;"></td>
+                                            <td style="background-color: #FFFFFF;"></td>
+                                        </tr>
+                                        <% _.each(WhtRecordTaxCodeLine.childLines, function(WhtRecordLineDetail){ %>
+                                        <tr>
+                                            <td width="20%" style="background-color: #FFFFFF;"></td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=WhtRecordLineDetail.formattedValues.NetAmount%></span>
+                                            </td>
+                                            <td width="8%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=WhtRecordLineDetail.formattedValues.Taxamount%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right"><span><%=WhtRecordLineDetail.formattedValues.GrossAmount%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right"><span><%=WhtRecordLineDetail.formattedValues.witaxbaseamount%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=WhtRecordLineDetail.witaxrate%></span></td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right"><span><%=WhtRecordLineDetail.formattedValues.witaxamount%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #FFFFFF;" align="right"><span><%=WhtRecordLineDetail.formattedValues.NotSubjectAmount%></span>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                        <tr>
+                                            <td width="20%" style="background-color: #E0F7FC;" align="right"><b>Totale
+                                                <%=WhtRecordTaxCodeLine.wtc_name%></b></td>
+                                            <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                                <span><%=WhtRecordTaxCodeLine.totalNetAmount_formatted%></span>
+                                            </td>
+                                            <td width="8%" style="background-color: #E0F7FC;" align="right">
+                                                <span><%=WhtRecordTaxCodeLine.totalTaxamount_formatted%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=WhtRecordTaxCodeLine.totalGrossAmount_formatted%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=WhtRecordTaxCodeLine.totalWitaxbaseamount_formatted%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #E0F7FC;"></td>
+                                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=WhtRecordTaxCodeLine.totalWitaxamount_formatted%></span>
+                                            </td>
+                                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=WhtRecordTaxCodeLine.totalNotSubjectAmount_formatted%></span>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                        <% } %>
+                                        <tr>
+                                            <td width="20%" style="background-color: #DFEEF7;" align="right"><b>Totale <%=WhtRecord[0].tranid%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: #DFEEF7;" align="right">
+                                                <b><%=WhtRecord[0].totalNetAmount_formatted%></b></td>
+                                            <td width="8%" style="background-color: #DFEEF7;" align="right">
+                                                <b><%=WhtRecord[0].totalTaxamount_formatted%></b></td>
+                                            <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=WhtRecord[0].totalGrossAmount_formatted%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: #DFEEF7;" align="right">
+                                                <b><%=WhtRecord[0].totalWitaxbaseamount_formatted%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: #DFEEF7;"></td>
+                                            <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=WhtRecord[0].totalWitaxamount_formatted%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: #DFEEF7;" align="right">
+                                                <b><%=WhtRecord[0].totalNotSubjectAmount_formatted%></b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td width="20%" style="background-color: <%=WhtRecord[0].bgColor%>;" align="right"><b>Importo Pagato</b>
+                                            </td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;"></td>
+                                            <td width="8%" style="background-color: <%=WhtRecord[0].bgColor%>;"></td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;" align="right"><b><%=WhtRecord[0].formattedValues.amountpaid%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;"></td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;"></td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;" align="right"><b><%=RATotals[TransactionId]%></b>
+                                            </td>
+                                            <td width="12%" style="background-color: <%=WhtRecord[0].bgColor%>;"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <%if(index==0){%>
+                            </td>
+                        </tr>
+                    </table>
+                    <%}%>
+                    <% if (showDueDates) { %>
+                    <div>
+                        <table style="margin-top:10px; margin-bottom:10px; background-color: #999999;" width="100%" border="0" align="center"
+                               cellpadding="2" cellspacing="1">
+
+                            <tr>
+                                <td colspan="4" style="background-color: #EEEEEE;"><b>Date scadenza</b></td>
+                            </tr>
+                            <tr>
+                                <td width="25%" style="background-color: #EEEEEE;" align="right"><b>Data</b></td>
+                                <td width="25%" style="background-color: #EEEEEE;" align="right"><b>Importo</b></td>
+                                <td width="25%" style="background-color: #EEEEEE;" align="right"><b>Importo R.A.</b></td>
+                                <td width="25%" style="background-color: #EEEEEE;"><b>Stato</b></td>
+                            </tr>
+                            <% _.each(WhtRecord[0].dueDates, function(dueDate){ %>
+                            <tr>
+                                <td style="background-color: #FFFFFF;" align="right"><span><%=dueDate.custrecord_clu_il12%></span></td>
+                                <td style="background-color: #FFFFFF;" align="right"><span><%=dueDate.custrecord_clu_il13%></span></td>
+                                <td style="background-color: #FFFFFF;" align="right"><span><%=dueDate.custrecord_clu_il_wht_amount%></span>
+                                </td>
+                                <td style="background-color: #FFFFFF;" align="left"><b><%=dueDate.custrecord_clu_il3_5%></b></td>
+                            </tr>
+
+                            <% }); %>
+                            <% if (WhtRecord[0].dueDates.length == 0) {%>
+                            <tr>
+                                <td colspan="4" style="background-color: #FFFFFF;">Nessuna data scadenza</td>
+                            </tr>
+                            <% } %>
+
+                        </table>
+                    </div>
+                    <% } %>
+                    <div>
+                        <table width="100%" border="0" align="center" cellpadding="2" cellspacing="0">
+                            <tr>
+                                <td width="50%" valign="top"><% if (showPayments) { %>
+                                    <table style="margin-bottom:10px; background-color: #999999;" width="100%" border="0" align="center"
+                                           cellpadding="2" cellspacing="1">
+
+                                        <tr>
+                                            <td colspan="3" style="background-color: #EEEEEE;"><b>Pagamenti</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Numero</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Data</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Importo</b></td>
+                                        </tr>
+                                        <% _.each(WhtRecord[0].payments, function(payment){ %>
+                                        <tr>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right"><span><%=payment.tranid%></span>
+                                            </td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=payment.trandate%></span></td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=payment.appliedtolinkamount%></span>
+                                            </td>
+                                        </tr>
+
+                                        <% }); %>
+                                        <% if (WhtRecord[0].payments.length == 0) {%>
+                                        <tr>
+                                            <td colspan="3" style="background-color: #FFFFFF;">Nessun pagamento</td>
+                                        </tr>
+                                        <% } %>
+                                        <tr>
+                                            <td colspan="3" style="background-color: #EEEEEE;"><b>Scritture prima nota</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Numero</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Data</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Importo</b></td>
+                                        </tr>
+                                        <% _.each(WhtRecord[0].journals, function(journal){ %>
+                                        <tr>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=journal.applyingTransaction_tranid%></span>
+                                            </td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right"><span><%=journal.applyingTransaction_trandate%></span>
+                                            </td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=journal.applyinglinkamount%></span>
+                                            </td>
+                                        </tr>
+
+                                        <% }); %>
+                                        <% if (WhtRecord[0].journals.length == 0) {%>
+                                        <tr>
+                                            <td colspan="3" style="background-color: #FFFFFF;">Nessuna prima nota</td>
+                                        </tr>
+                                        <% } %>
+
+                                    </table>
+                                    <% } %>
+                                </td>
+                                <td width="50%" valign="top"><% if (showCredits) { %>
+                                    <table width="100%" border="0" align="center" cellpadding="2" cellspacing="1"
+                                           style="background-color: #999999; margin-bottom:10px">
+
+                                        <tr>
+                                            <td colspan="3" style="background-color: #EEEEEE;"><b>Accrediti</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Id</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Data</b></td>
+                                            <td width="33%" style="background-color: #EEEEEE;" align="right"><b>Importo</b></td>
+                                        </tr>
+                                        <% _.each(WhtRecord[0].credits, function(credit){ %>
+                                        <tr>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right"><span><%=credit.id%></span></td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right"><span><%=credit.trandate%></span>
+                                            </td>
+                                            <td width="33%" style="background-color: #FFFFFF;" align="right">
+                                                <span><%=credit.appliedtolinkamount%></span>
+                                            </td>
+                                        </tr>
+
+                                        <% }); %>
+                                        <% if (WhtRecord[0].credits.length == 0){%>
+                                        <tr>
+                                            <td colspan="3" style="background-color: #FFFFFF;">Nessun accredito</td>
+                                        </tr>
+                                        <% } %>
+
+                                    </table>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <% }); %>
+
+                    <div>
+                        <table width="100%">
+                            <tr style="background-color: #999999;">
+                                <td colspan="2" valign="top" nowrap="nowrap" style="background-color: #B7D0E6;"><b>Totale
+                                    <%=VendorMainlines.vendorname%></b></td>
+                            </tr>
+                        </table>
+                        <table width="100%" border="0" align="center" cellpadding="2" cellspacing="1"
+                               style="margin-top:10px; margin-bottom:2px; background-color: #999999;">
+                            <tr>
+                                <td width="20%" style="background-color: #CFCFCF;"></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Imponibile</b></td>
+                                <td width="8%" style="background-color: #CFCFCF;" align="right"><b>IVA</b></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Lordo</b></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Imponibile R.A.</b></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Codice R.A. (%)</b></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Importo R.A.</b></td>
+                                <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Importo ns R.A.</b></td>
+                            </tr>
+                            <% if (isDetailed) { %>
+                            <% _.each(VendorMainlines.WhtCodesTotals, function(WhtCodeTotals, WTAXCodeId){ %>
+                            <tr>
+                                <td width="20%" style="background-color: #E0F7FC;" align="right"><b>Totale
+                                    <%=TaxCodeDetails[WTAXCodeId].wtc_name%></b></td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalNetAmount_formatted%></span>
+                                </td>
+                                <td width="8%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalTaxamount_formatted%></span>
+                                </td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalGrossAmount_formatted%></span>
+                                </td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalWitaxbaseamount_formatted%></span>
+                                </td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=TaxCodeDetails[WTAXCodeId].witaxrate%></span>
+                                </td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalWitaxamount_formatted%></span>
+                                </td>
+                                <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                    <span><%=WhtCodeTotals.totalNotSubjectAmount_formatted%></span>
+                                </td>
+                            </tr>
+                            <% }); %>
+                            <% } %>
+                            <tr>
+                                <td width="20%" style="background-color: #DFEEF7;" align="right"><b>Totale <%=VendorMainlines.vendorname%></b>
+                                </td>
+                                <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalNetAmount_formatted%></b>
+                                </td>
+                                <td width="8%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalTaxamount_formatted%></b>
+                                </td>
+                                <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalGrossAmount_formatted%></b>
+                                </td>
+                                <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalWitaxbaseamount_formatted%></b>
+                                </td>
+                                <td width="12%" style="background-color: #DFEEF7;"></td>
+                                <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalWitaxamount_formatted%></b>
+                                </td>
+                                <td width="12%" style="background-color: #DFEEF7;" align="right"><b><%=VendorMainlines.VendorTotals.totalNotSubjectAmount_formatted%></b>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #CFE6F3;" align="right"><b>Totale Importo Pagato</b></td>
+                                <td style="background-color: #CFE6F3;"></td>
+                                <td style="background-color: #CFE6F3;"></td>
+                                <td style="background-color: #CFE6F3;" align="right">
+                                    <b><%=VendorMainlines.VendorTotals.amountpaid_formatted%></b></td>
+                                <td style="background-color: #CFE6F3;"></td>
+                                <td style="background-color: #CFE6F3;"></td>
+                                <td style="background-color: #CFE6F3;" align="right"><b><%=RATotalsVendors[VendorID]%></b></td>
+                                <td style="background-color: #CFE6F3;"></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div>
+                        <%if (!generatePdf){%>
+                        <table cellspacing="0" style="height:4px; width:100%;">
+                            <%}else{%>
+                            <table cellspacing="0" style="margin-bottom:10px; width:100%;">
+                                <%}%>
+                                <tr>
+                                    <td height="2" colspan="2" valign="top" nowrap="nowrap" style="margin-top:2px; background-color: #787878;"></td>
+                                </tr>
+                            </table>
+                    </div>
+                    <% if (!generatePdf){%>
+                </div>
+                <%}%>
+                <% }); %>
+
+                <div style="margin-top:20px;">
+                    <table width="100%">
+                        <tr style="background-color: #999999;">
+                            <td colspan="2" valign="top" nowrap="nowrap" style="background-color: #B7D0E6;"><b>Totale</b></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div>
+                    <table width="100%" border="0" align="center" cellpadding="2" cellspacing="1" style="margin-top:10px;background-color: #999999;">
+                        <tr>
+                            <td width="20%" style="background-color: #CFCFCF;"></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Imponibile</b></td>
+                            <td width="8%" style="background-color: #CFCFCF;" align="right"><b>IVA</b></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Lordo</b></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Imponibile R.A.</b></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Codice R.A. (%)</b></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Importo R.A.</b></td>
+                            <td width="12%" style="background-color: #CFCFCF;" align="right"><b>Importo ns R.A.</b></td>
+                        </tr>
+                        <% if (isDetailed) { %>
+                        <% _.each(ReportTotals, function(ReportTotal, WTAXCodeId){ %>
+                        <tr>
+                            <td width="20%" style="background-color: #E0F7FC;" align="right"><b>Totale <%=TaxCodeDetails[WTAXCodeId].wtc_name%></b>
+                            </td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=ReportTotal.totalNetAmount_formatted%></span>
+                            </td>
+                            <td width="8%" style="background-color: #E0F7FC;" align="right"><span><%=ReportTotal.totalTaxamount_formatted%></span>
+                            </td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=ReportTotal.totalGrossAmount_formatted%></span>
+                            </td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                <span><%=ReportTotal.totalWitaxbaseamount_formatted%></span></td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=TaxCodeDetails[WTAXCodeId].witaxrate%></span>
+                            </td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right"><span><%=ReportTotal.totalWitaxamount_formatted%></span>
+                            </td>
+                            <td width="12%" style="background-color: #E0F7FC;" align="right">
+                                <span><%=ReportTotal.totalNotSubjectAmount_formatted%></span></td>
+                        </tr>
+                        <% }); %>
+                        <% } %>
+                        <tr>
+                            <td style="background-color: #CFE6F3;" align="right"><b>Totale</b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalImponibile%></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalIVA%></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalLordo%></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalImponibileRA%></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalImporto%></b></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalImportoNs%></b></td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #CFE6F3;" align="right"><b>Totale Importo Pagato</b></td>
+                            <td style="background-color: #CFE6F3;"></td>
+                            <td style="background-color: #CFE6F3;"></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalamountpaid%></b></td>
+                            <td style="background-color: #CFE6F3;"></td>
+                            <td style="background-color: #CFE6F3;"></td>
+                            <td style="background-color: #CFE6F3;" align="right"><b><%=ReportTotalamountRA%></b></td>
+                            <td style="background-color: #CFE6F3;"></td>
+                        </tr>
+                    </table>
+                </div>
+                <%if (!generatePdf){%>
+            </td>
+        </tr>
+    </table>
+    <% } %>
+    </body>
+    <%if (!generatePdf){%>
+</html>
+<%}else{%></pdf><%}%>

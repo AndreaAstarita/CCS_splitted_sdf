@@ -1,0 +1,60 @@
+{
+    "entity": {
+        "customer__externalid": "FO5446654"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "FO12137",
+    "trandate": "20/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 67
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "424415"
+    },
+    "memo": "COSTA FORTUNA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 35
+            },
+            "rate": 57.98,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 34
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "424415"
+            },
+            "location": {
+                "location__externalid": 67
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 67043
+            },
+            "custcol_ccs_booking": "28838343",
+            "custcol_ccs_data_commissioni": "20/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 0.9996,
+            "custcol_ccs_orig_currency": "USD"
+        }
+    ]
+}

@@ -1,0 +1,335 @@
+
+<%
+var formatNumberForScreen = function(value){
+
+var rounded = '0.00';
+if (value){
+rounded = Math.round(value*100)/100;
+
+if (!isNaN(rounded)){
+rounded = rounded.toFixed(2)
+}
+}
+
+if (rounded == 0){
+return '0.00'
+}
+
+return rounded;
+}
+%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+</head>
+<body>
+<table width="100%" border="0" cellspacing="0" cellpadding="10" align="center">
+    <tr>
+        <td>
+            <table width="100%">
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #B7D0E6; padding: 10px;font-size: 16px;"><b><%=debugAction%></b></td>
+                </tr>
+            </table>
+            <% if (action=='Extract') { %>
+            <table width="100%">
+
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px; font-size: 12px;"><b>Numero percipienti per questa comunicazione:</b> <%=TotalePercipientiDaProcessare%></td>
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;font-size: 12px;"><b>Numero percipienti visualizzato:</b> <%=TotalePercipientiCheProcesseremo%></td>
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;font-size: 12px;"><b>Numero CU con dati inizializzati:</b> <%=TotalPercipientiRecordExist%></td>
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;font-size: 12px;"><b>Numero CU con dati aggiornati e definitivi:</b> <%=TotalPercipientiRecordExistDefinitive%></td>
+                </tr>
+
+            </table>
+            <% } %>
+            <% if (action=='Extract') { %>
+            <table width="100%">
+
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;font-size: 12px;"><b>Numero transazioni per questa comunicazione:</b> <%=TotaleTransazioniDaProcessare%></td>
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;font-size: 12px;"><b>Numero transazioni visualizzato: </b><%=TotaleTransazioniCheProcesseremo%></td>
+                </tr>
+
+            </table>
+            <% } %>
+
+            <% if (MissingBills.length > 0) { %>
+            <table width="100%">
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #B7D0E6; padding: 10px;"><b>Fatture con errori (hanno un pagamento o una ritenuta calcolata ma non possono essere estratte)</b></td>
+                </tr>
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #B7D0E6; padding: 10px;">I due casi più comuni di errori sono: </br>- il fornitore è stato reso inactive</br>- una vendor bill del fornitore ha il flag [IL] WHT REGIME DEI MINIMI "checked" ma nessuna linea con APPLY WH TAX "checked"</td>
+                </tr>
+                <% _.each(MissingBills, function(MissingBill) { %>
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #d3e8f9; padding: 10px;"><a href="<%=MissingBill.LinkForViewBill%>"><%=MissingBill.WhtBillPaidThisYearIDs%></a> </td>
+                </tr>
+                <% }); %>
+
+            </table>
+            <% } %>
+
+            <% if (CanPressButtons) { %>
+            <input id="CanPressButtons" type="hidden" value='T'>
+            <% } else { %>
+            <input id="CanPressButtons" type="hidden" value='F'>
+            <% } %>
+
+            <table width="100%">
+                <% if (typeof status != 'undefined') { %>
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #B7D0E6; padding: 10px; font-size: 12px;"><b><%=status%></b></td>
+                </tr>
+                <% } %>
+                <% if (typeof StatusFileJSON != 'undefined') { %>
+                <input id="InizializzaStatus" type="hidden" value='<%=StatusFileJSON%>'>
+                <input id="NumberOfVendorsToUpdate" type="hidden" value='<%=NumberOfVendorsToUpdate%>'>
+                <tr style="background-color: #999999;">
+                    <td valign="top" nowrap="nowrap" style="background-color: #B7D0E6; padding: 10px;"><span id="InizializzaStatusTabelContainer"></span></td>
+                </tr>
+                <% } %>
+            </table>
+        </td>
+    </tr>
+</table>
+<% if (Percipienti.length > 0) { %>
+<table width="1120" border="0" cellspacing="0" cellpadding="10" align="center">
+    <tr>
+        <td>
+            <div style="margin-top:20px;">
+                <table width="100%">
+                    <% var colspanProspettoPercipiente = 9; %>
+                    <% if (!showDetails) { %>
+                    <tr style="background-color: #ffffff;height: 6px;">
+                        <td colspan="<%=colspanProspettoPercipiente%>"></td>
+                    </tr>
+                    <tr style="background-color: #999999;">
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Inizializzato (si/no)</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Definitivo (si/no)</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Fornitore</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Tipologia Reddituale</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62;padding: 10px"><b>Amm. lordo corrisposto (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Codice CU</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62;padding: 10px"><b>Altre somme non sogg. a ritenuta (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62;padding: 10px"><b>Imponibile (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62;padding: 10px"><b>Ritenute a titolo acconto (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62;padding: 10px"><b>Spese Rimborsate</b></td>
+                    </tr>
+                    <%}%>
+                    <% _.each(Percipienti, function(Percipiente) { %> <!-- ciclo percipienti -->
+                    <% if (showDetails) { %>
+                    <tr style="background-color: #ffffff;height: 16px;">
+                        <td colspan="<%=colspanProspettoPercipiente%>"></td>
+                    </tr>
+                    <tr style="background-color: #999999;">
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Inizializzato (si/no)</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Definitivo (si/no)</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Fornitore</b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #56bb62;padding: 10px"><b>Tipologia Reddituale</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62; padding: 10px"><b>Amm. lordo corrisposto (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62; padding: 10px"><b>Altre somme non sogg. a ritenuta (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62; padding: 10px"><b>Imponibile (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62; padding: 10px"><b>Ritenute a titolo acconto (in CU)</b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #56bb62; padding: 10px"><b>Spese Rimborsate</b></td>
+                    </tr>
+                    <%}%>
+                    <tr style="background-color: #999999;">
+                        <!-- <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1;"><b><input type="hidden" id="fornitoriDatiDefinitivi" value="<%=Percipiente.idFornitore%>" checked></td> -->
+                        <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=Percipiente.inizializzato%></b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=Percipiente.datidefinitivi%></b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1; font-size: 14px;padding: 10px"><b><%=Percipiente.fornitore%> <% if (Percipiente.vendor_companyname!=Percipiente.fornitore)  { %><%=Percipiente.vendor_companyname%><%}%></b></td>
+                        <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=Percipiente.tipologiaReddituale%></b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=formatNumberForScreen(Percipiente.AmmontareLordoCorrisposto)%></b></td>
+                        <% if (!showDetails) { %>
+                        <td valign="top" nowrap="nowrap" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b>
+                            <%if(Percipiente.AltreSommeNonSoggetteARitenuta > 0){%>
+                            <%if(Percipiente.codice==""){%>
+                            21
+                            <%}else{%>
+                            <%=Percipiente.codice%>
+                            <%}%>
+                            <%}%>
+                        </b></td>
+                        <%}%>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=formatNumberForScreen(Percipiente.AltreSommeNonSoggetteARitenuta)%></b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=formatNumberForScreen(Percipiente.Imponibile)%></b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=formatNumberForScreen(Percipiente.RitenuteATitoloAcconto)%></b></td>
+                        <td valign="top" nowrap="nowrap" align="right" style="background-color: #d3dcf1; font-size: 12px;padding: 10px"><b><%=formatNumberForScreen(Percipiente.SpeseRimborsate)%></b></td>
+                    </tr>
+                    <% if (showDetails) { %> <!-- condizione per mostrare tutte le transazioni del percipienti  -->
+                    <tr style="background-color: #999999;">
+                        <td valign="top" colspan="<%=colspanProspettoPercipiente%>" nowrap="nowrap" style="background-color: #B7D0E6;">
+
+                            <table width="100%">
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Data</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Numero</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Linea</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="width: 5px; background-color: #89c992;"><b></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto (in CU)</b></td>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>Internalid</b></td><% }%>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>WHT Rate</b></td><% }%>
+                                </tr>
+                                <% var colspanDetails = 12; if (debugMode){ colspanDetails = 14}; %>
+                                <% var currentId = ''; %>
+                                <% var lastId = ''; %>
+                                <% _.each(Percipiente.transactions_lines, function(transaction) { %> <!-- ciclo transazioni del percipiente  -->
+                                <% currentId = transaction.internalid; %>
+                                <% if (lastId && lastId != currentId) { %>
+                                <tr style="background-color: #999999;">
+                                    <td colspan="<%=colspanDetails%>" valign="top" nowrap="nowrap" style="background-color: #e6ecf3;">
+                                        <table width="100%" cellpadding="0">
+                                            <tr style="background-color: #999999;">
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Codice CU - Altre Somme non Sogg. a R.A.</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo totale da pagare</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo pagato in questo anno</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo pagato ritenute in questo anno</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>% dichiarata in questo anno</b></td>
+                                            </tr>
+                                            <tr style="background-color: #999999;">
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b>
+                                                    <%if(Percipiente.AltreSommeNonSoggetteARitenuta > 0){%>
+                                                    <%if(Percipiente.codice==""){%>
+                                                    21
+                                                    <%}else{%>
+                                                    <%=Percipiente.codice%>
+                                                    <%}%>
+                                                    <%}%>
+                                                </b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotaleDaPagare)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotalePagato)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotaleRitenutaPagata)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].PercDichiarata)%> %</b></td>
+                                            </tr>
+                                        </table>   </b></td>
+                                </tr>
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Data</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Numero</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Linea</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="width: 5px; background-color: #89c992;"><b></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto (in CU)</b></td>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>Internalid</b></td><% }%>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>WHT Rate</b></td><% }%>
+                                </tr>
+                                <% }%>
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.date%></b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.number%></b></td>
+                                    <td valign="top" align="right" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.lineNumber%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AmmontareLordoCorrisposto)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AltreSommeNonSoggetteARitenuta)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.Imponibile)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.RitenuteATitoloAcconto)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="width: 10px; background-color: #b7d0e6;"><b></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AmmontareLordoCorrispostoView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AltreSommeNonSoggetteARitenutaView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.ImponibileView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.RitenuteATitoloAccontoView)%></b></td>
+                                    <% if (debugMode) {%><td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.internalid%></b></td><% }%>
+                                    <% if (debugMode) {%><td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.witaxrate%></b></td><% }%>
+                                </tr>
+                                <% lastId = transaction.internalid; %>
+                                <% }); %> <!-- fine ciclo transazioni del percipiente  -->
+                                <tr style="background-color: #999999;">
+                                    <td colspan="<%=colspanDetails%>" valign="top" nowrap="nowrap" style="background-color: #e6ecf3;">
+                                        <table width="100%" cellpadding="0">
+                                            <tr style="background-color: #999999;">
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Codice CU - Altre Somme non Sogg. a R.A.</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo totale da pagare</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo pagato in questo anno</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>Importo pagato ritenute in questo anno</b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" style="background-color: #9ea5ac;"><b>% dichiarata in questo anno</b></td>
+                                            </tr>
+                                            <tr style="background-color: #999999;">
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0; border-right:"><b>
+                                                    <%if(Percipiente.AltreSommeNonSoggetteARitenuta > 0){%>
+                                                    <%if(Percipiente.codice==""){%>
+                                                    21
+                                                    <%}else{%>
+                                                    <%=Percipiente.codice%>
+                                                    <%}%>
+                                                    <%}%>
+                                                </b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotaleDaPagare)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotalePagato)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].TotaleRitenutaPagata)%></b></td>
+                                                <td width="20%" valign="top" nowrap="nowrap" align="left" style="background-color: #c2c9d0;"><b><%=formatNumberForScreen(Percipiente.transactions_mainlines_data[lastId].PercDichiarata)%> %</b></td>
+                                            </tr>
+                                        </table>   </b></td>
+                                </tr>
+                                <% if (Percipiente.Excl_transactions_lines.length > 0) { %>
+
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" colspan="<%=colspanDetails%>" nowrap="nowrap" style="background-color: #f0acac;"><b>Linee escluse (importo negativo)</b></td>
+                                </tr>
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Data</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Numero</b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #89c992;"><b>Linea</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="width: 5px; background-color: #89c992;"><b></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Amm. lordo corrisposto (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Altre somme non sogg. a ritenuta (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Imponibile (in CU)</b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #89c992;"><b>Ritenute a titolo acconto (in CU)</b></td>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>Internalid</b></td><% }%>
+                                    <% if (debugMode) {%><td valign="top" align="right" nowrap="nowrap" style="background-color: #89c992;"><b>WHT Rate</b></td><% }%>
+                                </tr>
+                                <% _.each(Percipiente.Excl_transactions_lines, function(transaction) { %>
+                                <tr style="background-color: #999999;">
+                                    <td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.date%></b></td>
+                                    <td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.number%></b></td>
+                                    <td valign="top" align="right" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.lineNumber%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AmmontareLordoCorrisposto)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AltreSommeNonSoggetteARitenuta)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.Imponibile)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.RitenuteATitoloAcconto)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="width: 10px; background-color: #b7d0e6;"><b></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AmmontareLordoCorrispostoView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.AltreSommeNonSoggetteARitenutaView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.ImponibileView)%></b></td>
+                                    <td valign="top" nowrap="nowrap" align="right" style="background-color: #e6ecf3;"><b><%=formatNumberForScreen(transaction.RitenuteATitoloAccontoView)%></b></td>
+                                    <% if (debugMode) {%><td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.internalid%></b></td><% }%>
+                                    <% if (debugMode) {%><td valign="top" nowrap="nowrap" style="background-color: #e6ecf3;"><b><%=transaction.witaxrate%></b></td><% }%>
+                                </tr>
+                                <% }); %><% } %>
+                            </table>
+
+                        </td>
+                    </tr>
+                    <% } %> <!-- fine IF mostra dettagli -->
+                    <% }); %> <!-- fine ciclo percipienti -->
+                </table>
+            </div>
+        </td>
+    </tr>
+</table>
+<% }%>
+</body>
+
+</html>
+<div style="width: 800px"><% if (debugModeTemplate) {%>
+    <%=JSON.stringify(debugData)%>
+    <% }%></div>

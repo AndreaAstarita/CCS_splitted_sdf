@@ -1,0 +1,3 @@
+Script disabilitati per creare la credit memo:
+[IL] Manage Numbering Process
+[CCS] Create JE Invoice Reversed - > ccs_ue_create_je_for_invoice_savedsearch

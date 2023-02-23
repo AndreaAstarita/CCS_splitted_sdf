@@ -1,0 +1,274 @@
+<pdf>
+    <head>
+        <macrolist>
+            <macro id="nlheader">
+                <div style=" width:100%; height:75%">
+                    <div style=" width:45%; height:100%; position: absolute;">
+                        <div style="width:100%; height:50%; position: absolute; padding: 10%;">
+                            <%if(logo){%><img src="<%=logo%>"/><%}%>
+                        </div>
+                        <div style=" width:100%; height:50%; position: absolute; top: 50%; font-size:10px;">
+                            <br/>
+                            <%=subsidiaryName%> <br/>
+                            <%=subsAddressObj.address1%> <%=subsAddressObj.zip%> <%=subsAddressObj.city%>
+                            <%=subsAddressObj.state%>
+                            <%=subsAddressObj.country%><br/>
+                            Tel: <%=subsidiaryPhoneN%> Fax: <%=subsidiaryFax%><br/>P.I/VAT:<%=subsidiaryVatRegN%>
+                            CF: <%=subsidiaryFC%><br/> Mail: <%=subsidiaryEmail%><br/>
+                            REA: <%=subsidiaryReaCode%>
+                            Soc: <%=subsidiarySharedAmount%>
+                        </div>
+                    </div>
+                    <div style=" width:55%; height:100%; position: absolute; left: 45%;">
+                        <div overflow="hidden" style="font-size:12px;  width:100%; height:50%; position: absolute; z-index: -1;  margin-left:45px;">
+                            <p style="font-size:20px; margin-top: 50px"><strong><%=documentTitle%></strong></p>
+                        </div>
+                        <div style=" width:100%; height:50%; position: absolute; top: 50%; margin-left:45px; background-color:#fff; font-size:10px;">
+                            <br/>
+                            <%=subsidiaryName%> <br/>
+                            <%=subsAddressObj.address1%> <%=subsAddressObj.zip%> <%=subsAddressObj.city%>
+                            <%=subsAddressObj.state%>
+                            <%=subsAddressObj.country%><br/>
+                            Tel: <%=subsidiaryPhoneN%> Fax: <%=subsidiaryFax%><br/>P.I/VAT:<%=subsidiaryVatRegN%>
+                            CF: <%=subsidiaryFC%><br/> Mail: <%=subsidiaryEmail%><br/>
+                            REA: <%=subsidiaryReaCode%>
+                            Soc: <%=subsidiarySharedAmount%>
+                        </div>
+                    </div>
+                </div>
+                <table style="width: 100%; padding-top:10px;">
+                    <tr>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px; "><%=tranid%></td>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px; "><%=trandate%></td>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px; "><%=refNumber%></td>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px; "><%=refDate%></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top:3px;" class="label">N.Documento</td>
+                        <td style="padding-top:3px;" class="label">Data Documento</td>
+                        <td style="padding-top:3px;" class="label">N° Ft. Fornitore</td>
+                        <td style="padding-top:3px;" class="label">Data Ft. Fornitore</td>
+
+                    </tr>
+                    <tr>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=entityName%></td>
+                        <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=entityVatRegN%></td>
+                        <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px;">
+                            <%=billAddressObj.billaddr1%> <%=billAddressObj.billcity%> <%=billAddressObj.billzip%> <%=billAddressObj.billstate%> <%=billAddressObj.billcountry%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top:3px;" class="label">Fornitore</td>
+                        <td style="padding-top:3px;" class="label">P. IVA</td>
+                        <td colspan="2" style="padding-top:3px;" class="label">Indirizzo</td>
+                    </tr>
+                </table>
+            </macro>
+            <macro id="nlfooter">
+                <p style="width:100%; font-size: 10px;">Autofatturazione ai sensi dell’art. 21 comma 6-ter DPR 633/72</p>
+                <p align="right" style="width:100%; font-size:9px;">
+                    Page.<pagenumber/>/<totalpages/>
+                </p>
+            </macro>s
+        </macrolist>
+        <style type="text/css">table {
+            font-size: 9pt;
+            table-layout: fixed;
+        }
+        img {
+            max-width: 100%;
+            height: 100%;
+        }
+        body {
+            margin-top: -45px;
+        }
+
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+
+        td {
+            padding: 4px 6px;
+        }
+
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+
+        table.header td {
+            padding: 0;
+            font-size: 10pt;
+        }
+
+        table.footer td {
+            padding: 0;
+            font-size: 8pt;
+        }
+
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+
+        table.body td {
+            padding-top: 2px;
+        }
+
+        table.total {
+            page-break-inside: avoid;
+        }
+
+        tr.totalrow {
+            background-color: #e3e3e3;
+            line-height: 200%;
+        }
+
+        td.totalboxtop {
+            font-size: 12pt;
+            background-color: #e3e3e3;
+        }
+
+        td.addressheader {
+            font-size: 8pt;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+
+        td.address {
+            padding-top: 0;
+        }
+
+        td.totalboxmid {
+            font-size: 28pt;
+            padding-top: 20px;
+            background-color: #e3e3e3;
+        }
+
+        td.totalboxbot {
+            background-color: #e3e3e3;
+            font-weight: bold;
+        }
+
+        span.title {
+            font-size: 28pt;
+        }
+
+        span.number {
+            font-size: 16pt;
+        }
+
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+
+        .label {
+            font-size: 10px;
+            color: gray;
+            font-weight: bold;
+            font-weight: bold;
+        }
+
+        * {
+            font-family: sans-serif;
+        }
+        </style>
+    </head>
+    <body header="nlheader" header-height="40%" footer="nlfooter" footer-height="10%" padding="0.5in 0.5in 0.5in 0.5in"
+          size="A4">
+    <hr/>
+
+
+    <table class="itemtable" style="width: 100%; margin-top: 10px;">
+        <thead>
+        <tr>
+            <td style="border-bottom: solid gray 1px; width: 25%;" class="label"><strong>Articolo</strong></td>
+            <td style="border-bottom: solid gray 1px; width: 45%;" class="label"><strong>Descrizione</strong></td>
+            <td style="border-bottom: solid gray 1px; width: 5%;" class="label"><strong>Qt.à</strong></td>
+            <td style="border-bottom: solid gray 1px; width: 25%;" class="label"><strong>Codice Iva</strong></td>
+        </tr>
+        </thead>
+        <%for(item in sublists.items){%>
+        <%var currentItem = sublists.items[item] %>
+        <tr>
+            <td style="border-right: solid gray 1px; font-size: 10px; width: 25%;"><%=currentItem.item_text%></td>
+            <td style="border-right: solid gray 1px; font-size: 10px; width: 45%;"><%=currentItem.description%></td>
+            <td align="right" style="border-right: solid gray 1px; font-size: 10px; width: 5%;"><%=currentItem.quantity%></td>
+            <td style="font-size: 10px; width: 25%;"><%=currentItem.formattedTaxcode_text%></td>
+        </tr>
+        <%}%>
+        <%for(expense in sublists.expenses){%>
+        <%var currentExpense = sublists.expenses[expense] %>
+        <tr>
+            <td style="border-right: solid gray 1px; font-size: 10px; width: 25%;"><%=currentExpense.account_text%></td>
+            <td style="border-right: solid gray 1px; font-size: 10px; width: 45%;"><%=currentExpense.memo%></td>
+            <td align="right" style="border-right: solid gray 1px; font-size: 10px; width: 5%;"><%=currentExpense.quantity%></td>
+            <td style="font-size: 10px; width: 15%; white-space: nowrap;"><%=currentExpense.formattedTaxcode_text%></td>
+        </tr>
+        <%}%>
+    </table>
+
+    <hr/>
+    <table class="total" style="width: 100%; margin-top: 0px;"><tr>
+        <td  colspan="6" >
+            <table>
+                <tr>
+                    <td style="border-bottom: solid gray 1px;" class="label">Codice Iva</td>
+                    <td style="border-bottom: solid gray 1px;" class="label">Descrizione</td>
+                    <td style="border-bottom: solid gray 1px;" class="label">Aliquota</td>
+                    <td style="border-bottom: solid gray 1px;" class="label">Imposta</td>
+                    <td style="border-bottom: solid gray 1px;" class="label">Imponibile</td>
+                </tr>
+                <%for(taxItem in taxSummaryDetails){%>
+                <%var currentTaxItem = taxSummaryDetails[taxItem] %>
+                <tr>
+                    <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=currentTaxItem.name%></td>
+                    <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=currentTaxItem.description%></td>
+                    <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=currentTaxItem.rate%>%</td>
+                    <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=currentTaxItem.amount%> €</td>
+                    <td style="border-bottom: solid gray 1px; font-size: 10px;"><%=currentTaxItem.baseAmount%> €</td>
+                </tr>
+                <%}%>
+            </table>
+        </td>
+        <td ></td>
+        <td ></td>
+        <td colspan="2" align="right">
+            <table>
+                <tr>
+                    <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px; color: gray; ">Imponibile</td>
+                    <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px; " align="right">   <%=baseAmount%> €</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px; color: gray; " >Imposta</td>
+                    <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px; " align="right">   <%=amount%> €</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="border-bottom: solid gray 1px;" class="label" > Totale</td>
+                    <td colspan="2" style="border-bottom: solid gray 1px; font-size: 10px; " align="right">   <%=total%> €</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    </body>
+</pdf>

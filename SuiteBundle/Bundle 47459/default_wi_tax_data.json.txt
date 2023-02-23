@@ -1,0 +1,1216 @@
+[
+    {
+        "country":"PH",
+        "state":"",
+        "lookup":true,
+        "autoapply":true,
+        "onpurcs":true,
+        "notonpurcorders":true,
+        "purctaxpoint":"onaccrual",
+        "purcappliesto":"lines",
+        "onsales":true,
+        "notonsaleorders":true,
+        "saletaxpoint":"onpayment",
+        "saleappliesto":"lines",
+        "wiTaxTypes":[
+            {
+                "name":"WE_PH",
+                "description":"Expanded creditable withholding tax",
+                "witaxbase":"amount",
+                "includediscounts":false,
+                "wiTaxCodes":[
+                    {
+                        "name":"WC010",
+                        "description":"Professionals/ talent fees paid to juridical persons - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC011",
+                        "description":"Professionals/ talent fees paid to juridical persons - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC050",
+                        "description":"Management and technical consultants paid to juridical person - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC051",
+                        "description":"Management and technical consultants paid to juridical person - If the currents year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC100",
+                        "description":"Rentals- real/personal properties, poles, satellites and transmission facilities, billiboards - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC110",
+                        "description":"Cinematographic film rentals - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC120",
+                        "description":"Income payments to prime contractors/sub-contractors - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC140",
+                        "description":"Gross commission or service fees of custom, insurance, stock, real estate, immigration and commercial brokers and fees of agents of professional entertainers - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC156",
+                        "description":"Payments made by credit card companies - Corporate",
+                        "rate":0.5,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC157",
+                        "description":"Income payments made by the government to its local/resident suppliers of services - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC158",
+                        "description":"Income payments made by top 20,000 private corporations to their local/resident suppliers of goods - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC160",
+                        "description":"Income payments made by top 20,000 private corporations to their local/resident suppliers of services - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC515",
+                        "description":"Commission, rebates, discounts and other similar considerations paid/granted to independent and exclusive distributors, medical/technical and sales representatives and marketing agents and sub-agents of multi-level marketing companies - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC535",
+                        "description":"Payments made by pre-need companies to funeral parlors - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC540",
+                        "description":"Tolling fee paid to refineries - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC610",
+                        "description":"Income payments made to suppliers of Agricultural products - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC630",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC632",
+                        "description":"Income payments on purchases of gold by Bangko Sentral ng Pilipinas (BSP) from gold miners/suppliers inder PD 1899, as amended by RA No. 7076 - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC640",
+                        "description":"Income payments made by the government to its local/resident suppliers of goods - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC650",
+                        "description":"On gross amount of refund given by Meralco to customers with active contracts as classified by Meralco - Corporate",
+                        "rate":25.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC651",
+                        "description":"On gross amount of refund given by Meralco to customers with terminated contracts as classified by Meralco - Corporate",
+                        "rate":32.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC660",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC661",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC662",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC663",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Corporate",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC680",
+                        "description":"Income payments made by political parties and candidates of local and national elections of all their purchase of goods and services as campaign expenditures, and income payments made by individuals or juridical persons for their purchases of goods and services intended to be given as campaign contribution to political parties and candidates - Corporation",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WC690",
+                        "description":"Income payments subject to Withholding Tax received by Real Estate Investment Trust (REIT)",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI010",
+                        "description":"Professionals (lawyers, CPAs, engineers, etc.), talent fees paid to individuals - If the current year's gross income is P720,000 and below.",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI011",
+                        "description":"Professionals (lawyers, CPAs, engineers, etc.), talent fees paid to individuals - If the current year's gross income exceeds P720,000.",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI020",
+                        "description":"Professional entertainers, such as, but not limited to, actors and actresses, singers, lyricist, composers, emcees - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI021",
+                        "description":"Professional entertainers, such as, but not limited to, actors and actresses, singers, lyricist, composers, emcees - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI030",
+                        "description":"Professional athletes, including basketball players, pelotaris and jockeys - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI031",
+                        "description":"Professional athletes including basketball players, pelotaris and jockeys - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI040",
+                        "description":"Movie, stage, radio, television and musical directors - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI041",
+                        "description":"Movie, stage, radio, television and musical directors - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI050",
+                        "description":"Management and technical consultants paid to individuals. If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI051",
+                        "description":"Management and technical consultants paid to individuals - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI060",
+                        "description":"Business and bookkeeping agents and agencies - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI061",
+                        "description":"Business and bookkeeping agents and agencies - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI070",
+                        "description":"Insurance agents and insurance adjusters - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI071",
+                        "description":"Insurance agents and insurance adjusters - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI080",
+                        "description":"Other recipients of talent fees - If the current year's gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI081",
+                        "description":"Other recipients of talent fees - If the current year's gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI090",
+                        "description":"Fees of directors who are not employees of the company - If the current year’s gross income is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI091",
+                        "description":"Fees of directors who are not employees of the company - If the current year’s gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI100",
+                        "description":"Rentals- real/personal properties, poles, satellites and transmission facilities, billboards - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI110",
+                        "description":"Cinematographic film rentals - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI120",
+                        "description":"Income payments to prime contractors/sub-contractors - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI130",
+                        "description":"Income distribution to beneficiaries of estates and trusts",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI140",
+                        "description":"Gross commission or service fees of custom, insurance, stock, real estate, immigration and commercial brokers and fees of agents of professional entertainers - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI150",
+                        "description":"Payments for medical/dental/veterinary services thru Hospitals/ Clinics/Health Maintenance Organizations, including direct payments to service providers - If the current year's income payments for the medical/dental/veterinary services exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI151",
+                        "description":"Payments for medical/dental/veterinary services thru Hospitals/ Clinics/Health Maintenance Organizations, including direct payments to service providers - If the current year's income payments for the medical/dental/veterinary services is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI152",
+                        "description":"Payment by the general professional partnerships GPP) to its partners - If the current year's income payments to the partners is P720,000 and below",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI153",
+                        "description":"Payment by the general professional partnerships GPP) to its partners - If the current year's income payments to the partners exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI156",
+                        "description":"Payments made by credit card companies - Individual",
+                        "rate":0.5,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI157",
+                        "description":"Income payments made by the government to its local/resident suppliers of service - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI158",
+                        "description":"Income payments made by top 20,000 private corporations to their local/resident suppliers of goods - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI159",
+                        "description":"Additional payments to government personnel from importers, shipping and airline companies or their agents for overtime services",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI160",
+                        "description":"Income payments made by top 20,000 private corporations to their local/resident suppliers of services - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI515",
+                        "description":"Commission, rebates, discounts and other similar considerations paid/granted to independent and exclusive distributors, medical/technical and sales representatives and marketing agents and sub-agents of multi-level marketing companies - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI530",
+                        "description":"Gross payments to embalmers by funeral parlors",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI535",
+                        "description":"Payments made by pre-need companies to funeral parlors - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI540",
+                        "description":"Tolling fee paid to refineries - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI610",
+                        "description":"Income payments made to suppliers of Agricultural products - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI630",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI632",
+                        "description":"Income payments on purchases of gold by Bangko Sentral ng Pilipinas (BSP) from gold miners/suppliers under PD 1899, as amended by RA No. 7076- Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI640",
+                        "description":"Income payments made by the government to its local/resident suppliers of goods - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI650",
+                        "description":"On gross amount of refund given by Meralco to customers with active contracts as classified by Meralco - Individual",
+                        "rate":25.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI651",
+                        "description":"On gross amount of refund given by Meralco to customers with terminated contracts as classified by Meralco - Individual",
+                        "rate":32.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI660",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI661",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI662",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI663",
+                        "description":"Withholding on gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billing - Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Individual",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI680",
+                        "description":"Income payments made by political parties and candidates of local and national elections of all their purchase of goods and services as campaign expenditures, and income payments made by individuals or juridical persons for their purchases of goods and services intended to be given as campaign contribution to political parties and candidates - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "validuntil":"12/31/2017"
+                    },
+                    {
+                        "name":"WI139-2018",
+                        "description":"Gross commissions or service fees of customs, insurance, stock, immigration and commercial brokers, fees of agents of professional entertainers and real estate service practitioners (RESPs), (i.e. real estate consultants, real estate appraisers and real estate brokers) if gross income for the current year did not exceed P3M - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC139-2018",
+                        "description":"Gross commissions or service fees of customs, insurance, stock, immigration and commercial brokers, fees of agents of professional entertainers and real estate service practitioners (RESPs), (i.e. real estate consultants, real estate appraisers and real estate brokers) if gross income for the current year did not exceed P720,000 - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC151-2018",
+                        "description":"Professional fees paid to medical practitioners (includes doctors of medicine, doctors of veterinary science & dentists) by hospitals & clinics or paid directly by Health Maintenance Organizations (HMOs) and/or similar establishments if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC150-2018",
+                        "description":"Professional fees paid to medical practitioners (includes doctors of medicine, doctors of veterinary science & dentists) by hospitals & clinics or paid directly by Health Maintenance Organizations (HMOs) and/or similar establishments if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC020-2018",
+                        "description":"Professional entertainers such as, but not limited to actors and actresses, singers, lyricists, composers, emcees if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC021-2018",
+                        "description":"Professional entertainers such as, but not limited to actors and actresses, singers, lyricists, composers, emcees if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC030-2018",
+                        "description":"Professional athletes including basketball players, pelotaris and jockeys if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC031-2018",
+                        "description":"Professional athletes including basketball players, pelotaris and jockeys if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC040-2018",
+                        "description":"All directors and producers involved in movies, stage, radio, television and musical productions if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC041-2018",
+                        "description":"All directors and producers involved in movies, stage, radio, television and musical productions if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC060-2018",
+                        "description":"Business and bookkeeping agents and agencies if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC061-2018",
+                        "description":"Business and bookkeeping agents and agencies if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC070-2018",
+                        "description":"Insurance agents and insurance adjusters if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC071-2018",
+                        "description":"Insurance agents and insurance adjusters if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC080-2018",
+                        "description":"Other recipients of talent fees if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC081-2018",
+                        "description":"Other recipients of talent fees if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI516-2018",
+                        "description":"Commissions, rebates, discounts and other similar considerations paid/granted to independent and/or exclusive sales representatives and marketing agents and sub-agents of companies, including multi-level marketing companies if gross income is more than P3M or VAT Registered regardless of amount - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC516-2018",
+                        "description":"Commissions, rebates, discounts and other similar considerations paid/granted to independent and/or exclusive sales representatives and marketing agents and sub-agents of companies, including multi-level marketing companies if gross income exceeds P720,000 - Corporate",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI720-2018",
+                        "description":"Income payments on locally produced raw sugar - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC720-2018",
+                        "description":"Income payments on locally produced raw sugar - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI010-2018",
+                        "description":"Professional (Lawyers, CPAs,Engineers, etc.) if gross income for the current year did not exceed P3M - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI011-2018",
+                        "description":"Professional (Lawyers, CPAs, Engineers, etc.) if gross income is more than P3M or VAT Registered regardless of amount - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC010-2018",
+                        "description":"Professional (Lawyers, CPAs, Engineers, etc.) if gross income for the current year did not exceed P720,000 - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC011-2018",
+                        "description":"Professionals (Lawyers, CPAs, engineers, etc.) if gross income exceeds P720,000 - Corporate",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI020-2018",
+                        "description":"Professional entertainers such as, but not limited to actors and actresses, singers, lyricists, composers, emcees if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI021-2018",
+                        "description":"Professional entertainers such as, but not limited to actors and actresses, singers, lyricists, composers, emcees if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI030-2018",
+                        "description":"Professional athletes including basketball players, pelotaris and jockeys if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI031-2018",
+                        "description":"Professional athletes including basketball players, pelotaris and jockeys if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI040-2018",
+                        "description":"All directors and producers involved in movies, stage, radio, television and musical productions if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI041-2018",
+                        "description":"All directors and producers involved in movies, stage, radio, television and musical productions if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI050-2018",
+                        "description":"Management and technical consultants if gross income for the current year did not exceed P3M - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI051-2018",
+                        "description":"Management and technical consultants if gross income is more than P3M or VAT Registered regardless of amount - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC050-2018",
+                        "description":"Management and technical consultants if gross income for the current year did not exceed P720,000 - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC051-2018",
+                        "description":"Management and technical consultants if gross income exceeds P720,000 - Corporate",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI060-2018",
+                        "description":"Business and bookkeeping agents and agencies if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI061-2018",
+                        "description":"Business and bookkeeping agents and agencies if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI070-2018",
+                        "description":"Insurance agents and insurance adjusters if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI071-2018",
+                        "description":"Insurance agents and insurance adjusters ifgross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI080-2018",
+                        "description":"Other recipients of talent fees if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI081-2018",
+                        "description":"Other recipients of talent fees if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI090-2018",
+                        "description":"Fees of directors who are not employees of the company if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI091-2018",
+                        "description":"Fees of directors who are not employees of the company if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI100-2018",
+                        "description":"Rentals: On gross rental or lease for the continued use or possession of personal property in excess of Ten thousand pesos (P 10,000) annually and real property used in business which the payor or obligor has not taken title or is not taking title, or in which has no equity; poles, satellites, transmission facilities and billboards - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC100-2018",
+                        "description":"Rentals: On gross rental or lease for the continued use or possession of personal property in excess of Ten thousand pesos (P 10,000) annually and real property used in business which the payor or obligor has not taken title or is not taking title, or in which has no equity; poles, satellites, transmission facilities and billboards - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI110-2018",
+                        "description":"Cinematographic film rentals and other payments to resident individuals and corporate cinematographic film owners, lessors or distributors - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC110-2018",
+                        "description":"Cinematographic film rentals and other payments to resident individuals and corporate cinematographic film owners, lessors or distributors - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI120-2018",
+                        "description":"Income payments to certain contractors - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC120-2018",
+                        "description":"Income payments to certain contractors - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI130-2018",
+                        "description":"Income distribution to the beneficiaries of estates and trusts",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI140-2018",
+                        "description":"Gross commissions or service fees of customs, insurance, stock, immigration and commercial brokers, fees of agents of professional entertainers and real estate service practitioners (RESPs), (i.e. real estate consultants, real estate appraisers and real estate brokers) if gross income is more than P3M or VAT Registered regardless of amount - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC140-2018",
+                        "description":"Gross commissions or service fees of customs, insurance, stock, immigration and commercial brokers, fees of agents of professional entertainers and real estate service practitioners (RESPs), (i.e. real estate consultants, real estate appraisers and real estate brokers) if gross income exceeds P720,000 - Corporate",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI151-2018",
+                        "description":"Professional fees paid to medical practitioners (includes doctors of medicine, doctors of veterinary science & dentists) by hospitals & clinics or paid directly by Health Maintenance Organizations (HMOs) and/or similar establishments if gross income for the current year did not exceed P3M",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI150-2018",
+                        "description":"Professional fees paid to medical practitioners (includes doctors of medicine, doctors of veterinary science & dentists) by hospitals & clinics or paid directly by Health Maintenance Organizations (HMOs) and/or similar establishments if gross income is more than P3M or VAT Registered regardless of amount",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI152-2018",
+                        "description":"Payment by the General Professional Partnerships (GPPs) to its partners if gross income for the current year did not exceed P720,000",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI153-2018",
+                        "description":"Payment by the General Professional Partnerships (GPPs) to its partners if gross income exceeds P720,000",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI156-2018",
+                        "description":"Income payments made by credit card companies - Individual",
+                        "rate":0.5,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC156-2018",
+                        "description":"Income payments made by credit card companies - Corporate",
+                        "rate":0.5,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI159-2018",
+                        "description":"Additional income payments to government personnel from importers, shipping and airline companies or their agents for overtime services",
+                        "rate":15.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI157-2018",
+                        "description":"Income payments made by the government and government-owned and controlled corporations (GOCCs) to its local/resident suppliers of services other than those covered by other rates of withholding tax - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC157-2018",
+                        "description":"Income payments made by the government and government-owned and controlled corporations (GOCCs) to its local/resident suppliers of services other than those covered by other rates of withholding tax - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI158-2018",
+                        "description":"Income payment made by top withholding agents to their local/resident supplier of goods other than those covered by other rates of withholding tax - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC158-2018",
+                        "description":"Income payment made by top withholding agents to their local/resident supplier of goods other than those covered by other rates of withholding tax - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI160-2018",
+                        "description":"Income payment made by top withholding agents to their local/resident supplier of services other than those covered by other rates of withholding tax - Individual",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC160-2018",
+                        "description":"Income payment made by top withholding agents to their local/resident supplier of services other than those covered by other rates of withholding tax - Corporate",
+                        "rate":2.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI515-2018",
+                        "description":"Commissions, rebates, discounts and other similar considerations paid/granted to independent and/or exclusive sales representatives and marketing agents and sub-agents of companies, including multi-level marketing companies if gross income for the current year did not exceed P3M - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC515-2018",
+                        "description":"Commissions, rebates, discounts and other similar considerations paid/granted to independent and/or exclusive sales representatives and marketing agents and sub-agents of companies, including multi-level marketing companies if gross income for the current year did not exceed P720,000 - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI530-2018",
+                        "description":"Gross payments to embalmers by funeral parlors",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI535-2018",
+                        "description":"Payments made by pre-need companies to funeral parlors - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC535-2018",
+                        "description":"Payments made by pre-need companies to funeral parlors - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI540-2018",
+                        "description":"Tolling fees paid to refineries - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC540-2018",
+                        "description":"Tolling fees paid to refineries - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI610-2018",
+                        "description":"Income payments made to suppliers of agricultural products in excess of cumulative amount of P300,000 within the same taxable year - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC610-2018",
+                        "description":"Income payments made to suppliers of agricultural products in excess of cumulative amount of P300,000 within the same taxable year - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI630-2018",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources, such as but not limited to silver, gold, marble, granite, gravel, sand, boulders and other mineral products except purchases by Bangko Sentral ng Pilipinas - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC630-2018",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources, such as but not limited to silver, gold, marble, granite, gravel, sand, boulders and other mineral products except purchases by Bangko Sentral ng Pilipinas - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI632-2018",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources by Bangko Sentral ng Pilipinas (BSP) from gold miners/suppliers under PD 1899, as amended by RA No. 7076 - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC632-2018",
+                        "description":"Income payments on purchases of minerals, mineral products and quarry resources by Bangko Sentral ng Pilipinas (BSP) from gold miners/suppliers under PD 1899, as amended by RA No. 7076 - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI640-2018",
+                        "description":"Income payments made by the government and governmentowned and controlled corporations (GOCCs) to its local/resident suppliers of goods other than those covered by other rates of withholding tax - Individual",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC640-2018",
+                        "description":"Income payments made by the government and governmentowned and controlled corporations (GOCCs) to its local/resident suppliers of goods other than those covered by other rates of withholding tax - Corporate",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI650-2018",
+                        "description":"On gross amount of refund given by MERALCO to customers with active contracts as classified by MERALCO - Individual",
+                        "rate":25.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC650-2018",
+                        "description":"On gross amount of refund given by MERALCO to customers with active contracts as classified by MERALCO - Corporate",
+                        "rate":25.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI651-2018",
+                        "description":"On gross amount of refund given by MERALCO to customers with terminated contracts as classified by MERALCO - Individual",
+                        "rate":32.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC651-2018",
+                        "description":"On gross amount of refund given by MERALCO to customers with terminated contracts as classified by MERALCO - Corporate",
+                        "rate":32.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI660-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC660-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI661-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC661-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by MERALCO - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI662-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Individual",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC662-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Residential and General Service customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Corporate",
+                        "rate":10.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI663-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Individual",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC663-2018",
+                        "description":"On gross amount of interest on the refund of meter deposit whether paid directly to the customers or applied against customer's billings of Non-Residential customers whose monthly electricity consumption exceeds 200 kwh as classified by other electric Distribution Utilities (DU) - Corporate",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI680-2018",
+                        "description":"Income payments made by political parties and candidates of local and national elections on all their purchases of goods and services related to campaign expenditures, and income payments made by individuals or juridical persons for their purchases of goods and services intended to be given as campaign contributions to political parties and candidates - Individual",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC680-2018",
+                        "description":"Income payments made by political parties and candidates of local and national elections on all their purchases of goods and services related to campaign expenditures, and income payments made by individuals or juridical persons for their purchases of goods and services intended to be given as campaign contributions to political parties and candidates - Corporate",
+                        "rate":5.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC690-2018",
+                        "description":"Income payments received by Real Estate Investment Trust (REIT)",
+                        "rate":1.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WI710-2018",
+                        "description":"Interest income derived from any other debt instruments not within the coverage of deposit substitutes and Revenue Regulations No. 14-2012",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                    {
+                        "name":"WC710-2018",
+                        "description":"Interest income derived from any other debt instruments not within the coverage of deposit substitutes and Revenue Regulations No. 14-2012",
+                        "rate":20.0,
+                        "availableon":"Both",
+                        "effectivefrom":"01/01/2018"
+                    },
+                ]
+            }
+        ]
+    }
+]

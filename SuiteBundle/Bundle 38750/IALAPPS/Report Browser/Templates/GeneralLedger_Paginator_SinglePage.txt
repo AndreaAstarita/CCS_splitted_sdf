@@ -1,0 +1,15 @@
+<% if (this.nPageNumber == 1) { %>
+
+<table id="paginator_<%=this.sRegistryType%>" class="paginator" style="clear:both;" align="left" >
+  <tr>
+    <% for(var sSectionalType in this.oRegistersAdditionalData.oSectionalsAdditionalData) { %>
+    <% for(var iCountPeriods = 0; iCountPeriods < this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods.length; iCountPeriods++) { %>
+    <td id="paginator_regMonths_<%=this.sRegistryType%>_<%=sSectionalType%>" class="paginator_regMonths morewidth" onClick = "APP.GeneralLedgerClass_instance.oReportHandler.displayPage({nPageNumber: '<%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods[iCountPeriods].nIndexForMonthInRegister%>'});"><%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods[iCountPeriods].sMonth%></td>
+    <% } %>
+    <% } %>
+    <% } %>
+    <td title="<%=parseInt(this.nOverallIndex)%>" style="display:none;" class="paginator_pages" onClick = "APP.GeneralLedgerClass_instance.oReportHandler.displayPage({nPageNumber: <%=this.nOverallIndex%>});" id="paginator_page_<%=this.sRegistryType%>_<%=this.nOverallIndex%>"><%=parseInt(this.nPageNumber)%></td>
+    <% if (this.nPageNumber == this.nTotalPages) { %>
+  </tr>
+</table>
+<% } %>

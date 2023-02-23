@@ -1,0 +1,587 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"Try Catch Global Error",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"Error provocado por el usuario: "
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"Valores Globales",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"Para obtener más información, póngase en contacto con su administrador de NetSuite.",
+				"id":"WARNING", "message":"Advertencia"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"Configuración de impuestos de retención",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"Se aplica a",
+				"select": [
+                    {"id":"INDIVIDUAL_LINES", "label":"Artículos de línea individuales"},
+                    {"id":"TOTAL_AMT", "label":"Importe total"}
+				],
+				"help":"Seleccione la base para procesar la retención de impuestos."
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"Aplicar impuesto de retención automáticamente",
+				"help":"Marque esta casilla para aplicar automáticamente la retención de impuestos en las operaciones."
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"Disponible para compras",
+				"help":"Marque esta casilla para que la retención de impuestos esté disponible en las operaciones de compra."
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"Deshabilitar WTax en el pedido de compra",
+                "help":"Marque esta casilla para desactivar la retención en las órdenes de compra."
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"Deshabilitar WTax en la orden de venta",
+                "help":"Marque esta casilla para desactivar la retención en las órdenes de venta."
+            },{
+                "id":"AVAILABLE_SALES", 
+                "label":"Disponible en ventas",
+                "help":"Marque esta casilla para que la retención de impuestos esté disponible en las operaciones de venta."
+            },{
+                "id":"ENABLE_LOOKUP", 
+                "label":"Habilitar la búsqueda fiscal en las transacciones",
+                "help":"Marque esta casilla para buscar automáticamente el código de impuesto seleccionado por defecto en la entidad o en el registro del artículo en una operación."
+            },{
+                "id":"NEXUS", 
+                "label":"Nexo",
+                "error_msg": [
+                    {
+                        "id":"ERRMSG1", 
+                        "message": "Se creó un registro de configuración de retención de impuestos para el nexo seleccionado."
+                    }
+                ],
+                "help":"Seleccione el nexo fiscal que corresponda a este registro."
+            },{
+                "id":"TAX_POINT", 
+                "label":"Fecha de facturación",
+                "select": [
+                    {"id":"ACCRUAL", "label":"Devengado"},
+                    {"id":"PAYMENT", "label":"Pagado"}
+                ],
+                "help":"El momento en que se reconoce una obligación, crédito o gasto de retención de impuestos."
+            }
+        ]
+    },{
+        "id":"WTAX_TYPE",
+        "title":"Tipo de impuesto de retención",
+        "title_plural":"Tipos de retenciones de impuestos",
+        "fields":[
+            {
+                "id":"DESCRIPTION", 
+                "label":"Descripción",
+                "help":"Introduzca una descripción para este tipo, código o grupo de retención de impuestos."
+            },{
+                "id":"NAME", 
+                "label":"Nombre",
+                "help":"Introduzca un nombre para este tipo o grupo de retención de impuestos."
+            },{
+                "id":"NEXUS", 
+                "label":"Nexo",
+                "help":"Seleccione el nexo fiscal que corresponda a este registro.",
+                "error_msg": [
+                    {
+                        "id":"ERRMSG1", 
+                        "message": "Ya existe un tipo de retención de impuestos con el mismo nombre en el nexo seleccionado."
+                    }
+                ]
+            },{
+                "id":"PURC_ACCOUNT", 
+                "label":"Cuenta de impuestos de compra y pasivos",
+                "help":"Seleccione la cuenta de control de retención de impuestos para las operaciones de compra.",
+                "error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Cuenta de impuestos sobre la compra/pasivo y Cuenta de impuestos sobre la venta/activo se deben contabilizar en diferentes cuentas."
+					}
+				]
+            },{
+                "id":"SALES_ACCOUNT", 
+                "label":"Cuenta de impuestos sobre ventas/activos",
+                "help":"Seleccione la cuenta de control de retención de impuestos para las operaciones de venta."
+            },{
+                "id":"TAX_BASE", 
+                "label":"Base del impuesto de retención",
+                "select": [
+                    {"id":"GROSS_AMT", "label":"Importe bruto"},
+                    {"id":"NET_AMT", "label":"Importe neto"},
+                    {"id":"TAX_AMT", "label":"Importe de impuestos"}
+                ],
+                "help":"Seleccione la base para procesar la retención de impuestos.",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"Edición de la base de retención no está permitido, ya que hay transacciones asociadas a este tipo de retención a cuenta."
+					}
+				]
+            }
+        ]
+    },{
+        "id":"WTAX_CODE",
+        "title":"Código de impuestos de retención",
+        "title_plural":"Códigos de retención de impuestos",
+        "fields":[
+            {
+                "id":"AVAILABLE_ON", 
+                "label":"Disponible en",
+                "select": [
+                    {"id":"BOTH", "label":"Ambos"},
+                    {"id":"PURCHASES", "label":"Compras"},
+                    {"id":"SALES", "label":"Ventas"}
+                ],
+                "help":"Seleccione el tipo de operaciones a las que puede aplicarse este código o grupo de retención de impuestos."
+            },{
+                "id":"DESCRIPTION", 
+                "label":"Descripción",
+                "help":"Introduzca una descripción para este tipo, código o grupo de retención de impuestos."
+            },{
+                "id":"EFFECTIVE_FROM", 
+                "label":"Válido desde",
+                "help":"Introduzca la fecha a partir de la cual entra en vigencia este código de retención de impuestos."
+            },{
+                "id":"INACTIVE", 
+                "label":"Inactivo",
+                "help":"Marque esta casilla para desactivar este código de retención de impuestos."
+            },{
+                "id":"INC_CHILDREN", 
+                "label":"Incluir secundarios (subsidiarias)",
+                "help":"Incluir subsidiarias de nivel inferior."
+            },{
+                "id":"NAME", 
+                "label":"Código de impuesto",
+                "help":"Introduzca un nombre para este código de impuesto.",
+                "error_msg": [
+                    {
+                        "id":"ERRMSG1", 
+                        "message": "Ya existe un &1 con el mismo nombre en el nexo del tipo de retención de impuestos seleccionado."
+                    }
+                ]
+            },{
+                "id":"PERCENTAGE_BASE", 
+                "label":"Porcentaje de la base",
+                "help":"Introduzca el porcentaje de importe base que se utilizará para procesar la retención de impuestos.<br><br>Esto se fija por defecto en: 100%"
+            },{
+                "id":"RATE", 
+                "label":"Tipo",
+                "help":"Introduzca el tipo de retención de impuestos correspondiente como porcentaje.<br><br>Por ejemplo: 8%<br><br>Este porcentaje se calculará cuando seleccione este código de retención de impuestos en las operaciones."
+            },{
+                "id":"SUBSIDIARIES", 
+                "label":"Subsidiarias",
+                "help":"Esto determina qué subsidiarias tendrán este código o grupo de retención de impuestos disponible. Si utiliza OneWorld, NetSuite muestra este campo. La lista desplegable muestra la lista de subsidiarias disponibles. En el campo Subsidiarias, los dos puntos separan las subsidiarias de nivel superior (a la izquierda) de las de nivel inferior (a la derecha)."
+            },{
+                "id":"TAX_AGENCY", 
+                "label":"Agencia tributaria",
+                "help":"Agencia Tributaria"
+            },{
+                "id":"VALID_UNTIL", 
+                "label":"Válido hasta",
+                "help":"Introduzca la fecha de vencimiento de este código de retención de impuestos.",
+                "error_msg": [
+                    {
+                        "id":"ERRMSG1", 
+                        "message": "La fecha Válido hasta debe ser posterior a la fecha Válido desde."
+                    }
+                ]
+            },{
+                "id":"WTAX_SETUP", 
+                "label":"Configuración de retención de impuestos",
+                "help":""
+            },{
+                "id":"WTAX_TYPE", 
+                "label":"Tipo de impuesto de retención",
+                "help":"Seleccione el tipo de código o grupo de retención de impuestos que va a crear.<br><br>La cuenta de control de impuestos para este tipo de retención de impuestos está selecciona por defecto.<br><br>Puede crear un nuevo tipo de retención de impuestos en Configuración > Impuestos retenidos > Tipos de impuestos."
+            },{
+                "id":"WTAX_BASE", 
+                "label":"Base de retención de impuestos",
+                "help":"Seleccione la base para procesar la retención de impuestos."
+            },{
+                "id":"STATE", 
+                "label":"Estado"
+            },{
+                "id":"COUNTRY", 
+                "label":"País"
+            },{
+                "id":"NEW", 
+                "label":"Nuevo &1"
+            },{
+                "id":"NEXUS", 
+                "label":"Nexo"
+            }
+        ],
+        "notif_msg": [
+            {
+                "id":"NOTIFMSG1", 
+                "message": "La edición de este registro actualizará los siguientes grupos de retención de impuestos, que forman parte de"
+            }
+        ]
+    },{
+        "id":"WTAX_GROUP",
+        "title":"Grupo de retención de impuestos",
+        "title_plural":"Grupos de retención de impuestos",
+        "fields":[
+            {
+                "id":"AVAILABLE_ON", 
+                "label":"Disponible en",
+                "select": [
+                    {"id":"PURCHASES", "label":"Compras"},
+                    {"id":"SALES", "label":"Ventas"}
+                ],
+                "help":"Seleccione el tipo de operaciones a las que puede aplicarse este código o grupo de retención de impuestos."
+            },{
+                "id":"DESCRIPTION", 
+                "label":"Descripción",
+                "help":"Introduzca una descripción para este tipo, código o grupo de retención de impuestos."
+            },{
+                "id":"INACTIVE", 
+                "label":"Inactivo",
+                "help":"Marque esta casilla para desactivar este código de retención de impuestos."
+            },{
+                "id":"INC_CHILDREN", 
+                "label":"Incluir secundarios (subsidiarias)",
+                "help":"Incluir subsidiarias de nivel inferior."
+            },{
+                "id":"NAME", 
+                "label":"Nombre",
+                "help":"Introduzca un nombre para este tipo o grupo de retención de impuestos."
+            },{
+                "id":"RATE", 
+                "label":"Tipo",
+                "help":"Introduzca el tipo de retención de impuestos correspondiente como porcentaje.<br><br>Por ejemplo: 8%<br><br>Este porcentaje se calculará cuando seleccione este código de retención de impuestos en las operaciones."
+            },{
+                "id":"SUBSIDIARIES", 
+                "label":"Subsidiarias",
+                "help":"Esto determina qué subsidiarias tendrán este código o grupo de retención de impuestos disponible. Si utiliza OneWorld, NetSuite muestra este campo. La lista desplegable muestra la lista de subsidiarias disponibles. En el campo Subsidiarias, los dos puntos separan las subsidiarias de nivel superior (a la izquierda) de las de nivel inferior (a la derecha)."
+            },{
+                "id":"WTAX_SETUP", 
+                "label":"Configuración de retención de impuestos",
+                "help":""
+            },{
+                "id":"WTAX_TYPE", 
+                "label":"Tipo de impuesto de retención",
+                "help":"Seleccione el tipo de código o grupo de retención de impuestos que va a crear.<br><br>La cuenta de control de impuestos para este tipo de retención de impuestos está selecciona por defecto.<br><br>Puede crear un nuevo tipo de retención de impuestos en Configuración > Impuestos retenidos > Tipos de impuestos."
+            },{
+                "id":"WTAX_BASE", 
+                "label": "Base de retención de impuestos",
+				"help": "Muestra la base imponible del tipo de retención de impuestos seleccionado."
+            },{
+                "id":"NEW", 
+                "label":"Nuevo &1"
+            },{
+                "id":"NEXUS", 
+                "label":"Nexo"
+            }
+        ],
+        "subtab": [
+            {
+                "id":"WTAX_CODES", 
+                "label":"Código de impuestos de retención",
+                "fields": [
+                    {
+                        "id":"BASIS", 
+                        "label":"Base"
+                    },{
+                        "id":"TYPE", 
+                        "label":"Tipo de retención de impuestos"
+                    },{
+                        "id":"TAX_BASE", 
+                        "label":"Base de retención de impuestos"
+                    },{
+                        "id":"WTAX_CODE", 
+                        "label":"Código de impuestos de retención"
+                    },{
+                        "id":"RATE", 
+                        "label":"Tipo"
+                    }
+                ]
+            }
+        ],
+        "error_msg": [
+            {
+                "id":"ERRMSG1", 
+                "message": "Ya existe un &1 con el mismo nombre en el nexo del tipo de retención de impuestos seleccionado."
+            },{
+                "id":"ERRMSG2", 
+                "message": "Los códigos de retención de impuestos deben tener la misma base de retención de impuestos. Compruebe la configuración de tipo de retención de impuestos."
+            }
+        ]
+    },{
+        "id":"RECORD",
+        "field": [
+            { "id":"NEW", "label":"Nuevo &1" },
+            { "id":"YES", "label":"Sí" },
+            { "id":"NO", "label":"No" }
+        ],
+        "button": [
+            { "id":"NEW", "label":"Nuevo" },
+            { "id":"CANCEL", "label":"Cancelar" },
+            { "id":"DELETE", "label":"Eliminar" },
+            { "id":"SAVE", "label":"Guardar" }
+        ],
+        "validation_msg":[
+            { "id":"DELETE_RECORD", "message":"¿Está seguro de que quiere eliminar este registro?" }
+        ],
+        "error_msg":[
+            { "id":"PROB_FOUND", "message":"Se detectaron problemas." }
+        ]
+    },{
+        "id":"TRANS_CS",
+        "form_reload": [
+            {
+                "id":"RELOADMSG1", 
+                "message": "Es necesario cargar el formulario nuevamente para poder aplicar la retención de impuestos. Los cambios realizados no se guardarán."
+            },{
+                "id":"RELOADMSG2", 
+                "message": "Se debe volver a cargar el formulario. Los cambios realizados no se guardarán."
+            }
+        ],
+        "form_details": [
+            {
+                "id":"WTAX_CODE", 
+                "message": "Seleccione un Código de retención de impuestos."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "Para mostrar el importe neto del pago de retención en la fuente, en la subpestaña Aplicar volver a marcar la casilla 'Aplicar' junto a la factura que desea pagar."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "Para mostrar el importe neto del pago de retención en la fuente, en la subpestaña Aplicar volver a marcar la casilla 'Aplicar' junto a la factura que desea pagar."
+            }
+        ],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "El importe de la retención fiscal total para todos los tipos de retención de impuestos no puede ser cero o menos. Esto incluye el desglose de los importes de todos los grupos fiscales las retenciones aplicadas sobre la transacción."
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "La aplicación de un descuento operación no se admite cuando el punto de retención de impuestos está ajustada a \"Devengado\"."
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "La aplicación de un descuento operación no se admite cuando el punto de retención de impuestos está ajustada a \"Devengado\"."
+			}
+		]
+    },{
+        "id":"TRANS_UE",
+        "field": [
+            { "id":"AMOUNT", "label":"Importe" },
+            {
+                "id":"APPLIES_TO", 
+                "label":"Se aplica a",
+                "select": [
+                    {"id":"INDIVIDUAL_LINES", "label":"Artículos de línea individuales"},
+                    {"id":"TOTAL_AMT", "label":"Importe total"}
+                ],
+                "help":"Seleccione la base para procesar la retención de impuestos."
+            },
+            { "id":"APPLY_WH_TAX", "label":"¿Aplicar retención de impuestos?" },
+            {
+                "id":"BASE_AMT", 
+                "label":"Importe base",
+                "help":"La base para procesar la retención de impuestos."
+            },
+            { "id":"DATE", "label":"Fecha" },
+            { "id":"REF_NO", "label":"N.º de referencia" },
+            { 
+                "id":"TAX_AMOUNT", 
+                "label":"Importe de impuestos",
+                "help":"El importe de retención de impuestos."
+            },
+            { 
+                "id":"TAX_CODE", 
+                "label":"Código de impuesto",
+                "help":"El código o grupo de retención de impuestos aplicable." 
+            },
+            { 
+                "id":"TAX_RATE", 
+                "label":"Tipo impositivo",
+                "help": "El tipo de retención de impuestos correspondiente." 
+            },
+            { "id":"TOTAL", "label":"Total" },
+            { "id":"TYPE", "label":"Tipo" },
+            { "id":"WITHHELD", "label":"Retenido" },
+            { "id":"WTAX_AMT", "label":"Importe de retención de impuestos" },
+            { "id":"WTAX_BASE_AMT", "label":"Importe base de retención de impuestos" },
+            { "id":"WTAX_CODE", "label":"Código de impuestos de retención" },
+            { "id":"WTAX_RATE", "label":"Tipo de retención de impuestos" },
+			{ "id":"BILL_PAYMENT", "label":"Pago de facturas" },
+			{ "id":"INVOICE_PAYMENT", "label":"Pago de facturas" },
+			{ "id":"BILL_CREDIT", "label":"Crédito de factura" },
+			{ "id":"CREDIT_MEMO", "label":"Nota de crédito" }
+        ],
+        "subtab":[
+            { "id":"WTAX", "label":"Retención de Impuestos" }
+        ],
+        "button": [
+            { "id":"GO_BACK", "label":"Volver" }
+        ],
+        "field_msg": [
+            {
+                "id":"CANCEL_WTAX_BILL_CREDIT",
+                "message":"Crédito de factura de retención de impuestos cancelado del pago de factura invalidado &1"
+            },{
+                "id":"CANCEL_WTAX_CREDIT_MEMO",
+                "message":"Nota de crédito de retención de impuestos cancelada del pago de factura invalidado &1"
+            },{
+                "id":"AMOUNT", "message":"Importe"
+            },{
+                "id":"WTAX_AMT",
+                "message":"Withholding Tax Amount for &1"
+            },{
+                "id":"REF_NO", "message":"N.º de referencia"
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"El crédito de la factura muestra el importe de retención de impuestos para la factura asociada."
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"Esta factura ya tiene un pago aplicado; neto para la retención de impuestos correspondiente."
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"La nota de crédito muestra el importe de retención de impuestos para la factura asociada."
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"Esta factura ya tiene un pago aplicado; neto para la retención de impuestos correspondiente."
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"No se permite la edición en esta operación. Para obtener más información, póngase en contacto con su administrador de NetSuite."
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"Información de NetSuite"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"Advertencia"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"El orden de venta cuando varios Inventario Localización está activada, un valor en Ubicación se requiere."
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"En la factura cuando varios Inventario Localización está activada, un valor en Ubicación se requiere."
+			}, {
+				"id":"ERROR",
+				"message":"Error"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"Por favor, asegúrese de que haya al menos un código de impuestos con los siguientes valores para el país actual / subsidiara:<br>Tasa = 0,00%<br>Nombre del impuesto = -No Imponible-<br>Inactivo = falso (casilla no debe estar marcado)"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"Asegúrese de que hay al menos un grupo de impuestos con GST / PST o códigos fiscales HST con los siguientes valores para el país / filial actual:<br><br>Velocidad = 0,00%<br>Excluir de Informes de IVA = verdadero (casilla debe estar marcada)<br>Inactiva = falso (casilla de verificación no debe ser marcado)"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"Por favor, asegúrese de que haya al menos un código de impuestos con los siguientes valores para el país actual / subsidiara:<br>Tasa = 0,00%<br>Excluir de los reportes de IVA = verdadero (casilla debe estar marcada)<br>Inactivo = falso (casilla no debe estar marcado)<br><br>Insinuación: Generalmente los ajustes anteriores se pueden encontrar en un código tributario con el nombre / código que contiene \"UNDEF_\""
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"Impuestos Retenidos para Proveedores (Detalle)" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"Impuesto Retenido Trimestral para Proveedores - Período" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"Mensual de Impuesto Retenido para Proveedor - Período" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"Lista de proveedores a los que se les retienen los impuestos" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"Impuestos Retenidos por Clientes (Detalle)" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"Impuestos Retenidos por Clientes" },
+			{ "id":"FROM", "title":"De" },
+			{ "id":"TO", "title":"A" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"Lista de clientes a los que se les retienen los impuestos" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"Contribución Retenida para Proveedores (Resumen)" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"Contribución Retenida por los Clientes (Resumen)" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"Compra por código de retención de impuestos (Detalle)" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"Lista de compras por la cual los impuestos fueron retenidos (Detalle)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"Compra por código de retención de impuestos (Resumen)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"Lista de compras por la cual los impuestos fueron retenidos (Resumen)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"Ventas por código de retención de impuestos (Detalle)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"Lista de ventas por el cual los impuestos fueron retenidos (Detalle)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"Ventas por código de retención de impuestos (Resumen)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"Lista de ventas por el cual los impuestos fueron retenidos (Resumen)" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"Nombre del agente de retención" },
+			{ "id":"AMT_INCOME_PMNT", "label":"Importe de pago de impuestos" },
+			{ "id":"AMT_TAX_WHELD", "label":"Importe de retención de impuestos" },
+			{ "id":"CLASSIFICATION", "label":"Clasificación" },
+			{ "id":"COMPANY", "label":"Empresa" },
+			{ "id":"CORPORATION", "label":"Sociedad (nombre registrado)" },
+			{ "id":"DESCRIPTION", "label":"Descripción" },
+			{ "id":"END_OF_REPORT", "label":"Fin del informe" },
+			{ "id":"FIRST_NAME", "label":"Nombre" },
+			{ "id":"GRAND_TOTAL", "label":"Total" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"Individual",
+				"long_label":"Individuo (Apellido, Nombre, Segundo nombre)" 
+			},
+			{ "id":"LAST_NAME", "label":"Apellido" },
+			{ "id":"MEMO", "label":"Nota" },
+			{ "id":"MIDDLE_NAME", "label":"Segundo nombre" },
+			{ "id":"NEXUS", "label":"Nexo" },
+			{ "id":"PAYEE_NAME", "label":"Agente de Retención Nombre" },
+			{ "id":"PERIOD_FROM", "label":"para el período" },
+			{ "id":"PERIOD_TO", "label":"a" },
+			{ "id":"REFERENCE_NO", "label":"Número de transacción" },
+			{ "id":"SEQ_NO", "label":"N.º de secuencia" },
+			{ "id":"SUBSIDIARY", "label":"Subsidiaria" },
+			{ "id":"TAX_CODE", "label":"Código de impuesto" },
+			{ "id":"TAX_PERIOD", "label":"Período del impuesto" },
+			{ "id":"TAX_RATE", "label":"Tipo de retención de impuestos" },
+			{ "id":"TAX_REG_NO", "label":"Número de identificación fiscal" },
+			{ "id":"TAX_TYPE", "label":"Tipo de impuesto" },
+			{ "id":"TIN", "label":"Tax ID" },
+			{ "id":"TRANSACTION_TYPE", "label":"Tipo de transacción" },
+			{ "id":"WTAX_RATE", "label":"Tipo de retención de impuestos" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"Ninguno" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"Enviar" },
+			{ "id":"PRINT_PDF", "label":"Imprimir PDF" },
+			{ "id":"SAVE_CSV", "label":"Exportar - CSV" },
+			{ "id":"EXPORT_DAT", "label":"Exportar - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"Volver a criterios" }
+		]
+	}
+]

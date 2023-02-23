@@ -1,0 +1,85 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+<body>
+<a href="<%=templateData.backLink%>">
+    <button id="backToVatManagement" type="button" class="btn btn-primary"><%=templateData.Dictionary.back%></button>
+</a>
+
+<form id="configVatForm" name="configVatForm" method="post" action="">
+    <style>
+        #vatSettlementTable td {
+            vertical-align: middle;
+            height: 50px;
+        }
+    </style>
+    <%if(templateData.actionResult){%>
+    <div id="userMessage"
+         class="alert <%if(templateData.actionResult.success){%>alert-success<%}else{%>alert-danger<%}%>"
+         style="margin-top: 10px; margin-bottom: 10px;"><%=templateData.actionResult.details%>
+    </div>
+    <%}%>
+    <table id="vatSettlementTable" class="table table-bordered table-striped" style="width: 900px; margin-top:20px"
+           width="100%"
+           border="0" cellpadding="2" cellspacing="1">
+        <tr>
+            <td colspan="2" style="font-size:16px; border-right:0" align="right"><button id="saveConfigBtn" type="submit" name="saveConfigBtn" class="btn btn-primary" value="saveConfigBtn"><%=templateData.Dictionary.saveLabel%></button></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="font-size:16px; border-right:0"><%=templateData.Dictionary.pageTitle%></td>
+        </tr>
+        <% _.each(templateData.fields, function(field){ %>
+        <%
+        var showTR = false;
+        %>
+        <% if (!field.onlyClustin) { %>
+        <% showTR = true; %>
+        <% } else { %>
+        <% if (templateData.isCluUser) { %>
+        <% showTR = true; %>
+        <% } else { %>
+        <% showTR = false; %>
+        <% } %>
+        <% } %>
+        <% if (showTR) { %>
+        <tr>
+            <td><%=field.label%></td>
+            <td align="right">
+                <% if (field.type == 'text') { %>
+                    <div align="left">
+                        <input id="<%=field.id%>" name="<%=field.id%>" style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;" type="text" value="<%=field.value%>">
+                    </div>
+                <%} else if (field.type == 'select') { %>
+                    <select class="form-control normal" id="<%=field.id%>" name="<%=field.id%>" style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;">
+                    <option value=""></option>
+                    <% var HasBeenSelected = false; %>
+                    <%_.each(field.values, function(value){%>
+                    <%
+                    var selected = '';
+
+                    if (parseInt(field.value,10) == parseInt(value.id,10)) {
+                    selected = 'selected="selected"';
+                    HasBeenSelected = true;
+                    }
+                    %>
+                    <option value="<%=value.id%>" <%=selected%>><%=value.name%></option>
+                    <%});%>
+                    <% if (!HasBeenSelected) { %>
+                        <option selected="selected" value="<%=field.value%>"><%=field.value%> (current account is not present in this account type; however it will be kept untill not changed)</option>
+                    <%}%>
+                    </select>
+                <% } else { %>
+                    <% var checked = field.value=='T'?'checked="checked"':''; %>
+                    <div align="left">
+                        <input id="<%=field.id%>" name="<%=field.id%>" type="checkbox" <%=checked%> value="<%=field.value%>">
+                    </div>
+                <% } %>
+            </td>
+        </tr>
+        <% } %>
+        <% }); %>
+    </table>
+    <%_.each(templateData.parameters, function(param, paramName){%>
+    <input type="hidden" name="<%=paramName%>" id="<%=paramName%>" value="<%=param%>"/>
+    <%});%>
+</form>
+
+</body>

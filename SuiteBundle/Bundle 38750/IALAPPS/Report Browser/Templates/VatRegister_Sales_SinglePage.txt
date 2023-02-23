@@ -1,0 +1,71 @@
+
+  <% var pageIndex = parseInt(this.nOverallIndex); %>
+  <table id="page_header_<%=pageIndex%>" class="page_header" align="left" width="673px">
+    <tr>
+      <td colspan="3" id="regTitle"><%=this.sRegisterMainTitle%></td>
+    </tr>
+    <tr>
+      <td>Ditta <%=this.sCompanyLegalName%></td>
+      <td></td>
+      <td id="pageInfoContainer">Pagina <%=this.nYear%>/<%=this.nPageNumber%><br />
+        Da <%=this.sStartDateString%> a <%=this.sEndDateString%></td>
+    </tr>
+    <tr>
+      <td>Partita Iva: <%=this.sVatRegNumber%></td>
+      <td>Codice fiscale: <%=this.sFiscalCode%></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="3"><%=this.sAtecoActivityDescription%> <%=this.sAtecoActivityCode%></td>
+    </tr>
+    <tr>
+      <td colspan="3" class="sectionTitle"><%=this.sSectionalTitle%></td>
+    </tr>
+  </table>
+  <table id="transactions_container_<%=pageIndex%>" class="transactions_container" align="left">
+    <tr>
+      <td colspan="10" class="sectionTitle_screen"><%=this.sSectionalTitle%> - Pagina <%=this.nYear%>/<%=this.nPageNumber%></td>
+    </tr>
+	  <tr <% if (pageIndex == 0) { %>class="headerFirstPage"<% } else { %>class="notFirstPageHeader"<% }%>>
+	    <th class="borderRigth"><strong>DATI <br />
+      REGISTRAZIONE</strong></th>
+	    <th class="borderRigth"><strong>CAUSALE</strong></th>
+	    <th class="borderRigth"><strong>DATI <br />
+      DOCUMENTO</strong></th>
+	    <th class="borderRigth"><strong>CODICE IVA</strong></th>
+	    <th colspan="3"><strong>IMPONIBILE E IMPOSTE</strong></th>
+    </tr>
+	  <tr <% if (pageIndex == 0) { %>class="headerFirstPage"<% } else { %>class="notFirstPageHeader"<% }%>>
+	    <td width="119px" class="borderRigth"><strong>Data<br />
+      Numero</strong></td>
+      <td width="172px" class="borderRigth"><strong>Operazione IVA</strong></td>
+      <td width="116px" class="borderRigth"><strong>Data<br />
+      Numero</strong></td>
+      <td width="62px" class="borderRigth"><strong>Codice<br />
+      Aliquota      </strong></td>
+      <td width="67px"><strong>Imponibile</strong></td>
+      <td width="67px" ><strong>Imposta Detraibile</strong></td>
+      <td width="67px" ><strong>Imposta Indetraibile</strong></td>
+    </tr>
+		<% var nIdLastTransaction = 0; var nIdLastTaxCode = 0; var bIsNewPage = true; %>
+    <% for ( var iCountPageTransactions = 0; iCountPageTransactions < this.oaPageTransactions.length; iCountPageTransactions++ ) { %>
+    <% if (iCountPageTransactions+1 < this.oaPageTransactions.length) { nIdNextTransaction = this.oaPageTransactions[iCountPageTransactions+1].nIdTransazione } else { nIdNextTransaction = 0}%>
+    <% var bIsNewTransaction = false; if (nIdLastTransaction != this.oaPageTransactions[iCountPageTransactions].nIdTransazione) { bIsNewTransaction = true; } %>
+	  <% var bIsNewTaxCode = false; if (nIdLastTaxCode != this.oaPageTransactions[iCountPageTransactions].sTaxCodeName) { bIsNewTaxCode = false; } %>
+    <% var bIsLasTransactionLine = false; if (nIdNextTransaction != this.oaPageTransactions[iCountPageTransactions].nIdTransazione) { bIsLasTransactionLine = true; } %>
+    <% nIdLastTransaction = this.oaPageTransactions[iCountPageTransactions].nIdTransazione; %>
+    <% nIdLastTaxCode = this.oaPageTransactions[iCountPageTransactions].sTaxCodeName; %>
+	  <tr  id="<%=this.oaPageTransactions[iCountPageTransactions].nIdTransazione%>" class="dataRow" >
+      <td width="119px" class="borderRigth"><%=this.oaPageTransactions[iCountPageTransactions].sDate%><br /><span><%=this.oaPageTransactions[iCountPageTransactions].sNumber%></span></td>
+      <td width="172px" class="borderRigth"><%=this.oaPageTransactions[iCountPageTransactions].sTypeOfTransaction%></td>
+      <td width="116px" class="borderRigth"><%=this.oaPageTransactions[iCountPageTransactions].sDate%><br />
+      <span><%=this.oaPageTransactions[iCountPageTransactions].sNumber%></span></td>
+      <td width="62px" class="borderRigth"><span class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].sTaxCodeName%></span><br />        <span class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].nTaxCodeRate%></span></td>
+      <td width="67px" align="right" class="numbers"><span class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].nTaxCodeNetAmount%> </span></td>
+      <td width="67px" align="right" class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].nTaxCodeDeductibleVatAmount %> </td>
+      <td width="67px" align="right" class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].nTaxCodeUndeductibleVatAmount %> </td>
+    </tr>
+	<% bIsNewPage = false; %>
+    <% } %>
+  </table>
+  <span class="pageSpacers"></span>

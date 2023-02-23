@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<iv:Fornitura xmlns:iv="urn:www.agenziaentrate.gov.it:specificheTecniche:sco:ivp" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <iv:Intestazione>
+        <%if(typeof intestazione.CodiceFornitura != "undefined"){%><iv:CodiceFornitura><%=intestazione.CodiceFornitura%></iv:CodiceFornitura><%};%>
+        <%if(typeof intestazione.CodiceFiscaleDichiarante != "undefined"){%><iv:CodiceFiscaleDichiarante><%=intestazione.CodiceFiscaleDichiarante%></iv:CodiceFiscaleDichiarante><%};%>
+        <%if(typeof intestazione.CodiceCarica != "undefined"){%><iv:CodiceCarica><%=intestazione.CodiceCarica%></iv:CodiceCarica><%};%>
+    </iv:Intestazione>
+    <iv:Comunicazione identificativo="00001">
+        <iv:Frontespizio>
+            <%if(typeof frontespizio.CodiceFiscale != "undefined"){%><iv:CodiceFiscale><%=frontespizio.CodiceFiscale%></iv:CodiceFiscale><%};%>
+            <%if(typeof frontespizio.AnnoImposta != "undefined"){%><iv:AnnoImposta><%=frontespizio.AnnoImposta%></iv:AnnoImposta><%};%>
+            <%if(typeof frontespizio.PartitaIVA != "undefined"){%><iv:PartitaIVA><%=frontespizio.PartitaIVA%></iv:PartitaIVA><%};%>
+            <%if(typeof frontespizio.PartitaIVAControllante != "undefined"){%><iv:PartitaIVAControllante><%=frontespizio.PartitaIVAControllante%></iv:PartitaIVAControllante><%};%>
+            <%if(typeof frontespizio.UltimoMese != "undefined"){%><iv:UltimoMese><%=frontespizio.UltimoMese%></iv:UltimoMese><%};%>
+            <%if(typeof frontespizio.LiquidazioneGruppo != "undefined"){%><iv:LiquidazioneGruppo><%=frontespizio.LiquidazioneGruppo%></iv:LiquidazioneGruppo><%};%>
+            <%if(typeof frontespizio.CFDichiarante != "undefined"){%><iv:CFDichiarante><%=frontespizio.CFDichiarante%></iv:CFDichiarante><%};%>
+            <%if(typeof frontespizio.CodiceCaricaDichiarante != "undefined"){%><iv:CodiceCaricaDichiarante><%=frontespizio.CodiceCaricaDichiarante%></iv:CodiceCaricaDichiarante><%};%>
+            <%if(typeof frontespizio.CodiceFiscaleSocieta != "undefined"){%><iv:CodiceFiscaleSocieta><%=frontespizio.CodiceFiscaleSocieta%></iv:CodiceFiscaleSocieta><%};%>
+            <%if(typeof frontespizio.FirmaDichiarazione != "undefined"){%><iv:FirmaDichiarazione><%=frontespizio.FirmaDichiarazione%></iv:FirmaDichiarazione><%};%>
+            <%if(typeof frontespizio.CFIntermediario != "undefined"){%><iv:CFIntermediario><%=frontespizio.CFIntermediario%></iv:CFIntermediario><%};%>
+            <%if(typeof frontespizio.ImpegnoPresentazione != "undefined"){%><iv:ImpegnoPresentazione><%=frontespizio.ImpegnoPresentazione%></iv:ImpegnoPresentazione><%};%>
+            <%if(typeof frontespizio.DataImpegno != "undefined"){%><iv:DataImpegno><%=frontespizio.DataImpegno%></iv:DataImpegno><%};%>
+            <%if(typeof frontespizio.FirmaIntermediario != "undefined"){%><iv:FirmaIntermediario><%=frontespizio.FirmaIntermediario%></iv:FirmaIntermediario><%};%>
+            <%if(typeof frontespizio.FlagConferma != "undefined"){%><iv:FlagConferma><%=frontespizio.FlagConferma%></iv:FlagConferma><%};%>
+            <%if(typeof frontespizio.IdentificativoProdSoftware != "undefined"){%><iv:IdentificativoProdSoftware><%=frontespizio.IdentificativoProdSoftware%></iv:IdentificativoProdSoftware><%};%>
+        </iv:Frontespizio>
+        <iv:DatiContabili>
+            <%for(var modulo = 0; modulo < datiContabili.length; modulo++){%>
+            <iv:Modulo>
+                <iv:NumeroModulo><%=modulo+1%></iv:NumeroModulo>
+                <%if(typeof datiContabili[modulo].Mese != "undefined"){%><iv:Mese><%=datiContabili[modulo].Mese%></iv:Mese><%};%>
+                <%if(typeof datiContabili[modulo].Trimestre != "undefined"){%><iv:Trimestre><%=datiContabili[modulo].Trimestre%></iv:Trimestre><%};%>
+                <%if(typeof datiContabili[modulo].Subfornitura != "undefined"){%><iv:Subfornitura><%=datiContabili[modulo].Subfornitura%></iv:Subfornitura><%};%>
+                <%if(typeof datiContabili[modulo].EventiEccezionali != "undefined"){%><iv:EventiEccezionali><%=datiContabili[modulo].EventiEccezionali%></iv:EventiEccezionali><%};%>
+                <%if(typeof datiContabili[modulo].TotaleOperazioniAttive != "undefined"){%><iv:TotaleOperazioniAttive><%=datiContabili[modulo].TotaleOperazioniAttive%></iv:TotaleOperazioniAttive><%};%>
+                <%if(typeof datiContabili[modulo].TotaleOperazioniPassive != "undefined"){%><iv:TotaleOperazioniPassive><%=datiContabili[modulo].TotaleOperazioniPassive%></iv:TotaleOperazioniPassive><%};%>
+                <%if(typeof datiContabili[modulo].IvaEsigibile != "undefined"){%><iv:IvaEsigibile><%=datiContabili[modulo].IvaEsigibile%></iv:IvaEsigibile><%};%>
+                <%if(typeof datiContabili[modulo].IvaDetratta != "undefined"){%><iv:IvaDetratta><%=datiContabili[modulo].IvaDetratta%></iv:IvaDetratta><%};%>
+                <%if(typeof datiContabili[modulo].IvaDovuta != "undefined"){%><iv:IvaDovuta><%=datiContabili[modulo].IvaDovuta%></iv:IvaDovuta><%};%>
+                <%if(typeof datiContabili[modulo].IvaCredito != "undefined"){%><iv:IvaCredito><%=datiContabili[modulo].IvaCredito%></iv:IvaCredito><%};%>
+                <%if(typeof datiContabili[modulo].DebitoPrecedente != "undefined"){%><iv:DebitoPrecedente><%=datiContabili[modulo].DebitoPrecedente%></iv:DebitoPrecedente><%};%>
+                <%if(typeof datiContabili[modulo].CreditoPeriodoPrecedente != "undefined"){%><iv:CreditoPeriodoPrecedente><%=datiContabili[modulo].CreditoPeriodoPrecedente%></iv:CreditoPeriodoPrecedente><%};%>
+                <%if(typeof datiContabili[modulo].CreditoAnnoPrecedente != "undefined"){%><iv:CreditoAnnoPrecedente><%=datiContabili[modulo].CreditoAnnoPrecedente%></iv:CreditoAnnoPrecedente><%};%>
+                <%if(typeof datiContabili[modulo].VersamentiAutoUE != "undefined"){%><iv:VersamentiAutoUE><%=datiContabili[modulo].VersamentiAutoUE%></iv:VersamentiAutoUE><%};%>
+                <%if(typeof datiContabili[modulo].CreditiImposta != "undefined"){%><iv:CreditiImposta><%=datiContabili[modulo].CreditiImposta%></iv:CreditiImposta><%};%>
+                <%if(typeof datiContabili[modulo].InteressiDovuti != "undefined"){%><iv:InteressiDovuti><%=datiContabili[modulo].InteressiDovuti%></iv:InteressiDovuti><%};%>
+                <%if(typeof datiContabili[modulo].Acconto != "undefined"){%>
+                <iv:Metodo><%=datiContabili[modulo].Metodo%></iv:Metodo>
+                <iv:Acconto><%=datiContabili[modulo].Acconto%></iv:Acconto>
+                <%};%>
+                <%if(typeof datiContabili[modulo].ImportoDaVersare != "undefined"){%><iv:ImportoDaVersare><%=datiContabili[modulo].ImportoDaVersare%></iv:ImportoDaVersare><%};%>
+                <%if(typeof datiContabili[modulo].ImportoACredito != "undefined"){%><iv:ImportoACredito><%=datiContabili[modulo].ImportoACredito%></iv:ImportoACredito><%};%>
+            </iv:Modulo>
+            <%};%>
+        </iv:DatiContabili>
+    </iv:Comunicazione>
+</iv:Fornitura>

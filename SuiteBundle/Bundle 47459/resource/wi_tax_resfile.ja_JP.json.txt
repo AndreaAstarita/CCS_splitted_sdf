@@ -1,0 +1,587 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"グローバルトライ・キャッチエラー",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"ユーザによるエラー： "
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"グローバル値",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"このトランザクションでは編集が許可されていません。詳細は、貴社のNetSuite管理者にお問い合わせください。",
+				"id":"WARNING", "message":"警告"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"源泉徴収税の設定",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"適用先",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"個々のラインアイテム"},
+					{"id":"TOTAL_AMT", "label":"合計金額"}
+				],
+				"help":"源泉徴収税を計算する基準を選択します。"
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"源泉徴収税を自動適用",
+				"help":"トランザクションで源泉徴収税を自動的に適用するには、このボックスにチェックマークを入れます。"
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"購入時に適用可能",
+				"help":"購入トランザクションで源泉徴収税を適用可能にするには、このボックスにチェックマークを入れます。"
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"発注書のWTaxを無効にする",
+                "help":"発注書に源泉徴収税を無効にするには、このチェックボックスをオンにします。"
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"注文書でWTaxを無効にする",
+                "help":"受注に源泉徴収税を無効にするには、このチェックボックスをオンにします。"
+            },{
+				"id":"AVAILABLE_SALES", 
+				"label":"販売時に適用可能",
+				"help":"販売トランザクションで源泉徴収税を適用可能にするには、このボックスにチェックマークを入れます。"
+			},{
+				"id":"ENABLE_LOOKUP", 
+				"label":"トランザクションでの税金参照を有効化",
+				"help":"エンティティレコードまたはアイテムレコードで定義されたデフォルトの税金コードをトランザクション内で自動的に参照するには、このボックスにチェックマークを入れます。"
+			},{
+				"id":"NEXUS", 
+				"label":"ネクサス",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "選択したネクサスに対し、「源泉徴収税設定」レコードが作成されました。"
+					}
+				],
+				"help":"このレコードの適切な税金ネクサスを選択します。"
+			},{
+				"id":"TAX_POINT", 
+				"label":"課税ポイント",
+				"select": [
+					{"id":"ACCRUAL", "label":"発生時"},
+					{"id":"PAYMENT", "label":"支払時"}
+				],
+				"help":"源泉徴収税の債務、クレジット、または経費が認識される時点。"
+			}
+		]
+	},{
+		"id":"WTAX_TYPE",
+		"title":"源泉徴収税のタイプ",
+		"title_plural":"源泉徴収税のタイプ",
+		"fields":[
+			{
+				"id":"DESCRIPTION", 
+				"label":"説明",
+				"help":"この源泉徴収の税金タイプ、税金コード、または税金グループの説明を入力します。"
+			},{
+				"id":"NAME", 
+				"label":"名前",
+				"help":"この源泉徴収の税金タイプまたは税金グループの名前を入力します。"
+			},{
+				"id":"NEXUS", 
+				"label":"ネクサス",
+				"help":"このレコードの適切な税金ネクサスを選択します。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "選択したネクサスには、同じ名前の源泉徴収税タイプが既に存在します。"
+					}
+				]
+			},{
+				"id":"PURC_ACCOUNT", 
+				"label":"債務/購入税勘定",
+				"help":"購入トランザクションの源泉徴収税管理勘定科目を選択します。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "債務/購入税勘定と資産/売上税勘定は別の勘定科目に転記してください。"
+					}
+				]
+			},{
+				"id":"SALES_ACCOUNT", 
+				"label":"資産/消費税勘定",
+				"help":"販売トランザクションの源泉徴収税管理勘定科目を選択します。"
+			},{
+				"id":"TAX_BASE", 
+				"label":"源泉徴収税基準",
+				"select": [
+					{"id":"GROSS_AMT", "label":"総額"},
+					{"id":"NET_AMT", "label":"正味金額"},
+					{"id":"TAX_AMT", "label":"税額"}
+				],
+				"help":"源泉徴収税を計算する基準を選択します。",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"この源泉徴収税タイプが使用されているトランザクションがあるため、源泉徴収税の課税ベースを編集することはできません。"
+					}
+				]
+			}
+		]
+	},{
+		"id":"WTAX_CODE",
+		"title":"源泉徴収税コード",
+		"title_plural":"源泉徴収税コード",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"適用トランザクション",
+				"select": [
+					{"id":"BOTH", "label":"両方"},
+					{"id":"PURCHASES", "label":"購入"},
+					{"id":"SALES", "label":"販売"}
+				],
+				"help":"この源泉徴収の税金コードまたは税金グループが適用されるトランザクションの種類を選択します。"
+			},{
+				"id":"DESCRIPTION", 
+				"label":"説明",
+				"help":"この源泉徴収の税金タイプ、税金コード、または税金グループの説明を入力します。"
+			},{
+				"id":"EFFECTIVE_FROM", 
+				"label":"適用開始日",
+				"help":"この源泉徴収税コードが有効になる日付を入力します。"
+			},{
+				"id":"INACTIVE", 
+				"label":"無効",
+				"help":"この源泉徴収税コードを無効にするには、このボックスにチェックマークを入れます。"
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"子（連結子会社）を含める",
+				"help":"子の連結子会社を含めます。"
+			},{
+				"id":"NAME", 
+				"label":"税金コード",
+				"help":"この税金コードの名前を入力します。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "選択した源泉徴収税タイプのネクサスには、同じ名前の&1が既に存在します。"
+					}
+				]
+			},{
+				"id":"PERCENTAGE_BASE", 
+				"label":"基準の割合",
+				"help":"源泉徴収税の計算時に使用される基準額の割合を入力します。 <br><br>この値はデフォルトで100%に設定されます。"
+			},{
+				"id":"RATE", 
+				"label":"レート",
+				"help":"適切な源泉徴収税率をパーセント値で入力します。 <br><br>例: 8% <br><br>このパーセント値は、トランザクションでこの源泉徴収税コードをを選択する際に計算されます。"
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"連結",
+				"help":"どの連結子会社でこの源泉徴収の税金コードや税金コードグループが使用されるかを決定します。OneWorldを使用している場合、NetSuiteにはこのフィールドが表示されます。ドロップダウンリストに適用可能な連結子会社のリストが表示されます。「連結」フィールドでは、コロンによって「親」（左側）と「子」（右側）が区別されます。 "
+			},{
+				"id":"TAX_AGENCY", 
+				"label":"税務当局",
+				"help":"税務当局"
+			},{
+				"id":"VALID_UNTIL", 
+				"label":"有効期限",
+				"help":"この源泉徴収税コードの有効期限が切れる日付を入力します。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "有効期限日は、適用開始日より後にしてください。"
+					}
+				]
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"源泉徴収税の設定",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"源泉徴収税のタイプ",
+				"help":"作成する源泉徴収の税金コードまたは税金グループのタイプを選択します。  <br><br>このタイプの源泉徴収税の税金管理勘定科目がデフォルトで選択されます。 <br><br>新しい源泉徴収税のタイプは、「設定」 > 「源泉徴収税」 > 「税金タイプ」で作成できます。"
+			},{
+				"id":"WTAX_BASE", 
+				"label":"源泉徴収税の基準",
+				"help":"源泉徴収税を計算する基準を選択します。"
+			},{
+				"id":"STATE", 
+				"label":"都道府県"
+			},{
+				"id":"COUNTRY", 
+				"label":"国"
+			},{
+				"id":"NEW", 
+				"label":"新規 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"ネクサス"
+			}
+		],
+		"notif_msg": [
+			{
+				"id":"NOTIFMSG1", 
+				"message": "このレコードを編集すると、次のメンバーである以下の源泉徴収税グループが更新されます"
+			}
+		]
+	},{
+		"id":"WTAX_GROUP",
+		"title":"源泉徴収税グループ",
+		"title_plural":"源泉徴収税グループ",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"適用トランザクション",
+				"select": [
+					{"id":"PURCHASES", "label":"購入"},
+					{"id":"SALES", "label":"販売"}
+				],
+				"help":"この源泉徴収の税金コードまたは税金グループが適用されるトランザクションの種類を選択します。"
+			},{
+				"id":"DESCRIPTION", 
+				"label":"説明",
+				"help":"この源泉徴収の税金タイプ、税金コード、または税金グループの説明を入力します。"
+			},{
+				"id":"INACTIVE", 
+				"label":"無効",
+				"help":"この源泉徴収税コードを無効にするには、このボックスにチェックマークを入れます。"
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"子（連結子会社）を含める",
+				"help":"子の連結子会社を含めます。"
+			},{
+				"id":"NAME", 
+				"label":"名前",
+				"help":"この源泉徴収の税金タイプまたは税金グループの名前を入力します。"
+			},{
+				"id":"RATE", 
+				"label":"レート",
+				"help":"適切な源泉徴収税率をパーセント値で入力します。  <br><br>例: 8% <br><br>このパーセント値は、トランザクションでこの源泉徴収税コードをを選択する際に計算されます。"
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"連結",
+				"help":"どの連結子会社でこの源泉徴収の税金コードや税金コードグループが使用されるかを決定します。OneWorldを使用している場合、NetSuiteにはこのフィールドが表示されます。ドロップダウンリストに適用可能な連結子会社のリストが表示されます。「連結」フィールドでは、コロンによって「親」（左側）と「子」（右側）が区別されます。 "
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"源泉徴収税の設定",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"源泉徴収税のタイプ",
+				"help":"作成する源泉徴収の税金コードまたは税金グループのタイプを選択します。  <br><br>このタイプの源泉徴収税の税金管理勘定科目がデフォルトで選択されます。 <br><br>新しい源泉徴収税のタイプは、「設定」 > 「源泉徴収税」 > 「税金タイプ」で作成できます。"
+			},{
+				"id":"WTAX_BASE", 
+				"label": "源泉徴収税基準",
+				"help": "選択された源泉徴収税タイプの税基盤が表示されます。"
+			},{
+				"id":"NEW", 
+				"label":"新規 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"ネクサス"
+			}
+		],
+		"subtab": [
+			{
+				"id":"WTAX_CODES", 
+				"label":"源泉徴収税コード",
+				"fields": [
+					{
+						"id":"BASIS", 
+						"label":"課税基準"
+					},{
+						"id":"TYPE", 
+						"label":"源泉徴収税のタイプ"
+					},{
+						"id":"TAX_BASE", 
+						"label":"源泉徴収税の基準"
+					},{
+						"id":"WTAX_CODE", 
+						"label":"源泉徴収税コード"
+					},{
+						"id":"RATE", 
+						"label":"レート"
+					}
+				]
+			}
+		],
+		"error_msg": [
+			{
+				"id":"ERRMSG1",
+				"message": "選択した源泉徴収税タイプのネクサスには、同じ名前の&1が既に存在します。"
+			},{
+				"id":"ERRMSG2", 
+				"message": "源泉徴収税コードには、同じ源泉徴収税基準を含める必要があります。源泉徴収税タイプの設定を確認してください。"
+			}
+		]
+	},{
+		"id":"RECORD",
+		"field": [
+			{ "id":"NEW", "label":"新規 &1" },
+			{ "id":"YES", "label":"はい" },
+			{ "id":"NO", "label":"いいえ" }
+		],
+		"button": [
+			{ "id":"NEW", "label":"新規" },
+			{ "id":"CANCEL", "label":"キャンセル" },
+			{ "id":"DELETE", "label":"削除" },
+			{ "id":"SAVE", "label":"保存" }
+		],
+		"validation_msg":[
+			{ "id":"DELETE_RECORD", "message":"このレコードを削除しますか?" }
+		],
+		"error_msg":[
+			{ "id":"PROB_FOUND", "message":"問題が見つかりました。" }
+		]
+	},{
+		"id":"TRANS_CS",
+		"form_reload": [
+			{
+				"id":"RELOADMSG1", 
+				"message": "源泉徴収税を適用するには、このフォームを再度読み込む必要があります。加えた変更内容は保存されません。"
+			},{
+				"id":"RELOADMSG2", 
+				"message": "フォームを再度読み込む必要があります。加えた変更内容は保存されません。"
+			}
+		],
+		"form_details": [
+			{
+				"id":"WTAX_CODE", 
+				"message": "源泉徴収税コードを選択してください。"
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "適用サブタブお支払いする請求書の隣に再チェック'適用'ボックスに源泉徴収税の支払額ネットを表示する。"
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "適用サブタブあなたが支払いたい法案の隣に再チェック'適用'ボックスに源泉徴収税の支払額ネットを表示する。"
+			}
+		],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "すべての源泉徴収税タイプの総源泉徴収税額がゼロ以下にすることはできません。これは、トランザクションに適用され、該当するすべての源泉徴収税グループの金額の内訳を含む。"
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "源泉徴収税のポイントに設定されている場合、トランザクションの割引を適用することはサポートされていません \"発生時。\""
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "源泉徴収税のポイントに設定されている場合、トランザクションの割引を適用することはサポートされていません \"発生時。\""
+			}
+		]
+	},{
+		"id":"TRANS_UE",
+		"field": [
+			{ "id":"AMOUNT", "label":"金額" },
+			{
+				"id":"APPLIES_TO", 
+				"label":"適用対象",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"個々のラインアイテム"},
+					{"id":"TOTAL_AMT", "label":"合計金額"}
+				],
+				"help":"源泉徴収税を計算する基準を選択します。"
+			},
+			{ "id":"APPLY_WH_TAX", "label":"源泉徴収税を適用しますか?" },
+			{
+				"id":"BASE_AMT", 
+				"label":"基準額",
+				"help":"源泉徴収税を計算する基準値。"
+			},
+			{ "id":"DATE", "label":"日付" },
+			{ "id":"REF_NO", "label":"参照番号" },
+			{ 
+				"id":"TAX_AMOUNT", 
+				"label":"税額",
+				"help":"源泉徴収税の金額。"
+			},
+			{ 
+				"id":"TAX_CODE", 
+				"label":"税金コード",
+				"help":"該当する源泉徴収の税金コードまたは税金グループ。" 
+			},
+			{ 
+				"id":"TAX_RATE", 
+				"label":"税率",
+				"help": "該当する源泉徴収の税率。" 
+			},
+			{ "id":"TOTAL", "label":"合計" },
+			{ "id":"TYPE", "label":"タイプ" },
+			{ "id":"WITHHELD", "label":"源泉徴収済" },
+			{ "id":"WTAX_AMT", "label":"源泉徴収税額" },
+			{ "id":"WTAX_BASE_AMT", "label":"源泉徴収税基準額" },
+			{ "id":"WTAX_CODE", "label":"源泉徴収税コード " },
+			{ "id":"WTAX_RATE", "label":"源泉徴収税率" },
+			{ "id":"BILL_PAYMENT", "label":"仕入請求書支払" },
+			{ "id":"INVOICE_PAYMENT", "label":"請求書支払" },
+			{ "id":"BILL_CREDIT", "label":"前払金/買掛金調整" },
+			{ "id":"CREDIT_MEMO", "label":"クレジットメモ" }
+		],
+		"subtab":[
+			{ "id":"WTAX", "label":"源泉徴収税" }
+		],
+		"button": [
+			{ "id":"GO_BACK", "label":"戻る" }
+		],
+		"field_msg": [
+			{
+				"id":"CANCEL_WTAX_BILL_CREDIT",
+				"message":"無効な出金票 からの源泉徴収税の前払金/買掛金調整をキャンセルしました &1"
+			},{
+				"id":"CANCEL_WTAX_CREDIT_MEMO",
+				"message":"無効な請求書支払 からの源泉徴収税のクレジットメモをキャンセルしました &1"
+			},{
+				"id":"AMOUNT", "message":"金額"
+			},{
+				"id":"WTAX_AMT",
+				"message":"Withholding Tax Amount for &1"
+			},{
+				"id":"REF_NO", "message":"参照番号"
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"この前払金/買掛金調整は、関連する支払請求書の源泉徴収税額を反映します。"
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"この支払請求書には、適用済の支払（該当する源泉徴収税の正味）が既に記載されています。"
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"このクレジットメモは、関連する支払請求書の源泉徴収税額を反映します。"
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"この請求書には、適用済の支払（該当する源泉徴収税の正味）が既に記載されています。"
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"このトランザクションでは編集が許可されていません。詳細は、貴社のNetSuite管理者にお問い合わせください。"
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"NetSuite情報"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"警告"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"複数倉庫の在庫管理が有効になっている場合、注文書の「場所」は必須項目です。"
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"マルチロケーションインベントリがオンになっている請求書には、Locationの値は必須です。"
+			}, {
+				"id":"ERROR",
+				"message":"エラー"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"設定されているの国/子会社に、次の設定の税コードが少なくとも一つあることを確認してください。：<br>税率= 0.00％<br>名前=非課税<br>無効= 偽(チェックボックスにマークなし)"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"現在の国/子会社のために次の設定でGST / PSTまたはHST税コードを持つ少なくとも税グループがあることを確認してください：<br><br>レート=0.00％<br>付加価値税（VAT）のレポートから=真（チェックボックスをマークする必要があります）を除外<br>非アクティブ= 偽（チェックボックスをマークしてはいけません）"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"設定されているの国/子会社に、次の設定の税コードが少なくとも一つあることを確認してください。：<br>税率= 0.00％<br>税金レポートから除外= 真 (チェックボックスにマークあり)<br>無効= 偽(チェックボックスにマークなし)<br><br>ヒント：通常、上記の設定は名前/コードに \"UNDEF_\"が含まれている税コードの設定となります。"
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"仕入先に対する源泉徴収税（詳細）" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"仕入先別源泉徴収税(四半期) - 期間" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"月次仕入先別源泉徴収税 - 期間" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"源泉徴収された顧客のリスト" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"顧客による源泉徴収税（詳細）" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"顧客による源泉徴収税" },
+			{ "id":"FROM", "title":"開始" },
+			{ "id":"TO", "title":"終了" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"源泉徴収された顧客のリスト" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"ベンダー（要約）の源泉徴収税" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"お客様（まとめ）が源泉徴収税" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"源泉徴収税コードによる購入（詳細）" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"税金が源泉徴収されたことにより購入のリスト（詳細）" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"源泉徴収税コード（要約）による購入" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"税金が源泉徴収されたことにより購入のリスト（要約）" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"源泉徴収税コード別売上高（詳細）" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"税金が源泉徴収されたことにより売上高のリスト（詳細）" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"源泉徴収税コード（要約）別売上高" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"税金が源泉徴収されたことにより売上高のリスト（要約）" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"源泉徴収義務者名" },
+			{ "id":"AMT_INCOME_PMNT", "label":"所得支払の金額" },
+			{ "id":"AMT_TAX_WHELD", "label":"源泉徴収税の金額" },
+			{ "id":"CLASSIFICATION", "label":"分類" },
+			{ "id":"COMPANY", "label":"会社" },
+			{ "id":"CORPORATION", "label":"会社（登記名）" },
+			{ "id":"DESCRIPTION", "label":"説明" },
+			{ "id":"END_OF_REPORT", "label":"レポートの終了" },
+			{ "id":"FIRST_NAME", "label":"名" },
+			{ "id":"GRAND_TOTAL", "label":"総合計" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"個人",
+				"long_label":"個人（姓、名、ミドルネーム）" 
+			},
+			{ "id":"LAST_NAME", "label":"姓" },
+			{ "id":"MEMO", "label":"メモ" },
+			{ "id":"MIDDLE_NAME", "label":"ミドルネーム" },
+			{ "id":"NEXUS", "label":"ネクサス" },
+			{ "id":"PAYEE_NAME", "label":"源泉徴収義務者名" },
+			{ "id":"PERIOD_FROM", "label":"期間" },
+			{ "id":"PERIOD_TO", "label":"～" },
+			{ "id":"REFERENCE_NO", "label":"取引番号" },
+			{ "id":"SEQ_NO", "label":"連続番号" },
+			{ "id":"SUBSIDIARY", "label":"連結" },
+			{ "id":"TAX_CODE", "label":"税金コード" },
+			{ "id":"TAX_PERIOD", "label":"税期間" },
+			{ "id":"TAX_RATE", "label":"源泉徴収税率" },
+			{ "id":"TAX_REG_NO", "label":"納税登録番号" },
+			{ "id":"TAX_TYPE", "label":"税金タイプ" },
+			{ "id":"TIN", "label":"納税者番号" },
+			{ "id":"TRANSACTION_TYPE", "label":"トランザクションタイプ" },
+			{ "id":"WTAX_RATE", "label":"源泉徴収税率" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"なし" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"送信" },
+			{ "id":"PRINT_PDF", "label":"PDFを印刷" },
+			{ "id":"SAVE_CSV", "label":"エクスポート - CSV" },
+			{ "id":"EXPORT_DAT", "label":"エクスポート - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"条件に戻る" }
+		]
+	}
+]

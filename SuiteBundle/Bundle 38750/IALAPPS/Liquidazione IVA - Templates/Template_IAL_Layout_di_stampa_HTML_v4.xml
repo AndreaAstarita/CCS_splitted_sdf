@@ -1,0 +1,765 @@
+<content xmlns:clu_fw_xmltemplate="http://www.clustin.com/fw_xmltemplate/1.0">
+    <div>
+        <h1 align="center" style="font-weight:bold; font-size:large"><clu_fw_xmltemplate:marker id="LBL_COMPANYNAME"/></h1>
+        <h2 align="center" style="font-weight:bold; font-size:large"><clu_fw_xmltemplate:marker id="LBL_VATSETTLEMENT_DESCRIPTION"/></h2>
+        <table align="center" style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <tr>
+                <th colspan = "6" style="font-weight:bold; font-size:16px"><clu_fw_xmltemplate:marker id="LBL_PURCHASES"/></th>
+            </tr>
+            <tr style="background-color:darkgray;">
+                <th style="width:100px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE"/></th>
+                <th style="font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION"/></th>
+                <th style="width:60px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE"/></th>
+                <th style="width:90px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_NONDEDUCTIBLE"/></th>
+            </tr>
+            <tbody>
+                <tr>
+                    <td colspan = "6" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_NATIONAL"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="PURCHASES_NATIONAL">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:90px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:90px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "6" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_INTRA_UE"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="PURCHASES_INTRA_UE">
+                        <tr >
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:90px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:90px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "6" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_EXTRA_UE"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="PURCHASES_EXTRA_UE">
+                        <tr >
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:90px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+
+
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:90px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "6" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_NATIONAL_RCH"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="PURCHASES_NATIONAL_RCH">
+                        <tr >
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:90px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+
+
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:90px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_TAXAMOUNT_NONDEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "6"></td>
+                </tr>
+                <tr>
+                    <td colspan = "3" style="font-size:14px; font-weight:bold; border-top:2.5px solid black; background-color:lightgrey;"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_TOTAL"/></td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div align="left" style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:90px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_TAXAMOUNT_NONDEDUCTIBLE" /></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table align="center" style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <tr>
+                <th colspan = "5" style="font-weight:bold; font-size:16px"><clu_fw_xmltemplate:marker id="LBL_SALES"/></th>
+            </tr>
+            <tr style="background-color:darkgray;">
+                <th style="width:100px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE"/></th>
+                <th style="font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION"/></th>
+                <th style="width:60px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE"/></th>
+            </tr>
+            <tbody>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_SALES_NATIONAL"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="SALES_NATIONAL">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_SALES_INTRA_UE"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="SALES_INTRA_UE">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_INTRA_UE_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_INTRA_UE_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_SALES_EXTRA_UE"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="SALES_EXTRA_UE">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_EXTRA_UE_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_EXTRA_UE_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_SALES_NATIONAL_RCH"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="SALES_NATIONAL_RCH">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_RCH_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_RCH_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5"></td>
+                </tr>
+                <tr>
+                    <td colspan = "3" style="font-size:14px; font-weight:bold; border-top:2.5px solid black; background-color:lightgrey;"><clu_fw_xmltemplate:marker id="LBL_SALES_TOTAL"/></td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div align="left" style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table align="center" style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <tr>
+                <th colspan = "5" style="font-weight:bold; font-size:16px"><clu_fw_xmltemplate:marker id="LBL_ESALES"/></th>
+            </tr>
+            <tr style="background-color:darkgray;">
+                <th style="width:100px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE"/></th>
+                <th style="font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION"/></th>
+                <th style="width:60px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE"/></th>
+            </tr>
+            <tbody>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_ESALES_NATIONAL"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="ESALES_NATIONAL">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NATIONAL_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5"></td>
+                </tr>
+                <tr>
+                    <td colspan = "3" style="font-size:14px; font-weight:bold; border-top:2.5px solid black; background-color:lightgrey;"><clu_fw_xmltemplate:marker id="LBL_ESALES_TOTAL"/></td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div align="left" style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table align="center" style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <tr>
+                <th colspan = "5" style="font-weight:bold; font-size:16px"><clu_fw_xmltemplate:marker id="LBL_VATMOSS"/></th>
+            </tr>
+            <tr style="background-color:darkgray;">
+                <th style="width:100px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE"/></th>
+                <th style="font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION"/></th>
+                <th style="width:60px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE"/></th>
+            </tr>
+            <tbody>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_VATMOSS_NATIONAL"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="VATMOSS_NATIONAL">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NATIONAL_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NATIONAL_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5"></td>
+                </tr>
+                <tr>
+                    <td colspan = "3" style="font-size:14px; font-weight:bold; border-top:2.5px solid black; background-color:lightgrey;"><clu_fw_xmltemplate:marker id="LBL_VATMOSS_TOTAL"/></td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div align="left" style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table align="center" style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <tr>
+                <th colspan = "5" style="font-weight:bold; font-size:16px"><clu_fw_xmltemplate:marker id="LBL_CASHSALES"/></th>
+            </tr>
+            <tr style="background-color:darkgray;">
+                <th style="width:100px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE"/></th>
+                <th style="font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION"/></th>
+                <th style="width:60px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX"/></th>
+                <th style="width:110px; font-weight:bold; font-size:12px;"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE"/></th>
+            </tr>
+            <tbody>
+                <tr>
+                    <td colspan = "5" style="background-color:lightgrey; font-weight:bold; font-size:14px"><clu_fw_xmltemplate:marker id="LBL_CASHSALES_NATIONAL"/></td>
+                </tr>
+                <clu_marker_set_wrapper>
+                    <clu_fw_xmltemplate:marker_set id="CASHSALES_NATIONAL">
+                        <tr>
+                            <td style="width:100px; font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXCODE"/></td>
+                            <td style="font-size:11px;"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION"/></td>
+                            <td align="right" style="font-size:11px; width:60px"><clu_fw_xmltemplate:marker_set_column id="TAXRATE"/></td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX"/></div>
+                            </td>
+                            <td align="right" style="font-size:11px; width:110px">
+                                <div style="width:10%; float:left;">&#8364;</div>
+                                <div style="width:90%"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE"/></div>
+                            </td>
+                        </tr>
+                    </clu_fw_xmltemplate:marker_set>
+                </clu_marker_set_wrapper>
+                <tr>
+                    <td colspan = "3"></td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NATIONAL_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black;font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan = "5"></td>
+                </tr>
+                <tr>
+                    <td colspan = "3" style="font-size:14px; font-weight:bold; border-top:2.5px solid black; background-color:lightgrey;"><clu_fw_xmltemplate:marker id="LBL_CASHSALES_TOTAL"/></td>
+                    <td align="right" style="font-weight:bold;  border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div align="left" style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NETAMOUNTNOTAX"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; border-top:2.5px solid black; background-color:lightgrey; font-size:11px; width:110px">
+                        <div style="width:10%; float:left;">&#8364;</div>
+                        <div style="width:90%"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_TAXAMOUNT_DEDUCTIBLE"/></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table style="border:1px solid black;width:100%; margin-bottom:30px; border-spacing: 0;">
+            <thead>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:14px; background-color:darkgray; padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_SUMMARY_OF_PERIOD"/></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_GROSS_TAXAMOUNT_DEBIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="GROSS_TAXAMOUNT_DEBIT_OF_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_GROSS_TAXAMOUNT_CREDIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="GROSS_TAXAMOUNT_CREDIT_OF_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; solid black;font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_SPLIT_PAYMENT_DEBIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="SPLIT_PAYMENT_DEBIT_OF_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_SPLIT_PAYMENT_CREDIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="SPLIT_PAYMENT_CREDIT_OF_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; solid black;font-size:11px; width:110px"></td>
+                </tr>
+
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_VAT_MOSS_DEBIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="VAT_MOSS_DEBIT_OF_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_VAT_MOSS_CREDIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="VAT_MOSS_CREDIT_OF_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; solid black;font-size:11px; width:110px"></td>
+                </tr>
+
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_DEBIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="TAXAMOUNT_DEBIT_OF_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_CREDIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="TAXAMOUNT_CREDIT_OF_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; solid black;font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_TOTAL_TAXAMOUNT_CREDIT_DEBIT_OF_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="TOTAL_TAXAMOUNT_CREDIT_OF_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="TOTAL_TAXAMOUNT_DEBIT_OF_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:14px; background-color:darkgray; padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_SUMMARY"/></th>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_PAID"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_PAID"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"> </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_USED_BEFORE_CURRENT_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_USED_BEFORE_CURRENT_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_USED_IN_CURRENT_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_USED_IN_CURRENT_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_REMAINING"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_REMAINING"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:14px; background-color:darkgray; padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_SUMMARY"/></th>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="VAT_CREDIT"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_USED_IN_CURRENT_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div align="right" style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="VAT_CREDIT_USED_IN_CURRENT_PERIOD"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_REMAINING"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="VAT_CREDIT_REMAINING"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:14px; background-color:darkgray; padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_SUMMARY"/></th>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_USED_BEFORE_CURRENT_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_USED_BEFORE_CURRENT_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_USED_IN_CURRENT_PERIOD"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_USED_IN_CURRENT_PERIOD"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_REMAINING"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_REMAINING"/></div>
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                </tr>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:14px; background-color:darkgray;"><clu_fw_xmltemplate:marker id="LBL_INTEREST_VAT_SETTLEMENT_QUARTERLY_SUMMARY"/></th>
+                </tr>
+                <tr>
+                    <td align="right" style="font-weight:bold; font-size:11px;"><clu_fw_xmltemplate:marker id="LBL_INTEREST_VAT_SETTLEMENT_QUARTERLY"/></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px"></td>
+                    <td align="right" style="font-weight:bold; font-size:11px; width:110px">
+                        <div style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%"><clu_fw_xmltemplate:marker id="INTEREST_VAT_SETTLEMENT_QUARTERLY"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <th align="left" colspan = "3" style="font-weight:bold; font-size:15px; background-color:darkgray; padding:3px 3px 3px 3px;"><clu_fw_xmltemplate:marker id="LBL_VATSETTLEMENT_SUMMARY_OF_PERIOD"/></th>
+                </tr>
+                <tr>
+                    <td align="left" style="font-size:13px; font-weight:bold;  background-color:rgb(221,217,196); padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_TOTAL_VAT_CREDIT_DEBIT"/></td>
+                    <td align="right" style="font-size:13px; background-color:rgb(221,217,196);">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%;"><clu_fw_xmltemplate:marker id="TOTAL_VAT_CREDIT"/></div>
+                    </td>
+                    <td align="right" style="font-size:13px; background-color:rgb(221,217,196);">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%;"><clu_fw_xmltemplate:marker id="TOTAL_VAT_DEBIT"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" style="font-size:12px; font-weight:bold;  background-color:rgb(221,217,196); padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_VAT_SUMMARY_OTHER_TAX"/></td>
+                    <td style="font-size:12px; background-color:rgb(221,217,196);">&#160;</td>
+                    <td align="right" style="font-size:12px; background-color:rgb(221,217,196);">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%;"><clu_fw_xmltemplate:marker id="VAT_SUMMARY_OTHER_TAX"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" style="font-size:12px; font-weight:bold;  background-color:rgb(221,217,196); padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_VAT_REFUND_ANNUAL"/></td>
+                    <td style="font-size:12px; background-color:rgb(221,217,196);">&#160;</td>
+                    <td align="right" style="font-size:12px; background-color:rgb(221,217,196);">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%;"><clu_fw_xmltemplate:marker id="VAT_REFUND_ANNUAL"/></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" style="font-size:12px; font-weight:bold;  background-color:rgb(221,217,196); padding:2px 2px 2px 2px;"><clu_fw_xmltemplate:marker id="LBL_VAT_REFUND_INTRA_ANNUAL"/></td>
+                    <td style="font-size:12px; background-color:rgb(221,217,196);">&#160;</td>
+                    <td align="right" style="font-size:12px; background-color:rgb(221,217,196);">
+                        <div align="center" style="font-weight:bold; width:10%; float:left;">&#8364;</div>
+                        <div style="font-weight:bold; width:90%;"><clu_fw_xmltemplate:marker id="VAT_REFUND_INTRA_ANNUAL"/></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</content>

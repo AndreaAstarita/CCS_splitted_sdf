@@ -1,0 +1,403 @@
+<pdf>
+    <%
+    var arrotondaNumero = function(params) {
+    var number = params.number;
+    var decimali = params.decimali||2;
+
+    var potenza10 = 1;
+    for (var i = 0; i < decimali; i++)
+    {
+    potenza10 *= 10;
+    }
+
+    var numberShifted = Math.round(number * potenza10);
+
+    return numberShifted / potenza10;
+    };
+
+    _formatNumber = function(params) {
+    var number = params.number;         // numero da formattare
+    var sepDecimale = params.sepDecimale||',';           // separatore decimale
+    var sepMigliaia = params.sepMigliaia||'.';           // separatore delle migliaia
+    var decimali = params.decimali||2;             // numero di cifre decimali
+    var bArrotonda = params.bArrotonda||true;           // se vale true, il numero viene arrotondato, altrimenti troncato
+
+    if (bArrotonda)
+    {
+    number = arrotondaNumero({
+    number: number,
+    decimali: decimali
+    });
+    }
+
+    // ----------------------------
+    number = '' + parseFloat(number);
+    // ----------------------------
+    var saParti = number.split('.');
+    // ----------------------------
+    var parteDecimale = '';
+    if (saParti.length > 1)
+    {
+    parteDecimale = saParti[1];
+    }
+    for (var i = 0; i < decimali; i++)
+    {
+    parteDecimale += '0';
+    }
+    parteDecimale = parteDecimale.substr(0, decimali);
+    if (parteDecimale.length > 0)
+    {
+    parteDecimale = sepDecimale + parteDecimale;
+    }
+    // ----------------------------
+    var parteIntera = saParti[0];
+    if (sepMigliaia != '')
+    {
+    var regexp = /(\d+)(\d{3})/;
+    while (regexp.test(parteIntera))
+    {
+    parteIntera = parteIntera.replace(regexp, '$1' + sepMigliaia + '$2');
+    }
+    }
+    // ----------------------------
+    return parteIntera + parteDecimale;
+    };
+
+    var _formatDate = function(dateStr){
+        return dateStr;
+    };
+    %>
+    <head>
+        <style type="text/css">
+            table {
+                <%if(templateData.UIContext){%>
+                    font-size: 10px;
+                <%}else{%>
+                    font-size: 7px;
+                <%}%>
+                table-layout: fixed;
+            }
+
+            html, body {
+                width: 100%;
+                margin: 0;
+                display: table;
+            }
+
+            th {
+                font-weight: bold;
+                font-size: 8pt;
+                vertical-align: middle;
+                padding: 5px 6px 3px;
+                background-color: #e3e3e3;
+                color: #333333;
+            }
+
+            .title {
+                width: 100%;
+                font-weight: bold;
+                text-align: center;
+                font-size: 14px;
+                padding-top: 4px;
+            }
+
+            .smallTitle {
+                font-weight: bold;
+                text-align: center;
+                font-size: 12px;
+                padding-top: 4px;
+            }
+
+            .rowstable {
+                width: 100%;
+                font-family: sans-serif;
+            }
+
+            .row0 {
+                background-color: rgb(247, 247, 247);
+            }
+
+            .row1 {
+                background-color: rgb(260, 260, 260);
+            }
+
+            .bold {
+                font-weight: bold;
+                <%if(templateData.UIContext){%>
+                   font-size: 12px;
+                <%}else{%>
+                    font-size: 9px;
+                <%}%>
+            }
+
+            .subsidiaryInfo span {
+                margin-left: 20px;
+            }
+
+            img {
+                z-index: -1;
+            }
+
+            .b-bottom {
+                border-bottom: 1px solid black;
+            }
+
+            .b-top {
+                border-top: 1px solid black;
+            }
+
+            .b-right {
+                border-right: 1px solid black;
+            }
+
+            .b-left {
+                border-left: 1px solid black;
+            }
+
+            .legalname {
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .header-table {
+                border: 1px solid black;
+                margin: 0 auto;
+                width: 100%;
+                padding: 5px;
+                font-family: sans-serif;
+            }
+
+            .header-table tr td {
+                padding: 5px;
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+    <body padding="0.3in 0.4in 0.3in 0.4in" size="A4-LANDSCAPE">
+
+    <table cellpadding="0" cellspacing="0" class="header-table">
+        <tr>
+            <td colspan="3"><p align="center" class="title">Liquidazione IVA</p></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="legalname"><%=templateData.additionalInfo.subsidiaryInfo.companyLegalName%></td>
+            <td align="right">Dal <%=_formatDate(templateData.startDate)%> al <%=_formatDate(templateData.endDate)%><br/>
+                            Aggiornato al: <%=templateData.lastUpdate%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> <%=templateData.additionalInfo.subsidiaryInfo.vatRegNumberLabel%>
+                <%=templateData.additionalInfo.subsidiaryInfo.vatRegNumber%> - Codice Fiscale: <%=templateData.additionalInfo.subsidiaryInfo.fiscalCode%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Codice Attività:
+                <%=templateData.additionalInfo.subsidiaryInfo.atecoActivityCode%> -
+                <%=templateData.additionalInfo.subsidiaryInfo.atecoActivityDescription%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Indirizzo:
+                <%=templateData.additionalInfo.subsidiaryInfo.companyAddress%>
+            </td>
+        </tr>
+    </table>
+
+<%_.each(templateData.vatSettlement.summaries, function(summary){%>
+<table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+    <tr>
+        <td></td>
+        <td width="15%"></td>
+        <td width="15%"></td>
+        <td width="25%"></td>
+        <td width="15%"></td>
+        <td width="15%"></td>
+        <td width="15%"></td>
+    </tr>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" colspan="6" align="center" class="smallTitle b-bottom"><%=summary.vatType%></td>
+    </tr>
+
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+
+        <td colspan="3" class="b-bottom b-left"></td>
+        <td valign="middle" align="center" class="bold b-bottom b-right b-left" colspan="3">Totali</td>
+    </tr>
+
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+
+        <td valign="middle" align="left" class="bold" style="border-bottom:1px solid black;">Codice</td>
+        <td valign="middle" align="left" class="bold b-bottom">Aliq/Esenz/Non imp</td>
+
+        <td valign="middle" align="center" class="bold b-bottom"></td>
+
+        <td valign="middle" align="right" class="bold b-bottom">Imponibile</td>
+        <td valign="middle" align="right" class="bold b-bottom">Imposta</td>
+        <td valign="middle" align="right" class="bold b-bottom">Imposta<br/>Indetraibile</td>
+    </tr>
+
+    <%_.each(summary.sections, function(section){%>
+    <tr style="border-top: solid gray 1px">
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td class="bold" colspan="6" valign="middle"><%=section.name%></td>
+    </tr>
+    <%_.each(section.lines, function(line, lineIndex){%>
+    <%var rowclass = "row"+lineIndex%2;%>
+    <tr class="<%=rowclass%>">
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+
+        <td valign="middle" align="left"><%=line.name%></td>
+        <td valign="middle" align="left"><%=_formatNumber({number: line.rate})%>%</td>
+
+        <td valign="middle" align="left"><%=line.description%></td>
+
+        <td valign="middle" align="right"><%=_formatNumber({number: line.baseAmount})%></td>
+        <td valign="middle" align="right"><%=_formatNumber({number: line.deductibleVatAmount})%></td>
+        <td valign="middle" align="right"><%=_formatNumber({number: line.nonDeductibleVatAmount})%></td>
+    </tr>
+    <%});%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td class="bold" colspan="3" valign="middle" align="right"></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: section.totalBaseAmount})%></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: section.totalDeductibleVatAmount})%></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: section.totalNonDeductibleVatAmount})%></td>
+    </tr>
+    <%});%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td class="bold" colspan="3" valign="middle" align="right">Totale <%=summary.vatType%></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: summary.totalBaseAmount})%></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: summary.totalDeductibleVatAmount})%></td>
+        <td class="bold" valign="middle" align="right"><%=_formatNumber({number: summary.totalNonDeductibleVatAmount})%></td>
+    </tr>
+</table>
+<%});%>
+<hr style="width:100%;"/>
+<table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+    <tr>
+        <td></td>
+        <td width="70%"></td>
+        <td width="15%"></td>
+        <td width="15%"></td>
+    </tr>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">Totale Lordo IVA a debito del periodo</td>
+        <td valign="middle" align="right" class="bold"><%=_formatNumber({number: templateData.vatSettlement.totalDebitVatAmount})%></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">Totale Lordo IVA a credito del periodo</td>
+        <td valign="middle" align="right" class="bold"><%=_formatNumber({number: templateData.vatSettlement.totalCreditVatAmount})%></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">
+            <% if(templateData.vatSettlement.isVatGroup){
+                var periodIsOnDebitLocal = templateData.vatSettlement.periodIsOnDebitOriginal;
+              }else{
+                var periodIsOnDebitLocal = templateData.vatSettlement.periodIsOnDebit;
+            }%>
+            <%if(periodIsOnDebitLocal){%>
+                Totale IVA a debito
+            <%}else{%>
+                Totale IVA a credito
+            <%}%>
+        </td>
+            <%if(templateData.vatSettlement.isVatGroup){%>
+                <td valign="middle" align="right" class="bold"><%=_formatNumber({number: Math.abs(templateData.vatSettlement.totalVatAmountOriginal)})%></td>
+            <%}else{%>
+                <td valign="middle" align="right" class="bold"><%=_formatNumber({number: templateData.vatSettlement.totalAbsoluteVatAmount})%></td>
+            <%}%>
+        <td></td>
+    </tr>
+    <%if(templateData.vatSettlement.isVatGroup){%>
+        <tr>
+            <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+            <td valign="middle" align="right" class="bold">
+                <%if(templateData.vatSettlement.totalBalanceControlledSubsidiaries <= 0){%> 
+                    Totale iva a credito del periodo riportato da società controllate
+                <%}else{%>
+                    Totale iva a debito del periodo riportato da società controllate
+                <%}%>
+            </td>
+            <td valign="middle" align="right" class="bold"><%=_formatNumber({number: (Math.abs(templateData.vatSettlement.totalBalanceControlledSubsidiaries) || 0)})%></td>
+            <td></td>
+        </tr>
+    <%}%>
+    <%_.each(templateData.vatSettlement.additionalCredits, function(credit){%>
+        <%if(credit.id != 'vatDeposit' || templateData.isLastPeriod == true){%>
+        <tr>
+            <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+            <td valign="middle" align="right" class="bold"><%=credit.label%></td>
+            <td valign="middle" align="right" class="bold"><%=_formatNumber({number: (credit.value || 0)})%></td>
+            <td></td>
+        </tr>
+        <%}%>
+    <%});%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">
+            <%if(templateData.vatSettlement.isVatGroup){%>
+                <%if(templateData.vatSettlement.finalPeriodIsOnDebit){%>
+                    Totale iva di gruppo a debito  del periodo
+                <%}else{%>
+                    Totale iva di gruppo a credito  del periodo
+                <%}%> 
+            <%}else{%>
+                <%if(templateData.vatSettlement.finalPeriodIsOnDebit){%>
+                    IVA a debito risultante dal periodo corrente
+                <%}else{%>
+                    IVA a credito risultante dal periodo corrente
+                <%}%>    
+            <%}%>
+        </td>
+        <td valign="middle" align="right" class="bold">
+            <%=_formatNumber({number: (templateData.vatSettlement.finalTotalAbsoluteVatAmount|| 0)})%>
+        </td>
+        <td></td>
+    </tr>
+    <%if(templateData.vatSettlement.totalVatCreditForSuccessivePeriod){%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">
+            Totale Iva a credito del periodo da riportare nel periodo successivo
+        </td>
+        <td valign="middle" align="right" class="bold"><%=_formatNumber({number: (templateData.vatSettlement.totalVatCreditForSuccessivePeriod|| 0)})%></td>
+        <td></td>
+    </tr>
+    <%}%>
+    <!-- <%if(templateData.additionalInfo.isVatGroup){%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" class="bold">
+            <%if(templateData.vatSettlement.summaryVatGroupController <= 0){%> 
+                Totale iva di gruppo a credito  del periodo
+            <%}else{%>
+                Totale iva di gruppo a debito  del periodo
+            <%}%>
+        </td>
+        <td valign="middle" align="right" class="bold"><%=_formatNumber({number: (Math.abs(templateData.vatSettlement.summaryVatGroupController) || 0)})%></td>
+        <td></td>
+    </tr>
+    <%}%> -->
+    <%if(templateData.vatSettlement.isVatGroupLineEnable){%>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+    </tr>
+    <tr>
+        <td><img src="<%=templateData.additionalInfo.spacerImg%>"/></td>
+        <td valign="middle" align="right" colspan="2" style="font-size: 8pt;">
+            "Il saldo pari ad euro <b><%=_formatNumber({number: (templateData.vatSettlement.finalTotalAbsoluteVatAmount|| 0)})%></b>, relativo alla liquidazione iva del mese di <b><%=templateData.vatSettlement.periodTranslate%></b> è trasferito alla società Controllante/Capogruppo <b><%=templateData.vatSettlement.subsidiaryControllerName%></b>, partita Iva n. <b><%=templateData.vatSettlement.subsidiaryControllerVatRegNumber%></b>"
+        </td>
+    </tr>
+    <%}%>
+</table>
+</body>
+</pdf>

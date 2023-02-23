@@ -1,0 +1,587 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"<GLOBAL_TRY_CATCH.title>",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"Erro provocado por Usuário: "
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"Os valores globais",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"Para obter mais informações, entre em contato com seu administrador NetSuite.",
+				"id":"WARNING", "message":"Advertência"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"Configuração de imposto retido",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"Aplica-se a",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"Itens de linha individuais"},
+					{"id":"TOTAL_AMT", "label":"Valor total"}
+				],
+				"help":"Selecione a base para cálculo do imposto retido."
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"Aplicar imposto retido automaticamente",
+				"help":"Marque esta caixa para aplicar automaticamente a retenção tributária nas transações."
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"Disponível em compras",
+				"help":"Marque esta caixa para tornar a retenção tributária disponível em transações de compra."
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"Desabilitar WTax em ordem de compra",
+                "help":"Marque esta caixa para desativar o imposto retido na fonte em ordens de compra."
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"Desabilitar WTax em pedido de vendas",
+                "help":"Marque esta caixa para desativar o imposto retido na fonte em ordens de venda."
+            },{
+				"id":"AVAILABLE_SALES", 
+				"label":"Disponível em vendas",
+				"help":"Marque esta caixa para tornar a retenção tributária disponível em transações de venda."
+			},{
+				"id":"ENABLE_LOOKUP", 
+				"label":"Habilitar consulta de impostos nas transações",
+				"help":"Marque esta caixa para consultar automaticamente o código de impostos padrão definido na entidade ou no registro de item em uma transação."
+			},{
+				"id":"NEXUS", 
+				"label":"Regra",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Um registro de configuração de imposto retido foi criado para a regra selecionada."
+					}
+				],
+				"help":"Selecione a regra tributária apropriada para este registro."
+			},{
+				"id":"TAX_POINT", 
+				"label":"Ponto de imposto",
+				"select": [
+					{"id":"ACCRUAL", "label":"Na provisão"},
+					{"id":"PAYMENT", "label":"No pagamento"}
+				],
+				"help":"O ponto no qual um passivo, crédito ou despesa de retenção tributária é reconhecido."
+			}
+		]
+	},{
+		"id":"WTAX_TYPE",
+		"title":"Tipo de imposto retido",
+		"title_plural":"Tipos de imposto retido",
+		"fields":[
+			{
+				"id":"DESCRIPTION", 
+				"label":"Descrição",
+				"help":"Informe a descrição deste tipo de imposto retido, código de imposto ou grupo de impostos."
+			},{
+				"id":"NAME", 
+				"label":"Nome",
+				"help":"Informe um nome para este tipo de imposto retido ou grupo de impostos."
+			},{
+				"id":"NEXUS", 
+				"label":"Regra",
+				"help":"Selecione a regra tributária apropriada para este registro.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Um tipo de imposto retido com o mesmo nome já existe na regra selecionada."
+					}
+				]
+			},{
+				"id":"PURC_ACCOUNT", 
+				"label":"Conta de impostos sobre compra/passivo",
+				"help":"Selecione a conta de controle de retenção tributária para transações de compra.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "A conta de imposto de passivo/compras e a conta de imposto de ativo/vendas devem lançar em contas diferentes."
+					}
+				]
+			},{
+				"id":"SALES_ACCOUNT", 
+				"label":"Conta de impostos sobre ativo/vendas",
+				"help":"Selecione a conta de controle de retenção tributária para transações de venda."
+			},{
+				"id":"TAX_BASE", 
+				"label":"Base de imposto retido",
+				"select": [
+					{"id":"GROSS_AMT", "label":"Valor bruto"},
+					{"id":"NET_AMT", "label":"Valor líquido"},
+					{"id":"TAX_AMT", "label":"Valor do imposto"}
+				],
+				"help":"Selecione a base para cálculo do imposto retido.",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"Edição da base de imposto retido na fonte não é permitido uma vez que existem transações associadas a este tipo de imposto retido na fonte."
+					}
+				]
+			}
+		]
+	},{
+		"id":"WTAX_CODE",
+		"title":"Código tributário retido",
+		"title_plural":"Códigos de imposto retido",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"Disponível em",
+				"select": [
+					{"id":"BOTH", "label":"Ambos"},
+					{"id":"PURCHASES", "label":"Compras"},
+					{"id":"SALES", "label":"Vendas"}
+				],
+				"help":"Escolha o tipo de transações nas quais este código de imposto retido ou grupo de impostos pode ser aplicado."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"Descrição",
+				"help":"Informe a descrição deste tipo de imposto retido, código de imposto ou grupo de impostos."
+			},{
+				"id":"EFFECTIVE_FROM", 
+				"label":"Válido a partir de",
+				"help":"Informe a data na qual este código de imposto retido entra em vigor."
+			},{
+				"id":"INACTIVE", 
+				"label":"Inativo",
+				"help":"Marque esta caixa para desativar este código de imposto retido."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"Inclui filhos (subsidiárias)",
+				"help":"Inclua subsubsidiárias."
+			},{
+				"id":"NAME", 
+				"label":"Código de imposto",
+				"help":"Informe um nome para este código de imposto.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1",
+						"message": "Um &1 com o mesmo nome já existe na regra de tipo de imposto retido."
+					}
+				]
+			},{
+				"id":"PERCENTAGE_BASE", 
+				"label":"Porcentagem da base",
+				"help":"Informe o percentual do valor base que será usado ao calcular o imposto retido.<br><br>Isso por padrão é definido para: 100%"
+			},{
+				"id":"RATE", 
+				"label":"Alíquota",
+				"help":"Informe a alíquota do imposto retido como um percentual.<br><br>Exemplo: 8%<br><br>Este percentual será calculado quando você selecionar este código de imposto retido nas transações."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"Subsidiárias",
+				"help":"Isso determina quais subsidiárias terão este código de imposto retido ou grupo de códigos de imposto disponível. Se estiver utilizando OneWorld, o NetSuite exibirá este campo. A lista suspensa exibirá a lista de subsidiárias disponíveis. No campo Subsidiárias, dois-pontos separam Matrizes (à esquerda) de suas Filiais (à direita)."
+			},{
+				"id":"TAX_AGENCY", 
+				"label":"Órgão tributário",
+				"help":"Órgão tributário."
+			},{
+				"id":"VALID_UNTIL", 
+				"label":"Válido até",
+				"help":"Informe a data na qual este código de imposto retido expira.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "A data Válido até deve ser posterior à data Válido a partir de."
+					}
+				]
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"Configuração de imposto retido",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"Tipo de imposto retido",
+				"help":"Selecione o tipo de código de imposto retido ou grupo de impostos que você está criando.<br><br>A conta de controle de impostos para este tipo de imposto retido é selecionada por padrão.<br><br>Você pode criar um novo tipo de imposto retido em Configurações > Imposto retido > Tipos de imposto."
+			},{
+				"id":"WTAX_BASE", 
+				"label":"Base do imposto retido",
+				"help":"Selecione a base para cálculo do imposto retido."
+			},{
+				"id":"STATE", 
+				"label":"Estado"
+			},{
+				"id":"COUNTRY", 
+				"label":"País"
+			},{
+				"id":"NEW", 
+				"label":"Novo &1"
+			},{
+				"id":"NEXUS", 
+				"label":"Regra"
+			}
+		],
+		"notif_msg": [
+			{
+				"id":"NOTIFMSG1", 
+				"message": "Editar este registro irá atualizar os grupos de imposto retido a seguir dos quais ele é membro"
+			}
+		]
+	},{
+		"id":"WTAX_GROUP",
+		"title":"Grupo tributário retido",
+		"title_plural":"Grupos de imposto retido",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"Disponível em",
+				"select": [
+					{"id":"PURCHASES", "label":"Compras"},
+					{"id":"SALES", "label":"Vendas"}
+				],
+				"help":"Choose the type of transactions this withholding tax code or tax group can be applied to."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"Descrição",
+				"help":"Informe a descrição deste tipo de imposto retido, código de imposto ou grupo de impostos."
+			},{
+				"id":"INACTIVE", 
+				"label":"Inativo",
+				"help":"Marque esta caixa para desativar este código de imposto retido."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"Inclui filhos (subsidiárias)",
+				"help":"Inclua subsubsidiárias."
+			},{
+				"id":"NAME", 
+				"label":"Nome",
+				"help":"Informe um nome para este tipo de imposto retido ou grupo de impostos."
+			},{
+				"id":"RATE", 
+				"label":"Alíquota",
+				"help":"Informe a alíquota do imposto retido como um percentual.<br><br>Exemplo: 8%<br><br>Este percentual será calculado quando você selecionar este código de imposto retido nas transações."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"Subsidiárias",
+				"help":"Isso determina quais subsidiárias terão este código de imposto retido ou grupo de códigos de imposto disponível. Se estiver utilizando OneWorld, o NetSuite exibirá este campo. A lista suspensa exibirá a lista de subsidiárias disponíveis. No campo Subsidiárias, dois-pontos separam Matrizes (à esquerda) de suas Filiais (à direita)."
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"Configuração de imposto retido",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"Tipo de imposto retido",
+				"help":"Selecione o tipo de código de imposto retido ou grupo de impostos que você está criando.<br><br>A conta de controle de impostos para este tipo de imposto retido é selecionada por padrão.<br><br>Você pode criar um novo tipo de imposto retido em Configurações > Imposto retido > Tipos de imposto."
+			},{
+                "id":"WTAX_BASE", 
+                "label": "Base do imposto retido",
+				"help": "Exibe a base fiscal do imposto retido na fonte tipo selecionado."
+            },{
+				"id":"NEW", 
+				"label":"Novo &1"
+			},{
+				"id":"NEXUS", 
+				"label":"Regra"
+			}
+		],
+		"subtab": [
+			{
+				"id":"WTAX_CODES", 
+				"label":"Códigos de imposto retido",
+				"fields": [
+					{
+						"id":"BASIS", 
+						"label":"Base"
+					},{
+						"id":"TYPE", 
+						"label":"Tipo de imposto retido"
+					},{
+						"id":"TAX_BASE", 
+						"label":"Base do imposto retido"
+					},{
+						"id":"WTAX_CODE", 
+						"label":"Código de imposto retido"
+					},{
+						"id":"RATE", 
+						"label":"Alíquota"
+					}
+				]
+			}
+		],
+		"error_msg": [
+			{
+				"id":"ERRMSG1", 
+				"message": "Um &1 com o mesmo nome já existe na regra de tipo de imposto retido."
+			},{
+				"id":"ERRMSG2", 
+				"message": "Os códigos de imposto retido devem ter a mesma base de imposto retido. Verifique a configuração de tipo de imposto retido."
+			}
+		]
+	},{
+		"id":"RECORD",
+		"field": [
+			{ "id":"NEW", "label":"Novo &1" },
+			{ "id":"YES", "label":"Sim" },
+			{ "id":"NO", "label":"Não" }
+		],
+		"button": [
+			{ "id":"NEW", "label":"Novo" },
+			{ "id":"CANCEL", "label":"Cancelar" },
+			{ "id":"DELETE", "label":"Excluir" },
+			{ "id":"SAVE", "label":"Salvar" }
+		],
+		"validation_msg":[
+			{ "id":"DELETE_RECORD", "message":"Tem certeza de que deseja excluir este registro?" }
+		],
+		"error_msg":[
+			{ "id":"PROB_FOUND", "message":"Foram encontrados problemas." }
+		]
+	},{
+		"id":"TRANS_CS",
+		"form_reload": [
+			{
+				"id":"RELOADMSG1", 
+				"message": "O formulário precisa ser recarregado para ser capaz de aplicar o imposto retido. As alterações feitas não serão salvas."
+			},{
+				"id":"RELOADMSG2", 
+				"message": "O formulário precisa ser recarregado. As alterações feitas não serão salvas."
+			}
+		],
+		"form_details": [
+			{
+				"id":"WTAX_CODE", 
+				"message": "Selecione um código de imposto retido."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "Para mostrar o valor líquido de pagamento de imposto retido na fonte, na sub-seção Aplicar voltar a verificar a caixa 'Aplicar' ao lado da fatura que deseja pagar."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "Para mostrar o valor líquido de pagamento de imposto retido na fonte, na sub-seção Aplicar voltar a verificar a caixa 'Aplicar' ao lado do projeto de lei que deseja pagar."
+			}
+		],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "O valor do imposto retido na fonte total de para todos os tipos retenção na fonte não pode ser zero ou menos. Isso inclui a discriminação dos montantes para todos os grupos de renda aplicável fiscais aplicadas na transação."
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "Aplicando um desconto de transação não é suportado quando o ponto de retenção na fonte é definido como \"Na provisão.\""
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "Aplicando um desconto de transação não é suportado quando o ponto de retenção na fonte é definido como \"Na provisão.\""
+			}
+		]
+	},{
+		"id":"TRANS_UE",
+		"field": [
+			{ "id":"AMOUNT", "label":"Valor" },
+			{
+				"id":"APPLIES_TO", 
+				"label":"Aplica-se a",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"Itens de linha individuais"},
+					{"id":"TOTAL_AMT", "label":"Valor total"}
+				],
+				"help":"Selecione a base para cálculo do imposto retido."
+			},
+			{ "id":"APPLY_WH_TAX", "label":"Aplicar retenção tributária?" },
+			{
+				"id":"BASE_AMT", 
+				"label":"Valor base",
+				"help":"Base para cálculo do imposto retido."
+			},
+			{ "id":"DATE", "label":"Data" },
+			{ "id":"REF_NO", "label":"Nº ref" },
+			{ 
+				"id":"TAX_AMOUNT", 
+				"label":"Valor do imposto",
+				"help":"Valor do imposto retido."
+			},
+			{ 
+				"id":"TAX_CODE", 
+				"label":"Código de imposto",
+				"help":"Código do imposto retido ou do grupo de imposto aplicável." 
+			},
+			{ 
+				"id":"TAX_RATE", 
+				"label":"Alíquota do imposto",
+				"help": "A alíquota aplicável de imposto retido." 
+			},
+			{ "id":"TOTAL", "label":"Total" },
+			{ "id":"TYPE", "label":"Tipo" },
+			{ "id":"WITHHELD", "label":"Retido" },
+			{ "id":"WTAX_AMT", "label":"Valor do imposto retido" },
+			{ "id":"WTAX_BASE_AMT", "label":"Vlr base imposto retido" },
+			{ "id":"WTAX_CODE", "label":"Código de imposto retido" },
+			{ "id":"WTAX_RATE", "label":"Alíq. imposto retido" },
+			{ "id":"BILL_PAYMENT", "label":"Pagamento de Contas" },
+			{ "id":"INVOICE_PAYMENT", "label":"Pagamento da Fatura" },
+			{ "id":"BILL_CREDIT", "label":"Crédito do faturamento" },
+			{ "id":"CREDIT_MEMO", "label":"Memorando de crédito" }
+		],
+		"subtab":[
+			{ "id":"WTAX", "label":"Imposto Retido na Fonte" }
+		],
+		"button": [
+			{ "id":"GO_BACK", "label":"Voltar" }
+		],
+		"field_msg": [
+			{
+				"id":"CANCEL_WTAX_BILL_CREDIT",
+				"message":"Cancelada a retenção da nota de crédito do imposto do pagamento de fatura anulado &1"
+			},{
+				"id":"CANCEL_WTAX_CREDIT_MEMO",
+				"message":"Cancelada a retenção do memorando de crédito do imposto do pagamento de fatura anulado &1"
+			},{
+				"id":"AMOUNT", "message":"Valor"
+			},{
+				"id":"WTAX_AMT",
+				"message":"Withholding Tax Amount for &1"
+			},{
+				"id":"REF_NO", "message":"Nº ref"
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"Este crédito do faturamento reflete o valor do imposto retido para a cobrança associada."
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"Esta cobrança já possui um pagamento aplicado a ela, líquido do imposto retido aplicável."
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"Este memorando de crédito reflete o valor do imposto retido para a fatura associada."
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"Esta fatura já possui um pagamento aplicado a ela, líquido do imposto retido aplicável."
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"Não é permitida a edição desta transação. Para obter mais informações, entre em contato com seu administrador NetSuite."
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"Informações do NetSuite"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"Advertência"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"No pedido de vendas quando Localização Multi-Inventário é ligado, um valor para a Localização é necessária."
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"Na fatura quando Localização Multi-Inventário é ligado, um valor para a Localização é necessária."
+			}, {
+				"id":"ERROR",
+				"message":"Erro"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"Por favor, certifique-se de que há pelo menos um código de imposto com as seguintes configurações para o país atual / Filial: Taxa <br> = <br> 0,00% excluir de Relatórios de IVA = verdadeiro (opção deve ser marcada) <br> Inativo = falso"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"Por favor, certifique-se de que existe pelo menos um grupo de imposto com GST / PST ou códigos fiscais HST com as seguintes configurações para o país / subsidiária atual:<br><br>Taxa = 0,00%<br>Excluir a partir de relatórios de IVA = verdadeiro (opção deve ser marcada)<br>Inativo = falso (opção não deve ser marcado)"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"Por favor, certifique-se de que há pelo menos um código de imposto com as seguintes configurações para o país atual / Filial: Taxa <br> = 0,00% Nome Imposto <br> =-Não Tributável-<br> inativos = falso"
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"Imposto retido para fornecedores (detalhes)" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"Imposto Retido mensal para Vendedor - Período" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"Imposto Retido mensal para Vendedor - Período" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"Lista de fornecedores dos quais os impostos foram retidos" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"Imposto retido por clientes (detalhes)" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"Imposto retido por clientes" },
+			{ "id":"FROM", "title":"De" },
+			{ "id":"TO", "title":"Para" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"Lista de clientes dos quais os impostos foram retidos" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"Imposto Retido para fornecedores (Resumo)" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"Imposto retido por clientes (Resumo)" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"Compras por Código do Imposto Retido na Fonte (detalhe)" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"Lista de compras pelo qual os impostos foram retidos (detalhe)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"Compras por Código Retenção Fiscal (Resumo)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"Lista de compras pelo qual os impostos foram retidos (Resumo)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"Vendas por Código do Imposto Retido na Fonte (detalhe)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"Lista de vendas em que os impostos foram retidos (detalhe)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"Vendas por Código de Retenção de Imposto (Resumo)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"Lista de vendas em que os impostos foram retidos (Resumo)" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"Nome do agente de retenção" },
+			{ "id":"AMT_INCOME_PMNT", "label":"Valor de pagamento de receita" },
+			{ "id":"AMT_TAX_WHELD", "label":"Valor do imposto retido" },
+			{ "id":"CLASSIFICATION", "label":"Classificação" },
+			{ "id":"COMPANY", "label":"Empresa" },
+			{ "id":"CORPORATION", "label":"Corporação (nome registrado)" },
+			{ "id":"DESCRIPTION", "label":"Descrição" },
+			{ "id":"END_OF_REPORT", "label":"Final do relatório" },
+			{ "id":"FIRST_NAME", "label":"Primeiro nome" },
+			{ "id":"GRAND_TOTAL", "label":"Total geral" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"Indivíduo",
+				"long_label":"Indivíduo (sobrenome, primeiro nome, nome do meio)" 
+			},
+			{ "id":"LAST_NAME", "label":"Sobrenome" },
+			{ "id":"MEMO", "label":"Memo" },
+			{ "id":"MIDDLE_NAME", "label":"Nome do meio" },
+			{ "id":"NEXUS", "label":"Regra" },
+			{ "id":"PAYEE_NAME", "label":"Nome do favorecido" },
+			{ "id":"PERIOD_FROM", "label":"para o período" }, 
+			{ "id":"PERIOD_TO", "label":"a" },
+			{ "id":"REFERENCE_NO", "label":"Número de transações" },
+			{ "id":"SEQ_NO", "label":"Nº seq" },
+			{ "id":"SUBSIDIARY", "label":"Subsidiária" },
+			{ "id":"TAX_CODE", "label":"Código de imposto" },
+			{ "id":"TAX_PERIOD", "label":"Período do imposto" },
+			{ "id":"TAX_RATE", "label":"Alíquota do imposto" },
+			{ "id":"TAX_REG_NO", "label":"Número de registro fiscal" },
+			{ "id":"TAX_TYPE", "label":"Tipo de imposto" },
+			{ "id":"TIN", "label":"Número de identificação fiscal" },
+			{ "id":"TRANSACTION_TYPE", "label":"Tipo de Transação" },
+			{ "id":"WTAX_RATE", "label":"Alíquota do imposto retido" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"Nenhum" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"Enviar" },
+			{ "id":"PRINT_PDF", "label":"Imprimir PDF" },
+			{ "id":"SAVE_CSV", "label":"Exportar - CSV" },
+			{ "id":"EXPORT_DAT", "label":"Exportar - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"Retornar aos critérios" }
+		]
+	}
+]

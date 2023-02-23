@@ -1,0 +1,269 @@
+<script language='javascript'>
+
+var txnIdMap = {};
+
+Ext.onReady(function() {
+    if (typeof Ext.version === 'string' && parseFloat(Ext.version) >= 3) {
+	    displaySelection3();
+	} else {
+		displaySelection();
+	}
+
+    function displaySelection3() {
+        var myPageSize = {pageSize};
+        var txnUrl = '{txnUrl}';
+        var txnParams = {txnParams};
+        txnParams.alltxnidlist = parent.nlapiGetFieldValue('alltxnidlist');
+        
+        var dateColumnHeader = 'Date';
+        var taxPoint = parent.nlapiGetFieldValue('purchaseTaxPoint');
+        
+        if (taxPoint && taxPoint.toLowerCase() == 'onpayment'){
+            dateColumnHeader = 'Bill/Check Date';
+        }
+        
+        var txnIdArray = parent.nlapiGetFieldValue('selectedtxnidlist') ? parent.nlapiGetFieldValue('selectedtxnidlist').split(',') : [];
+        for (var i = 0; txnIdArray && i < txnIdArray.length; i++) {
+            txnIdMap[txnIdArray[i]] = true;
+        }
+        
+        var COLUMN = {
+            DATE                : dateColumnHeader,
+            REFNO               : 'REF NO',
+            WHTAXBASEAMOUNT     : 'WH TAX BASE AMOUNT',
+            WHTAXAMOUNT         : 'WH TAX AMOUNT'
+        };
+
+        var myStore = new Ext.data.ArrayStore({
+            storeId: 'txnStore',
+            autoLoad: true,
+            baseParams: txnParams,
+            proxy: new Ext.data.HttpProxy({
+                url: txnUrl,
+                timeout: 150000 //default is 3000
+            }),
+            root: 'data',
+            pageSize: myPageSize,
+            idIndex: 0,
+            fields: [
+                {name: 'tranid', type: 'int', mapping: 1},
+                {name: 'trandate', type: 'string', mapping: 2},
+                {name: 'refno', type: 'string', mapping: 3},
+                {name: 'baseamount', type: 'string', mapping: 4},
+                {name: 'taxamount', type: 'string', mapping: 5}
+            ]
+        });
+        
+        var mySelection = new Ext.grid.CheckboxSelectionModel({
+            singleSelect: false,
+            listeners: {
+                rowselect: function(selectionModel, number, row) {
+                    txnIdMap[row.data.tranid] = true;
+                    this.updateCheckboxHeader();
+                },
+                rowdeselect: function(selectionModel, number, row) {
+                    txnIdMap[row.data.tranid] = false;
+                    this.updateCheckboxHeader();
+                },
+            },
+            restoreSelection: function() {
+                myStore.data.each(function(row) {
+                    if (txnIdMap[row.data.tranid]) {
+                        mySelection.selectRow(row.id, true);
+                    } else {
+                        mySelection.deselectRow(row.id);
+                    }
+                });
+                
+                this.updateCheckboxHeader();
+            },
+            updateCheckboxHeader: function() {
+                var view = this.grid.getView();
+                var chkdiv = Ext.fly(view.innerHd).child('.x-grid3-hd-checker');
+                
+                if (this.selections.length == myPageSize || this.selections.length == myStore.getCount()) {
+                    chkdiv.addClass('x-grid3-hd-checker-on');
+                } else {
+                    chkdiv.removeClass('x-grid3-hd-checker-on');
+                }
+            }
+        });
+        
+        var pageToolbar = new Ext.PagingToolbar({
+            store: myStore,
+            displayInfo: true,
+            pageSize : myPageSize,
+            displayMsg: 'Displaying {0} to {1} of {2} &nbsp;records ',
+            emptyMsg: "No records to display&nbsp;"
+        });
+        
+        var gridPanel = new Ext.grid.GridPanel({
+            renderTo: 'txntable',
+            store: myStore,
+            sm: mySelection,
+            region: 'center',
+            enableColumnHide: false,
+            enableColumnMove: false,
+            enableHdMenu: false,
+            stripeRows: true,
+            border: true,
+            layout: 'fit',
+            width : 500,
+            height: 300,
+            viewConfig: {forceFit: true},
+            columns: [
+                mySelection,
+                {header: COLUMN.DATE, dataIndex: 'trandate'}, 
+                {header: COLUMN.REFNO, dataIndex: 'refno'},
+                {header: COLUMN.WHTAXBASEAMOUNT, dataIndex: 'baseamount', align: 'right'}, 
+                {header: COLUMN.WHTAXAMOUNT, dataIndex: 'taxamount', align: 'right'}
+            ],
+            bbar: {
+                xtype: 'panel',
+                border: false,
+                items : [pageToolbar]
+            }
+        });
+        
+        var objSize = Ext.getBody().getViewSize();
+        gridPanel.setWidth(objSize.width - 10);
+        gridPanel.setHeight(objSize.height - 100);    
+        myStore.on('load', gridPanel.getSelectionModel().restoreSelection, gridPanel.getSelectionModel());
+        parent.gridPanel = gridPanel;
+    }
+
+    function displaySelection() {
+        var myPageSize = {pageSize};
+        var txnUrl = '{txnUrl}';
+        var txnParams = {txnParams};
+        txnParams.alltxnidlist = parent.nlapiGetFieldValue('alltxnidlist');
+        
+        var dateColumnHeader = 'Date';
+        var taxPoint = parent.nlapiGetFieldValue('purchaseTaxPoint');
+        
+        if (taxPoint && taxPoint.toLowerCase() == 'onpayment'){
+            dateColumnHeader = 'Bill/Check Date';
+        }
+        
+        var txnIdArray = parent.nlapiGetFieldValue('selectedtxnidlist') ? parent.nlapiGetFieldValue('selectedtxnidlist').split(',') : [];
+        for (var i = 0; txnIdArray && i < txnIdArray.length; i++) {
+            txnIdMap[txnIdArray[i]] = true;
+        }
+        
+        var COLUMN = {
+            DATE                : dateColumnHeader,
+            REFNO               : 'REF NO',
+            WHTAXBASEAMOUNT     : 'WH TAX BASE AMOUNT',
+            WHTAXAMOUNT         : 'WH TAX AMOUNT'
+        };
+
+        var myStore = new Ext.data.JsonStore({
+            storeId: 'txnStore',
+            autoLoad: true,
+            baseParams: txnParams,
+            proxy: new Ext.data.HttpProxy({
+                url: txnUrl,
+                timeout: 150000,
+                extraParams: txnParams,
+                reader: {
+                    type: 'json',
+                    rootProperty: 'data',
+                    idProperty: 'id'
+                }
+            }),
+            root: 'data',
+            pageSize: myPageSize,
+            idIndex: 0,
+            fields: [
+                {name: 'tranid', type: 'int', mapping: 0},
+                {name: 'refno', type: 'string', mapping: 1},
+                {name: 'trandate', type: 'string', mapping: 2},
+                {name: 'type', type: 'string', mapping: 3},
+                {name: 'taxamount', type: 'string', mapping: 4},
+                {name: 'baseamount', type: 'string', mapping: 5}
+            ]
+        });
+
+        var mySelection = new Ext.selection.CheckboxModel({
+            selType: 'checkboxmodel',
+                singleSelect: false,
+                listeners: {
+                    select: function(e, record, index) {
+                        txnIdMap[record.data.refno] = true;
+                    },
+                    deselect: function(e, record, index) {
+                        txnIdMap[record.data.refno] = false;
+                    }
+                }
+        });
+        
+        var pageToolbar = new Ext.PagingToolbar({
+            store: myStore,
+            displayInfo: true,
+            pageSize : myPageSize,
+            displayMsg: 'Displaying {0} to {1} of {2} &nbsp;records ',
+            emptyMsg: "No records to display&nbsp;"
+        });
+        
+        var gridPanel = new Ext.grid.GridPanel({
+            renderTo: 'txntable',
+            store: myStore,
+            selModel: mySelection,
+            region: 'center',
+            enableColumnHide: false,
+            enableColumnMove: false,
+            enableHdMenu: false,
+            stripeRows: true,
+            border: true,
+            layout: 'fit',
+            width : 500,
+            height: 300,
+            viewConfig: {forceFit: true},
+            columns: [
+                {header: COLUMN.DATE, dataIndex: 'trandate', flex: 1}, 
+                {header: COLUMN.REFNO, dataIndex: 'refno', flex: 1},
+                {header: COLUMN.WHTAXBASEAMOUNT, dataIndex: 'baseamount', align: 'right', flex: 1}, 
+                {header: COLUMN.WHTAXAMOUNT, dataIndex: 'taxamount', align: 'right', flex: 1}
+            ],
+            bbar: {
+                xtype: 'panel',
+                border: false,
+                items : [pageToolbar]
+            }
+        });
+        
+        var objSize = Ext.getBody().getViewSize();
+        gridPanel.setWidth(objSize.width - 10);
+        gridPanel.setHeight(objSize.height - 100);    
+        myStore.on('load', function () { 
+            var model = gridPanel.getSelectionModel();
+            model.selectAll();    
+            var i = 0;
+            myStore.data.each(function(row) {
+                if (!txnIdArray.includes(row.data.refno)) {
+                    model.deselect(i);
+                }
+                i++;
+            });
+        });
+        parent.gridPanel = gridPanel;
+    }
+});
+
+function OnCancel() {
+    parent.closePopup();
+}
+
+function OnSave() {
+    var idList = [];
+    
+    for (var id in txnIdMap) {
+        if (txnIdMap[id]) {
+            idList.push(id);
+        }
+    }
+
+    parent.saveTxnIdList(idList);
+}
+</script>
+<div id="txntable" name="txntable"/>

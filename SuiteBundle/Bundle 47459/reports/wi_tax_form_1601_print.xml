@@ -1,0 +1,538 @@
+<pdf>
+	<head>
+	<link name='arabic' type='font' subtype='opentype' src='{arabicfont}' src-bold='{arabicfont}' src-italic='{arabicfont}' src-bolditalic='{arabicfont}' bytes='1'></link>
+	<style>
+	table.data-box{
+		border-collapse: collapse;
+	}	
+	table.header-detail table.data-box td.separated-box {
+		background-color: #FFFFFF;
+		background-image: url({separatedBoxBGImageUrl});
+		background-repeat:no-repeat;
+		background-position:bottom right ;
+		background-image-width:1px;
+		background-image-height:4px;
+		border-right: none;
+		border-left: none;
+		padding: 0px 2px;
+		height : 14px;
+		font-size:9px;
+	}
+	table.header-detail table.data-box td.divider-box{
+		background-color: #999999;
+		border-left: 1px solid #000000;
+		border-right: 1px solid #000000;
+		width:12px;
+	}
+	
+	table.header-detail table.data-box td.separated-box.txFirst{
+		border-left: 1px solid #000000;
+	}
+	
+	table.header-detail table.data-box td.separated-box.before-txDiv{
+		background: none;
+	}
+	
+	table.header-detail table.data-box td.separated-box.txLast{
+		background: none;
+		border-right: 1px solid #000000;
+	}
+	
+	table.header-detail table.data-box td{
+		border-top: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+	} 
+	
+	table.header-detail {
+		background-color:#CCCCCC;
+		font-size:9px;
+	}
+	
+	table.header-detail td {
+		border-right: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+	}
+	
+	table.header-detail .pbox {
+		border: 1px solid #333333;
+		background-color :#FFFFFF;
+		margin: 0px;
+		
+	}
+	
+	table.header-detail .pbox.mycheck {
+		padding-right: 10px;
+		
+	}
+	
+	table.header-detail .pbox.mycheck.next-pbox{
+		border-left: none;
+	}
+	
+	
+	#withholding_form {
+		width: 95%;
+		border:2px solid #000000;
+		font-family: Verdana, Arial, Helvetica, sans-serif, arabic;
+		font-size:9px;
+	}
+	
+	#wform_head {
+		border-bottom:1px solid #999999;
+	}
+	
+	#tax-data-table{
+		width:100%;
+		border-collapse:collapse;
+	}
+	
+	#tax-data-table th {
+		background-color:#CCCCCC;
+		font-size: 9px;
+		font-weight: bold;
+	}
+	
+	#tax-data-table th p {
+		text-align: center;
+	}
+	
+	#tax-data-table td, #tax-data-table th {
+		font-size:9px;
+	}
+	
+	.atc-col{
+		width: 12%;
+	}
+	
+	.tax-base-col{
+		width:12%;
+	}
+	
+	.tax-rate-col{
+		width:12%;
+	}
+	
+	.tax-required-col {
+		width:12%;
+	}			
+
+	/* tax table styles */
+	#tax-data-table{
+		width:100%;
+		border-collapse:collapse;
+	}
+	
+	#tax-data-table th {
+		background-color:#CCCCCC;
+		font-size: 9px;
+		font-weight: bold;
+	}
+	
+	.atc-col{
+		width: 12%;
+	}
+	
+	.tax-base-col{
+		width:12%;
+	}
+	
+	.tax-rate-col{
+		width:12%;
+	}
+	
+	.tax-required-col {
+		width:12%;
+	}
+	
+	/* adjustments */
+	.adj-line td {
+		background-color: #CCCCCC;
+		height:15px;
+	}
+	
+	.adj-labels {
+		
+		width: 100px;	
+	}
+	
+	.adj_field { 
+		float: left;
+		width: 100px;
+	}
+	
+	.tax-line-no {
+		font-weight: bold;
+		width: 25px;
+	}
+	
+	.tax-line-no.ph_subadj {
+		width: 50px;
+	}
+	
+	.tax-line-no.ph_subadj span {
+		padding-left:20px;
+	}
+	
+	
+	.adj-line table.adj-field-desc{
+		width:100%;
+		border-width: 0px;
+	}
+	
+	#tax-data-table td .adj-field-desc td{
+		height :15px;
+		padding:0px;
+		line-height:15px;
+	}
+	
+	.adj-line td.adj-total-box {
+		background-color: #FFFFFF;
+		text-align: right;
+		padding-right:2px;
+	}
+	
+	#input-box-row .tax-line-no {
+		width: 115px;
+	}
+	
+	#input-box-row .adj-labels span {
+		margin-right:5px;
+	}
+	
+	.adj-line-mumber2 {
+		font-weight: bold;
+	}
+	
+	.adj-line-mumber2 div {
+		margin-left:50px;
+	}
+	
+	td.removeborders {
+		border-right: none; 
+		border-bottom: none;
+		border-top: none;
+		border-left: none;
+	}
+	
+	.borders {
+		border-top: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+		border-left: 1px solid #000000;
+		border-right: 1px solid #000000;
+	}
+	
+	span.pbox {
+		border: 1px solid #333333;
+		background-color :#FFFFFF;
+		margin: 0px;
+		padding-right: 10px;
+		font-size:9px;
+	}
+
+	.font {
+		font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+	}
+	
+	.font9 {
+		font-size:9px;
+	}
+	
+	.font12 {
+		font-size:12px;
+	}
+	
+	.tLine {
+		border-top: 1px solid #000000;
+	}
+	
+	.bLine {
+		border-bottom: 1px solid #000000;
+	}
+	
+	.rLine {
+		border-right: 1px solid #000000;
+	}
+	
+	.lLine {
+		border-left: 1px solid #000000;
+	}
+	
+	.rAlign{
+		text-align: right;
+	}
+	
+	.lAlign{
+		text-align: left;
+	}
+	
+	.cAlign{
+		text-align: center;
+	}
+	
+	.gray{
+		background-color:#CCCCCC;
+	}
+	
+	.white{
+		background-color:#FFFFFF;
+	}
+	</style>
+	</head>
+	
+	<body size="Legal" class="font">
+			{header_template}
+			
+			<table class="font9 rLine lLine" width="100%" style="table-layout: fixed">
+				<thead class="bLine gray">
+				<tr>
+					<th width="60%" align="center" class="tLine rLine"><b>NATURE OF INCOME PAYMENT</b></th>
+					<th width="8%" align="center" class="tLine rLine"><b>ATC</b></th>
+					<th width="13%" align="center" class="tLine rLine"><b>TAX BASE</b></th>
+					<th width="6%" align="center" class="tLine rLine"><b>TAX RATE</b></th>
+					<th width="13%" align="center" class="tLine"><b>TAX REQUIRED<br/>TO BE<br/>WITHHELD</b></th>
+				</tr>
+				</thead>
+				
+				<tbody>
+				{rows}
+				</tbody>
+			</table>
+
+			<table style="table-layout: fixed" class="font9 rLine lLine bLine gray" width="100%">
+				{adjustments}
+			</table>
+			
+			<table class="font9 rLine lLine" width="100%" cellpadding="0">
+				<tr>
+					<td width="100%">&nbsp;&nbsp;&nbsp;&nbsp;
+						We declare, under the penalties of perjury, 
+						that this return has been made in good faith, 
+						verified by us, and to the best of our knowledge, and belief, 
+					</td>
+				</tr>
+				<tr>
+					<td width="100%">
+						is true and correct, pursuant to the provisions of the National Internal Revenue Code, 
+						as amended, and the regulations issued under authority thereof.
+					</td>
+				</tr>
+			</table>
+				
+			<table class="font9 rLine lLine" width="100%" cellpadding="0">
+				<tr>
+					<td width="5%">&nbsp;</td>
+					<td width="3%"><b>19</b></td>
+					<td width="56%" class="bLine">&nbsp;</td>
+					<td width="5%">&nbsp;</td>
+					<td width="3%"><b>20</b></td>
+					<td width="28%" class="bLine">&nbsp;</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+				<tr>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="56%" align="center">President/Vice President/Principal Officer/Accredited Tax Agent/</td>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="28%" align="center">Treasurer/Assistant Treasurer</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+				<tr>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="56%" align="center">Authorized Representative/Taxpayer</td>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="28%" align="center">(Signature Over Printed Name)</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+				<tr>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="56%" align="center">(Signature Over Printed Name)</td>
+					<td width="5%">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="28%">&nbsp;</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+			</table>
+		
+			<table class="font9 rLine lLine" width="100%" cellpadding="0">
+				<tr>
+					<td width="8%">&nbsp;</td>
+					<td width="26%" class="bLine">&nbsp;</td>
+					<td width="5%"></td>
+					<td width="20%" class="bLine">&nbsp;</td>
+					<td width="8%">&nbsp;</td>
+					<td width="28%" class="bLine">&nbsp;</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+	
+				<tr>
+					<td width="8%">&nbsp;</td>
+					<td width="26%" align="center">Title/Position of Signatory</td>
+					<td width="5%"></td>
+					<td width="20%" align="center">TIN of Signatory</td>
+					<td width="8%">&nbsp;</td>
+					<td width="28%" align="center">Title/Position of Signatory</td>
+					<td width="5%">&nbsp;</td>
+				</tr>					
+			</table>
+	
+			<table class="font9 rLine lLine" width="100%" cellpadding="0">
+				<tr>
+					<td width="3%">&nbsp;</td>
+					<td width="25%" class="bLine">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="13%" class="bLine">&nbsp;</td>
+					<td width="3%">&nbsp;</td>
+					<td width="12%" class="bLine">&nbsp;</td>
+					
+					<td width="8%">&nbsp;</td>
+					<td width="28%" class="bLine">&nbsp;</td>
+					<td width="5%">&nbsp;</td>
+				</tr>
+	
+				<tr>
+					<td width="3%">&nbsp;</td>
+					<td width="25%" align="center" style="font-size:5pt">Tax Agent Acc. No./Atty's Roll No. (if applicable)</td>
+					<td width="3%">&nbsp;</td>
+					<td width="13%" align="center">Date of Issuance</td>
+					<td width="3%">&nbsp;</td>
+					<td width="12%" align="center">Date of Expiry</td>
+					
+					<td width="8%">&nbsp;</td>
+					<td width="28%" align="center">TIN of Signatory</td>
+					<td width="5%">&nbsp;</td>
+				</tr>					
+			</table>
+		
+			<table class="font9 rLine lLine" cellpadding="0" width="100%">
+				<tr> 
+					<td style="background-color: #CCCCCC; border-top: 2px solid #000000; border-bottom: 2px solid #000000;" width="10%"><b>Part III</b></td>
+					<td style="background-color: #CCCCCC; border-top: 2px solid #000000; border-bottom: 2px solid #000000;" width="70%" align="center"><b>Details of Payment</b></td>
+					<td width="10%" rowspan="4" style="font-size:5pt; border-top: 2px solid #000000; border-left: 2px solid #000000;">
+						Stamp of Receiving Office/AAB and 
+						Date of Receipt (RO's Signature/Bank Teller's Initial)
+					</td>
+				</tr>
+				
+				<tr>
+					<td colspan="2" width="90%">
+						<table width="100%" style="background-color: #CCCCCC;" border="0" class="header-detail" cellpadding="1">
+							<tr>
+								<td class="removeborders" width="18%" style="border-right: 1px solid #000000;" colspan="2" align="center">&nbsp;</td>
+								<td class="removeborders" width="13%" style="border-right: 1px solid #000000;" colspan="2" align="center"><b>Drawee Bank/</b></td>
+								<td class="removeborders" width="13%" style="border-right: 1px solid #000000;" colspan="2" align="center">&nbsp;</td>
+								<td class="removeborders" width="23%" style="border-right: 1px solid #000000;" colspan="2" align="center"><b>Date</b></td>
+								<td class="removeborders" width="33%" colspan="2" align="center">&nbsp;</td>
+							</tr>
+							
+							<tr>
+								<td class="removeborders" style="border-bottom: 1px solid #000000; border-right: 1px solid #000000;" width="18%" colspan="2" align="center"><b>Particulars</b></td>
+								<td class="removeborders" style="border-bottom: 1px solid #000000; border-right: 1px solid #000000;" width="13%" colspan="2" align="center"><b>Agency</b></td>
+								<td class="removeborders" style="border-bottom: 1px solid #000000; border-right: 1px solid #000000;" width="13%" colspan="2" align="center"><b>Number</b></td>
+								<td class="removeborders" style="border-bottom: 1px solid #000000; border-right: 1px solid #000000;" width="23%" colspan="2" align="center">
+									<table class="borders" width="80%" cellpadding="0"><tr>
+										<td class="removeborders" width="30%" align="center">MM</td>
+										<td class="removeborders" width="30%" style="border-left: 1px solid #000000; border-right: 1px solid #000000;" align="center">DD</td>
+										<td class="removeborders" width="40%" align="center">YYYY</td>
+									</tr></table>
+								</td>
+								<td class="removeborders" style="border-bottom: 1px solid #000000;" width="33%" colspan="2" align="center"><b>Amount</b></td>
+							</tr>
+							
+							<tr>
+								<td class="removeborders" width="3%"><b>21</b></td>
+								<td class="removeborders" width="15%">Cash/Bank <br/> Debit Memo</td>
+								<td class="removeborders" width="3%"><b>21A</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:50px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>21B</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:70px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>21C</b></td>
+								<td class="removeborders" width="20%">
+									<table class="data-box" border="0px" align="right" width="100%" cellpadding="1">
+										<tr>
+											<td class="separated-box txFirst">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+										</tr>
+									</table>
+								</td>
+								<td class="removeborders" width="3%"><b>21D</b></td>
+								<td class="removeborders" width="30%"><div class="pbox mycheck" style="padding-left:150px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+							</tr>
+							
+							<tr>
+								<td class="removeborders" width="3%"><b>22</b></td>
+								<td class="removeborders" width="15%">Check</td>
+								<td class="removeborders" width="3%"><b>22A</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:50px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>22B</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:70px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>22C</b></td>
+								<td class="removeborders" width="20%">
+									<table class="data-box" border="0px" align="right" width="100%" cellpadding="1">
+										<tr>
+											<td class="separated-box txFirst">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+										</tr>
+									</table>
+								</td>
+								<td class="removeborders" width="3%"><b>22D</b></td>
+								<td class="removeborders" width="30%"><div class="pbox mycheck" style="padding-left:150px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+							</tr>
+							
+							<tr>
+								<td class="removeborders" width="3%"><b>23</b></td>
+								<td class="removeborders" width="15%">Others</td>
+								<td class="removeborders" width="3%"><b>23A</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:50px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>23B</b></td>
+								<td class="removeborders" width="10%"><div class="pbox mycheck" style="padding-left:70px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+								<td class="removeborders" width="3%"><b>23C</b></td>
+								<td class="removeborders" width="20%">
+									<table class="data-box" border="0px" align="right" width="100%" cellpadding="1">
+										<tr>
+											<td class="separated-box txFirst">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box">&nbsp;</td>
+											<td class="separated-box txLast">&nbsp;</td>
+										</tr>
+									</table>
+								</td>
+								<td class="removeborders" width="3%"><b>23D</b></td>
+								<td class="removeborders" width="30%"><div class="pbox mycheck" style="padding-left:150px; display:inline; height: 15px;"><span>&nbsp;</span></div></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+	
+			<table width="100%" class="font9 rLine lLine bLine" cellpadding="0" style="border-top: 2px solid #000000;">
+				<tr>
+					<td class="removeborders">Machine Validation/Revenue Official Receipt Details 
+					(if not filed with an Authorized Agent Bank)
+					<br/>
+					<br/>
+					<br/>
+					</td>
+				</tr>
+			</table>
+	</body>
+</pdf>

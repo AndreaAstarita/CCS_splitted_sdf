@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+          xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:x="urn:schemas-microsoft-com:office:excel"
+          xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+          xmlns:html="http://www.w3.org/TR/REC-html40">
+    <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+        <Version>16.00</Version>
+    </DocumentProperties>
+    <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+        <AllowPNG/>
+    </OfficeDocumentSettings>
+    <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+        <WindowHeight>10095</WindowHeight>
+        <WindowWidth>22725</WindowWidth>
+        <WindowTopX>0</WindowTopX>
+        <WindowTopY>0</WindowTopY>
+        <ProtectStructure>False</ProtectStructure>
+        <ProtectWindows>False</ProtectWindows>
+    </ExcelWorkbook>
+    <Styles>
+        <Style ss:ID="Default" ss:Name="Normal">
+            <Alignment ss:Vertical="Bottom"/>
+            <Borders/>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+            <Interior/>
+            <NumberFormat/>
+            <Protection/>
+        </Style>
+        <Style ss:ID="m2265227439556">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="m2265227439576">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="m2265227439596">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="m2265227439616">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="s63">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="20" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="s65">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="s67">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+        </Style>
+        <Style ss:ID="s69">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+        </Style>
+        <Style ss:ID="s71">
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="s78">
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Bold="1"/>
+        </Style>
+        <Style ss:ID="s80">
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </Borders>
+        </Style>
+        <Style ss:ID="s81">
+            <NumberFormat ss:Format="Short Date"/>
+        </Style>
+        <Style ss:ID="s82">
+            <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                  ss:Underline="Single"/>
+        </Style>
+    </Styles>
+    <Worksheet ss:Name="Foglio1">
+        <Table x:FullColumns="1"
+               x:FullRows="1" ss:DefaultRowHeight="15">
+            <Column ss:AutoFitWidth="0" ss:Width="99.75"/>
+            <Column ss:AutoFitWidth="0" ss:Width="60"/>
+            <Column ss:AutoFitWidth="0" ss:Width="300"/>
+            <Column ss:AutoFitWidth="0" ss:Width="99.75"/>
+            <Column ss:AutoFitWidth="0" ss:Width="60"/>
+            <Column ss:AutoFitWidth="0" ss:Width="99.75" ss:Span="4"/>
+            <Row ss:AutoFitHeight="0" ss:Height="26.25">
+                <Cell ss:MergeAcross="9" ss:StyleID="s63"><Data ss:Type="String"><%=additionalInfo.subsidiaryInfo.name%></Data></Cell>
+            </Row>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:MergeAcross="9" ss:StyleID="s65"><Data ss:Type="String"><%=additionalInfo.subsidiaryInfo.companyLegalName%></Data></Cell>
+            </Row>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:MergeAcross="9" ss:StyleID="s67"><Data ss:Type="String"><%=additionalInfo.subsidiaryInfo.vatRegNumberLabel%> <%=additionalInfo.subsidiaryInfo.vatRegNumber%> - Codice Fiscale: <%=additionalInfo.subsidiaryInfo.fiscalCode%></Data></Cell>
+            </Row>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:MergeAcross="9" ss:StyleID="s67"><Data ss:Type="String">Codice Attività: <%=additionalInfo.subsidiaryInfo.atecoActivityCode%> - <%=additionalInfo.subsidiaryInfo.atecoActivityDescription%></Data></Cell>
+            </Row>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:MergeAcross="9" ss:StyleID="s67"><Data ss:Type="String">Indirizzo: <%=additionalInfo.subsidiaryInfo.companyAddress%></Data></Cell>
+            </Row>
+            <%if(typeof page != 'undefined'){%>
+                <%if(!page.isDefinitive){%>
+                    <Row ss:AutoFitHeight="0">
+                        <Cell ss:MergeAcross="9" ss:StyleID="s67"><Data ss:Type="String">Aggiornato al: <%=additionalInfo.lastUpdate%></Data></Cell>
+                    </Row>
+                <%}%>
+            <%}else{%>
+                <Row ss:AutoFitHeight="0">
+                    <Cell ss:MergeAcross="9" ss:StyleID="s67"><Data ss:Type="String">Aggiornato al: <%=additionalInfo.lastUpdate%></Data></Cell>
+                </Row>
+            <%}%>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:MergeAcross="9" ss:StyleID="s69"/>
+            </Row>
+            <Row ss:AutoFitHeight="0" ss:StyleID="s71">
+                <Cell ss:MergeAcross="1" ss:StyleID="m2265227439556"><Data ss:Type="String">Dati Registrazione</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Causale</Data></Cell>
+                <Cell ss:MergeAcross="1" ss:StyleID="m2265227439576"><Data ss:Type="String">Dati Documento</Data></Cell>
+                <Cell ss:MergeAcross="1" ss:StyleID="m2265227439596"><Data ss:Type="String">Tio Operaz. IVA</Data></Cell>
+                <Cell ss:MergeAcross="2" ss:StyleID="m2265227439616"><Data ss:Type="String">Imponibile e Imposte</Data></Cell>
+            </Row>
+            <Row ss:AutoFitHeight="0" ss:StyleID="s71">
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Protocollo</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Data</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Operazione IVA o ragione sociale Cliente/Fornitore</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Documento #</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Data</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Codice</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Aliq/Esenz/Non imp</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Imponibile</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Imposta</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Imposta Indetraibile</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Sezionale</Data></Cell>
+                <Cell ss:StyleID="s78"><Data ss:Type="String">Tipo transazione</Data></Cell>
+            </Row>
+            <%_.each(lines, function(line, lineIndex){%>
+            <Row ss:AutoFitHeight="0">
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.tranid%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.trandate%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.causale%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.referenceNumber%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.referenceDate%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.taxCodeName%> - <%=line.taxCodeDescription%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.taxCodeRate%>%</Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="Number"><%=line.baseAmount%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="Number"><%=line.deductibleVatAmount%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="Number"><%=line.nonDeductibleVatAmount%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.sectional_text%></Data></Cell>
+                <Cell ss:StyleID="s80"><Data ss:Type="String"><%=line.recordType%></Data></Cell>
+            </Row>
+            <%});%>
+        </Table>
+        <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+            <PageSetup>
+                <Header x:Margin="0.3"/>
+                <Footer x:Margin="0.3"/>
+                <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+            </PageSetup>
+            <Unsynced/>
+            <Print>
+                <ValidPrinterInfo/>
+                <PaperSizeIndex>9</PaperSizeIndex>
+                <HorizontalResolution>600</HorizontalResolution>
+                <VerticalResolution>600</VerticalResolution>
+            </Print>
+            <Selected/>
+            <Panes>
+                <Pane>
+                    <Number>3</Number>
+                    <ActiveRow>100</ActiveRow>
+                    <ActiveCol>100</ActiveCol>
+                </Pane>
+            </Panes>
+            <ProtectObjects>False</ProtectObjects>
+            <ProtectScenarios>False</ProtectScenarios>
+        </WorksheetOptions>
+    </Worksheet>
+</Workbook>

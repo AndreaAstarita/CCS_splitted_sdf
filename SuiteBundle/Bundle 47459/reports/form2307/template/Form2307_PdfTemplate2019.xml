@@ -1,0 +1,843 @@
+<pdf>
+	<head>
+		<link name='arabic' type='font' subtype='opentype' src='{{{reportFont}}}' src-bold='{{{reportFont}}}' src-italic='{{{reportFont}}}' src-bolditalic='{{{reportFont}}}' bytes='1'></link>
+		<style>
+			#wh_table, #form-head {
+				border-collapse:collapse;
+				font-size:10px;
+				font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+				width:100%;
+			}
+			
+			#wh_table th, #wh_table td {
+				/* border: 1px solid #999999; */
+				padding:0px;
+			}
+			
+			#wh_table th {
+				background-color: #CCCCCC;
+				font-weight: bold;
+				font-size:9px;
+			}
+			
+			#wh_table .data-tbody tr {
+				border-bottom: 1px solid #333333;
+			}
+			
+			#wh_table .data-tbody tr td{
+				border-right: 1px solid #333333;
+			}
+			
+			
+			#form-logo {
+				font-size: 9px;
+			}
+			
+			
+			/* headers */
+			#form-header-fields .tp-item-box {
+				background-color:#FFFFFF;
+				float: left;
+			}
+			
+			.header-field-table {
+				background-color:#CCCCCC;
+				font-size:9px;
+			
+			}
+			
+			.header-field-table td {
+				font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+			}
+			
+			.header-field-table .number-box {
+				border: 1px solid #666666;
+			}
+			
+			.header-field-table .number-box td {
+				background-color:#FFFFFF;
+				
+			}
+			
+			.header-field-table .number-box td.odd{
+				background-color:#999999;
+				border-left: 1px solid #666666;
+				border-right: 1px solid #666666;
+			}
+			
+			.header-field-table .number-box td.bdr-separator {
+				border-right: 1px dashed #999999;
+				
+			}
+			
+			.header-field-table .number-box td {
+				height: 0.60cm;
+			}
+			
+			.header-field-table .number-box td.bdr-separator.solid-bdr {
+				border-right: 1px solid #999999;
+				
+			}
+			
+			
+			.wh-text {
+				background-color: #FFFFFF;
+				border: 1px solid #000000;
+				height: 0.6cm;
+				font-weight: normal;
+				font-size: 8px;
+			}
+			
+			#wh-date-range .number-box td {
+				width:10px;
+			}
+			
+			.wh-line-number {
+				padding-right: 5px;
+			}
+			
+			
+			#wh_table tbody tr.data-row td {
+				padding-left: 1mm;
+				padding-right: 1mm;
+				font-size: 8px;
+			}
+			
+			#wh_table thead tr.field-row th, tbody th {
+				border-right: 1px solid #000000;
+				
+			}
+			
+			
+			/* sign */
+			
+			.sign-table td{
+				text-align: center;
+				padding:10px;
+				vertical-align:top;
+			}
+			
+			.sign-table {
+				font-size: 10px;
+				margin-bottom: 10px;
+			}
+			
+			.sign-table .wh-sign-here {
+				width:100%;
+				border-bottom:2px solid #333333;
+			}
+			
+			.sign-table p {
+				font-size: 9px;
+				font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+				padding: 0px;
+				margin: 0px;
+			}
+			
+			.sign-table td {
+				padding :5px;
+			}
+			
+			
+			#wh-sign2 {
+				border-top:2px solid #666666;
+				
+			}
+			
+			#conforme-label {
+				text-align:left;
+			}
+			
+			.sign-table tr  {
+				
+			}
+			
+			.sign-table tr .wh-sign-here {
+				
+				
+			}
+			
+			#wh-declare {
+				text-indent:0.8cm;
+				
+				padding:0px;
+				margin:0px;
+				
+			}
+			
+			#wh-sign3 {
+				
+			}
+
+
+
+
+/* css to handle the decorated number boxes */
+
+	table.data-box{
+		border-collapse: collapse;
+	}
+	
+	table.data-box td.separated-box {
+		background-color: #FFFFFF;
+		background-image: url({{{pixelUrl}}});
+		background-repeat:no-repeat;
+		background-position:bottom right ;
+		background-image-width:1px;
+		background-image-height:4px;
+		border-right: none;
+		border-left: none;
+		padding: 0px 2px;
+		height : 0.6cm;
+		font-size: 8px;
+		font-weight: normal;
+		width:12px;
+		valign: middle;
+	}
+	
+	table.data-box td.separated-box p {
+		padding-top: 3px;
+	}
+	
+	table.data-box td.divider-box{
+		background-color: #999999;
+		border-left: 1px solid #000000;
+		border-right: 1px solid #000000;
+		width:12px;
+	}
+	
+	table.data-box  td.txFirst{
+		border-left: 1px solid #000000;
+	}
+	
+	table.data-box td.before-txDiv{
+		background-image: none;
+	}
+	
+	
+	table.data-box td.txLast{
+		background: none;
+		border-right: 1px solid #000000;
+	}
+	
+	table.data-box td{
+		border-top: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+	} 
+			
+		</style>
+
+	</head>
+	
+	<body size="Legal">
+		{{#each content}}
+		{{#each this}}
+		<pbr size="legal"/>
+		<table id="wh_table" style="border: 0px solid #000000; margin-bottom:2px;">
+			<thead style="border-bottom: 0px solid #000000">
+				{{#if isFirstPage}}
+				<tr height="30px"><td></td></tr>
+				{{/if}}
+				<tr>
+					<th colspan="7" style="background:none; background-color:#FFFFFF;">
+						<table table-layout="fixed" width="100%" id="form-head">
+							<tr height="40px">
+								<td width="8%" style="vertical-align: bottom;">
+									<p style="background: #DDDDDD; padding: 1px; padding-right: 1px;">
+										<span style="font-size:10px">For BIR</span><br/>										
+										<span style="font-size:10px">Use Only</span>
+									</p>
+								</td>
+								<td width="5%" style="vertical-align: bottom;">
+									<p>
+										<span >BCS/</span><br/>										
+										<span >Item:</span>
+									</p>
+								</td>
+								<td width="22%" style="vertical-align: bottom;"/>
+								<td width="30%" id="form-logo" align="center" style="font-weight:normal; font-size:10px; background: none; padding-left:2mm ;">
+									<table width="100%">
+										<tr>
+											<td rowspan="3" width="20%" style="padding:1px; margin:0px">
+												<img height="40px" width="40px" src="{{{../../logoUrl}}}"/>
+											</td>
+											<td width="80%" height="10px">
+												<p style="font-weight: bold; align: center;">
+													<span>Republic of the Philippines</span>
+												</p>
+											</td>
+										</tr>										
+										<tr>
+											<td height="10px">
+												<p style="font-weight: bold; align: center;">
+													<span>Department of Finance</span>
+												</p>
+											</td>
+										</tr>
+						
+										<tr>
+											<td height="10px">
+												<p style="font-weight: bold; align: center;">
+													<span>Bureau of Internal Revenue</span>
+												</p>
+											</td>
+										</tr>					
+									</table>
+								</td>
+								
+								<td width="33%" style="vertical-align: bottom;"/>
+							</tr>
+						</table>
+					</th>
+				</tr>
+			</thead>
+		</table>
+		
+		<table id="wh_table" style="border: 2px solid #000000; margin-bottom:0px;">
+			<thead style="border-bottom: 1px solid #000000">													
+				<tr>
+					<th colspan="7" style="background:none; background-color:#FFFFFF;">
+						<table table-layout="fixed" width="100%" id="form-head">
+							<tr >
+								<td width="18%" style="background: none;border-right: 1px;">
+									<p style="align: center;">
+										<span style="font-size:10px;">BIR Form No.</span><br/>
+										<span style="font-weight:bold; font-size:30px;">2307</span><br/>
+										<span style="font-size:10px;">January 2018 (ENCS)</span>
+									</p>
+								</td>								
+								<td width="10%" />
+								<td width="43%" > 
+									<p align="center" style="padding-top:2mm; font-size:20px; line-height: 24px;font-weight:normal;">
+										Certificate of Creditable Tax 
+										<br/> Withheld At Source</p> 
+								</td>
+								<td width="27%" id="form-logo" style="font-weight:normal; font-size:8px; background: none; padding-left:2mm;">
+									<table width="100%" style="border-left: 1px">
+										<tr>
+											<td style="padding:0px; margin:2px">
+												<img width="170px"  src="{{{../../barcodeUrl}}}"/>
+											</td>											
+										</tr>										
+										<tr>
+											<td>
+												<p style="align: right;padding-right: 2px">
+													<span style="font-size:8px;">2307 01/18ENCS</span><br/>
+												</p>												
+											</td>
+										</tr>					
+									</table>
+								</td>
+							</tr>							
+						</table>
+						
+						<table table-layout="fixed" width="100%" height="5px">
+								<tr style="border-top: 2px solid #000000">
+									<td padding="0px" style="font-size:10px;font-weight:normal">
+										Fill in all applicable spaces. Mark all appropriate boxes with an "X".
+									</td>
+								</tr>
+						</table>
+						
+						<table id="wh-date-range" width="100%" class="header-field-table" style="border-top:1px solid #333333;">							
+							<tr style="border-top: 1px solid #000000">
+								<td width="15%" padding="2px" valign="middle">
+									<table border="0px" padding="0px">
+										<tr>
+											<td rowspan="2" width="8px" padding="0px"><p align="left">1</p></td>
+											<td padding="0px">For the Period</td>
+										</tr>										
+									</table>	
+								</td>
+								
+								<td width="10%" padding="2px" valign="middle"><p align="right">From</p></td>
+								
+								<td  width="12%" padding="2px">
+									
+									<table class="data-box" border="0px" width="100%">
+										<tr>											
+											<td class="separated-box txFirst"><p align="center">{{../../header.fromPeriod0}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.fromPeriod1}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.fromPeriod2}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.fromPeriod3}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.fromPeriod4}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.fromPeriod5}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.fromPeriod6}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.fromPeriod7}}</p></td>
+										</tr>
+									</table>			
+									
+									
+								</td>
+									
+								<td width="18%" padding="2px" valign="middle"><p align="left">(MM/DD/YYYY)</p></td>			
+									
+								<td width="10%" padding="2px" valign="middle"><p align="right">To</p></td>
+								<td width="12%" padding="2px">
+									
+									<table class="data-box" border="0px">
+										<tr>
+											<td class="separated-box txFirst"><p align="center">{{../../header.toPeriod0}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.toPeriod1}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.toPeriod2}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.toPeriod3}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.toPeriod4}}</p></td>											
+											<td class="separated-box"><p align="center">{{../../header.toPeriod5}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.toPeriod6}}</p></td>											
+											<td class="separated-box txLast"><p align="center">{{../../header.toPeriod7}}</p></td>
+										</tr>
+									</table>
+						
+												
+								</td>
+								
+								<td width="23%" valign="middle"><p align="left">(MM/DD/YYYY)</p></td>
+							</tr>
+						</table>
+						
+						<table width="100%" class="header-field-table" style="border-top:1px solid #333333; background-color:#CCCCCC;">
+							
+							<!-- PART I -->
+							<tr style="border-bottom: 1px solid #000000; border-top: 1px solid #000000">
+								<td colspan="4" padding="0px">
+								<div style="padding:0px; position:absolute; top:-9px; left: 2px; height:5px; "/>
+								<p align="center">Part I - Payee Information</p></td>
+							</tr>							
+							<tr style="border:1px solid #333333;">
+								<td width="40%" padding="2px" valign="middle">
+									<table width="100%" border="0px" padding="0px">
+										<tr>
+											<td rowspan="2" width="8px" padding="0px">2</td>
+											<td padding="0px">Taxpayer Identification Number (TIN)</td>
+										</tr>
+									</table>
+								</td>
+								<td colspan="3" padding="2px" >
+									<table class="data-box" border="0px">
+										<tr>
+											<td class="separated-box txFirst"><p align="center">{{../../header.payeeTin0}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin1}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payeeTin2}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin3}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin4}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payeeTin5}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin6}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin7}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payeeTin8}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin9}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin10}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin11}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeTin12}}</p></td>											
+											<td class="separated-box txLast"><p align="center">{{../../header.payeeTin13}}</p></td>
+										</tr>
+									</table>
+								</td>
+							</tr>							
+							<tr>
+								<td valign="middle" padding="2px" colspan="4">
+									<table width="100%" border="0px"  padding="0px">
+										<tr>
+											<td width="8px" padding="0px">3</td>
+											<td padding="0px">Payee&#39;s Name (Last Name, First Name, Middle Name for Individuals OR Registered Name for Non-Individual)</td>
+										</tr>
+									</table>								
+								</td>
+							</tr>							
+							<tr>
+								<td valign="middle" padding="2px" colspan="4" padding-left="10px">
+									<table width="100%" class="wh-text" >
+										<tr>									
+											<td width="8px"  padding="0px"/>		
+											<td valign="middle"> {{{../../header.payeeName}}}<!-- name here--> </td>
+										</tr>
+									</table>
+								</td>								
+							</tr>							
+							<tr >
+								<td valign="middle" padding="2px" colspan="4">
+									<table width="100%" border="0px"  padding="0px">
+										<tr>
+											<td width="92%" padding="0px">4 Registered Address</td>										
+											<td width="8%" padding="0px" align="right">4A Zip Code</td>
+										</tr>
+									</table>
+								</td>
+							</tr>							
+							<tr>
+								<td valign="middle"  padding-right="2px" colspan="3" padding-left="10px" >
+									<table class="wh-text" width="115%" >
+										<tr>
+										    <td width="8px"  padding="0px"/>
+											<td valign="middle">{{../../header.payeeAddress}}</td>
+										</tr>										
+									</table>
+								</td>
+								<td valign="middle"  padding-right="2px" col="4" >									
+									<table class="data-box" border="0px" align="right" padding-right="3px">
+										<tr>
+											<td class="separated-box txFirst"><p align="center">{{../../header.payeeZip0}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeZip1}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payeeZip2}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.payeeZip3}}</p></td>
+										</tr>
+									</table>											
+								</td>								
+							</tr>
+							<tr >
+							<td valign="middle" padding="2px" colspan="4">
+									<table width="100%" border="0px"  padding="0px">
+										<tr>
+											<td width="8px"  padding="0px">5</td>
+											<td padding="0px">Foreign Address, <i>if applicable</i></td>
+										</tr>
+									</table>								
+								</td>								
+							</tr>
+							<tr>
+								<td valign="middle" padding="2px" colspan="4" padding-left="10px">
+										<table width="100%" class="wh-text" >
+											<tr>									
+												<td width="8px"  padding="0px"/>		
+												<td valign="middle"> {{../../header.foreignAddress}}<!-- address here --></td>
+											</tr>
+										</table>
+									</td>
+								
+							</tr>
+							
+							<!-- PART II -->
+							<tr style="border-bottom: 1px solid #000000; border-top: 2px solid #000000">
+								<td colspan="4" padding="0px">
+								<div style="padding:0px; position:absolute; top:-9px; left: 2px; height:5px; "/>
+								<p align="center">Part II - Payor Information</p></td>
+							</tr>							
+							<tr style="border:1px solid #333333;">
+								<td width="40%" padding="2px">
+									<table width="100%" border="0px" padding="0px" valign="middle">
+										<tr>
+											<td rowspan="2" width="8px" padding="0px">6</td>
+											<td padding="0px">Taxpayer Identification Number (TIN)</td>
+										</tr>
+									</table>
+								</td>
+								<td colspan="3" padding="2px">
+									<table class="data-box" border="0px">
+										<tr>
+											<td class="separated-box txFirst"><p align="center">{{../../header.payorTin0}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin1}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payorTin2}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin3}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin4}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payorTin5}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin6}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin7}}</p></td>
+											<td class="separated-box before-txDiv"><p align="center">{{../../header.payorTin8}}</p></td>
+											<td class="divider-box"><p align="center" valign="middle">-</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin9}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin10}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin11}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorTin12}}</p></td>											
+											<td class="separated-box txLast"><p align="center">{{../../header.payorTin13}}</p></td>
+										</tr>
+									</table>
+								</td>
+							</tr>							
+							<tr>
+								<td valign="middle" padding="2px" colspan="4">
+									<table width="100%" border="0px"  padding="0px">
+										<tr>
+											<td width="8px" padding="0px">7</td>
+											<td padding="0px">Payor&#39;s Name (Last Name, First Name, Middle Name for Individuals OR Registered Name for Non-Individual)</td>
+										</tr>
+									</table>								
+								</td>
+							</tr>							
+							<tr>
+								<td valign="middle" padding="2px" colspan="4" padding-left="10px">
+									<table width="100%" class="wh-text" >
+										<tr>									
+											<td width="8px"  padding="0px"/>		
+											<td valign="middle">{{{../../header.payorName}}}<!-- name here--> </td>
+										</tr>
+									</table>
+								</td>								
+							</tr>							
+							<tr >
+								<td valign="middle" padding="2px" colspan="4">
+									<table width="100%" border="0px"  padding="0px">
+										<tr>
+											<td width="92%" padding="0px">8 Registered Address</td>										
+											<td width="8%" padding="0px" align="right">8A Zip Code</td>
+										</tr>
+									</table>
+								</td>
+							</tr>							
+							<tr padding-bottom="2px">
+								<td valign="middle"  padding-right="2px" colspan="3" padding-left="10px" >
+									<table class="wh-text" width="115%" >
+										<tr>
+											<td width="8px"  padding="0px"/>	
+											<td valign="middle">{{../../header.payorAddress}}</td>
+										</tr>										
+									</table>
+								</td>
+								<td valign="middle"  padding-right="2px" col="3" >									
+									<table class="data-box" border="0px" align="right" padding-right="3px">
+										<tr>
+											<td class="separated-box txFirst"><p align="center">{{../../header.payorZip0}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorZip1}}</p></td>
+											<td class="separated-box"><p align="center">{{../../header.payorZip2}}</p></td>
+											<td class="separated-box txLast"><p align="center">{{../../header.payorZip3}}</p></td>
+										</tr>
+									</table>											
+								</td>								
+							</tr>
+							
+							<!-- PART III -->							
+							<tr style="border-top:2px solid #000000;border-bottom:2px solid #000000;background-color:#CCCCCC;">
+								<td colspan="4">
+									<div style="padding:0px; position:absolute; top:-9px; left: 0px; height:5px; "/>
+									<p align="center">Part III - Details of Monthly Income Payments and Tax Withheld for the Quarter</p></td>
+							</tr>
+						</table>
+		
+					</th>
+				</tr>
+				
+				<tr class="field-row">
+					<th align="center" rowspan="2" valign="middle"><p align="center">Income Payments Subject to <br/> Expanded Withholding Tax</p></th>
+					<th align="center" rowspan="2" valign="middle" width="35px">ATC</th>
+					<th align="center" colspan="4" style="border-bottom: 1px solid #000000;">AMOUNT OF INCOME PAYMENTS</th>
+					<th align="center" rowspan="2" valign="middle" style="border-right: none;"><p align="center">Tax Withheld For <br/> the Quarter</p></th>
+				</tr>
+				
+				<tr class="field-row">
+					<th valign="middle" width="62px"><p align="center">1st Month <br/> of the quarter</p></th>
+					<th valign="middle" width="62px"><p align="center">2nd Month <br/> of the quarter</p></th>
+					<th valign="middle" width="62px"><p align="center">3rd Month <br/> of the quarter</p></th>
+					<th valign="middle" width="62px"><p align="center">Total</p></th>
+					
+				</tr>
+			</thead>
+			
+			<tbody class="data-tbody">
+
+			{{#each taxRows}}
+			<tr class="data-row">
+				<td align="left">{{this.detail}}</td>
+				<td align="center" valign="middle">{{this.atc}}</td>
+				<td align="right" valign="middle">{{this.quarterAmount1}}</td>
+				<td align="right" valign="middle">{{this.quarterAmount2}}</td>
+				<td align="right" valign="middle">{{this.quarterAmount3}}</td>
+				<td align="right" valign="middle">{{this.totalBaseAmount}}</td>
+				<td align="right" valign="middle" style="border-right: none;">{{this.totalTaxAmount}}</td>
+			</tr>
+			{{/each}}
+			
+			{{#fillTable taxRows.length 10}}{{/fillTable}}
+
+			<tr class="data-row">
+				<th valign="middle" style="border-right: 1px solid #333333; background-color:#CCCCCC">Total</th>
+				<td align="right"> </td>
+				<td align="right">{{totals.totalQuarterAmount1}}</td>
+				<td align="right">{{totals.totalQuarterAmount2}}</td>
+				<td align="right">{{totals.totalQuarterAmount3}}</td>
+				<td align="right">{{totals.totalBaseAmount}}</td>
+				<td align="right" style="border: none;">{{totals.totalTaxAmount}}</td>
+			</tr>
+			
+			<tr>
+				<th align="center" style="border-right: 1px solid #333333;"><p align="center">Money Payments Subject to Withholding of Business Tax (Government &amp; Private)</p></th>
+				<td> </td>
+				<td> </td>
+				<td> </td>
+				<td> </td>
+				<td> </td>
+				<td style="border-right:none"> </td>
+			</tr>
+
+			{{#fillTable 0 10}}{{/fillTable}}
+
+
+			<tr>
+				<th align="left" style="border-right: 1px solid #333333;" height="15px">Total</th>
+				<td align="right"></td>
+				<td align="right"></td>
+				<td align="right"></td>
+				<td align="right"></td>
+				<td align="right"></td>
+				<td align="right" style="border: none;"></td>
+			</tr>
+			</tbody>
+			
+		</table>
+		
+			<div id="bottom-sign" style="border: 2px solid #000000; border-top: none;background-color:#CCCCCC; ">
+			<div style="text-indent:20px;padding-left:1mm;padding-right:1mm;padding-bottom:0mm; margin:0px;">
+				<span id="wh-declare" style="padding:0px; margin:0px;font-family: Verdana,Arial,Helvetica,sans-serif; font-size:9px">
+				We declare under the penalties of perjury that this certificate has been made in good faith, verified by us, and to the best of our knowledge and belief, is true and correct, pursuant to the provisions of the National Internal Revenue Code, as amended, and the regulations issued under authority thereof. Further, we give our consent to the processing of our information as contemplated under the *Data Privacy Act of 2012 (R.A. No. 10173) for legitimate and lawful purposes.
+				</span>
+			</div>			
+			<table id="wh-sign" class="sign-table" width="100%" padding="0px">
+				<tr>
+					<td valign="middle" colspan="6" padding="0px">
+						<table width="100%" class="wh-text" padding="0px" border-left="0px" border-right="0px">
+							<tr>									
+								<td align="right"></td>
+							</tr>
+							<tr>									
+								<td align="center">{{{../../header.payorDisplayName}}}</td>
+							</tr>							
+						</table>
+					</td>								
+				</tr>
+				<tr style="border-bottom: 1px solid #000000; border-top: 0px solid #000000">
+						<td colspan="6" padding="0px">
+							<div style="padding:0px; position:absolute; top:-9px; left: 2px; height:5px; "/>
+							<p align="center">Signature over Printed Name of Payor/Payor's Authorized Representative/Tax Agent</p>
+							<p align="center"><i>(Indicate Title/Designation and TIN)</i></p>
+						</td>
+				</tr>
+				<tr style="border-top: 0px solid #000000; padding-top: 2px; padding-bottom: 1px;">
+					<td width="25%" align="center" padding="0px">						
+						<p align="center">Tax Agent Accreditation No./</p>
+						<p align="center">Attorney's Roll No. (if applicable)</p>
+					</td>
+					<td width="35%" align="center" padding="0px">						
+						<table class="wh-text" width="100%" padding="0px" >
+							<tr>
+								<td valign="middle">{{{../../header.payorRepId}}}</td>
+							</tr>										
+						</table>
+					</td>
+					<td width="10%" align="center" padding="0px">						
+						<p align="center">Date of Issue</p>
+						<p align="center">(MM/DD/YYYY)</p>
+					</td>
+					<td  width="10%" padding="0px">						
+						<table class="data-box" border="0px" >
+							<tr>											
+								<td class="separated-box txFirst"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box txLast"><p align="center"></p></td>
+							</tr>
+						</table>
+					</td>
+					<td width="10%" align="center" padding="0px">						
+						<p align="center">Date of Expiry</p>
+						<p align="center">(MM/DD/YYYY)</p>
+					</td>
+					<td  width="10%" padding="0px">					
+						<table class="data-box" border="0px">
+							<tr>											
+								<td class="separated-box txFirst"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box txLast"><p align="center"></p></td>
+							</tr>
+						</table>
+					</td>
+					
+				</tr>
+				<tr style="border-top: 2px solid #000000;border-bottom:1px solid #000000;background-color:#CCCCCC;">
+					<td colspan="6" padding="0px">
+						<div style="padding:0px; position:absolute; top:-9px; left: 0px; height:5px; "/>
+						<p align="center"><b>CONFORME:</b></p>
+					</td>
+				</tr>
+				<tr>
+					<td valign="middle" colspan="6" padding="0px">
+						<table width="100%" class="wh-text" padding="0px" border-left="0px" border-right="0px">
+							<tr>									
+								<td align="right"></td>
+							</tr>
+							<tr>									
+								<td align="center">{{{../../header.payeeDisplayName}}}</td>
+							</tr>							
+						</table>
+					</td>								
+				</tr>				
+				<tr style="border-bottom: 1px solid #000000; border-top: 0px solid #000000">
+						<td colspan="6" padding="0px">
+							<div style="padding:0px; position:absolute; top:-9px; left: 2px; height:5px; "/>
+							<p align="center">Signature over Printed Name of Payee/Payee's Authorized Representative/Tax Agent</p>
+							<p align="center"><i>(Indicate Title/Designation and TIN)</i></p>
+						</td>
+				</tr>
+				<tr style="border-top: 0px solid #000000; padding-top: 2px; padding-bottom: 0px;">	
+					<td width="25%" align="center" padding="0px">						
+						<p align="center">Tax Agent Accreditation No./</p>
+						<p align="center">Attorney's Roll No. (if applicable)</p>
+					</td>
+					<td width="35%" align="center" padding="0px">						
+						<table class="wh-text" width="100%" padding="0px" >
+							<tr>
+								<td valign="middle">{{{../../header.payeeRepId}}}</td>
+							</tr>										
+						</table>
+					</td>
+					<td width="10%" align="center" padding="0px">						
+						<p align="center">Date of Issue</p>
+						<p align="center">(MM/DD/YYYY)</p>
+					</td>
+					<td  width="10%" padding="0px" >						
+						<table class="data-box" border="0px" >
+							<tr>											
+								<td class="separated-box txFirst"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box txLast"><p align="center"></p></td>
+							</tr>
+						</table>
+					</td>
+					<td width="10%" align="center" padding="0px">						
+						<p align="center">Date of Expiry</p>
+						<p align="center">(MM/DD/YYYY)</p>
+					</td>
+					<td  width="10%" padding="0px">					
+						<table class="data-box" border="0px">
+							<tr>											
+								<td class="separated-box txFirst"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box txLast"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box"><p align="center"></p></td>
+								<td class="separated-box"><p align="center"></p></td>											
+								<td class="separated-box txLast"><p align="center"></p></td>
+							</tr>
+						</table>
+					</td>					
+				</tr>				
+		</table>	
+		</div>
+		<table table-layout="fixed" width="100%" id="form-head">
+				<tr >					
+					<td style="vertical-align: bottom;">
+						<p>*NOTE: The BIR Data Privacy is in the BIR website (www.bir.gov.ph)</p>
+					</td>
+				</tr>
+		</table>	
+
+		{{/each}}
+		{{/each}}
+	</body>
+</pdf>

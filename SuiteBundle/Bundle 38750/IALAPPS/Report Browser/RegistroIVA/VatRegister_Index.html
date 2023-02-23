@@ -1,0 +1,52 @@
+<link href="script=GetFileProxyURL&fileId=Resources/IAL_Reports_Base.css" rel="stylesheet" type="text/css">
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppPublicLibs/JqueryANDBlockUI.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/Object.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ErrorHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/EventHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/MiscUtils_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ClassInitializer_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/DebugHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/TemplatesHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/DomHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ServerStatusHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ProcessingSubsidiary_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ProcessingPeriod_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/GeneralConfig_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/NSConfigHandler_Class.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ReportFiltersHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ClientFormHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/NS_Context_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/UICulturesHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ReportPagesHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ReportsHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ReportsRunner_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ProcessingEndMonth_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/ProcessingStartMonth_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=RegistroIVA/RecordsHandler_Class.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=RegistroIVA/VatRegister_Class.js"></script>
+<body>
+<div id="CultureToolsBoard" class="flagContainer"></div>
+<div id="SubsidiaryMessageBoard" style="clear:both;"></div>
+<div id="PagesMessageBoard"></div>
+<div style="clear:both;"></div>
+<div id="PDFVersionFilesMessageBoard"></div>
+<div style="clear:both;"></div>
+<div id="formContainer" style="clear:both;">
+<table align="left"><tr><td>
+<form id="ReportFiltersForm" name="ReportFiltersForm">
+</form>
+</td></tr></table>
+</div>
+<div id="RegisterPaginator" style="clear:both;"></div>
+<div id="Register" style="clear:both;padding-top: 10px;"></div>
+<script type='text/javascript'>
+
+// Name MUST ALWAYS be 'APP' by conventions
+var APP = {};
+
+$(document).ready(function () 
+{
+	oReportRunner = new ReportsRunner().run({sClassToRun: 'VatRegisterClass'});
+})
+</script>
+</body>

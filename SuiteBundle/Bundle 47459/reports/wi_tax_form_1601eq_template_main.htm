@@ -1,0 +1,416 @@
+<!-- 
+the main template of the withholding tax 1601-EQ online form
+-->
+<link name='arabic' type='font' subtype='opentype' src='{arabicfont}' src-bold='{arabicfont}' src-italic='{arabicfont}' src-bolditalic='{arabicfont}' bytes='1'></link>
+<style>
+    #withholding-form {
+        width: 800px;
+        border:1px solid #999999;
+        font-family: Verdana, Arial, Helvetica, sans-serif, arabic;
+        font-size: 11px;
+    }
+    
+    body #withholding-form td {
+                font-family: Verdana,Arial,Helvetica,sans-serif, arabic;
+                font-size : 11px;
+    }
+    
+    #wform-logo {
+        height: 60px;
+    }
+    
+    #wform-logo .form-logo-image {
+        position: relative;
+        
+    }
+    
+    #wform-logo .form-logo-image img{
+        margin: 0;
+        position: absolute;
+	    left: 35%;
+	    margin-right: -50%;
+    }
+    
+    #wform-logo .form-logo-image span{
+        font-size:12px;
+        font-weight: bold;
+        text-align: center;
+        margin: 0;
+        position: absolute;
+        top: -170%;
+        left: 43%;
+        margin-right: -50%;
+    }
+    
+    #wform-logo .form-logo-text {
+    border: 1px dashed #999999;
+        width:60%;
+        font-size:10px;
+        font-weight: bold;
+    }
+    
+    #wform-logo #form-logo {
+        padding-top:5px;
+    }
+    
+    #wform-head {
+        border: 2px solid #999999;
+        height: 90px;
+    }
+    
+    #wform-head .form-head-item {
+        float:left;
+    }
+    
+    #wform-head #form-logo {
+        font-size:9px;
+        padding-top:5px;
+    }
+    
+    #wform-head #form-logo span {
+        font-size:8px;
+    }
+    
+    
+    #wform-head #form-title {
+        border-right:1px solid #999999;
+        width:60%;
+        text-align: center;
+        height: 88px;
+    }
+    
+    #wform-head #form-title .sub-textmain {
+    	height: 90px;
+        font-size:23px;
+        font-weight: bold;
+        line-height: 50%;
+    }
+    
+    #wform-head #form-title .sub-text1 {
+        font-size:15px;
+        font-weight: bold;
+    }
+    
+    #wform-head #form-title .sub-text2 {
+        font-size:9px;
+    }
+    
+    #wform-head #form-number {
+        border-right:1px solid #999999;
+        width:15%;
+        font-size: 12px;
+        text-align: center;
+        float:left;
+        height: 88px;
+    }
+    
+    #wform-head #form-number .form-number-disp {
+        font-size:20px;
+    }
+    
+    /* tax table styles */
+    
+    #detail-table{
+        border:2px solid #999999;
+    }
+    
+    #pseudo-header th {
+        font-size: 11px;
+        font-weight: bold;
+        background-color: #CCCCCC;
+        height: 20px;
+        text-align:center;
+    }
+    
+    .section-header{
+    	border-bottom:2px solid #999999;
+    }
+    
+    .atc-col{
+        border-right:1px solid #999999;
+        text-align: center;
+    }
+    
+    .tax-base-col{
+        border-right:1px solid #999999;
+        text-align:right;
+    }
+    
+    .tax-base-col span, .tax-rate-col span, .tax-required-col span {
+        margin: 0px 4px;
+        
+    }
+    
+    .tax-rate-col{
+        border-right:1px solid #999999;
+        text-align:right;
+    }
+    
+    .tax-required-col {
+        text-align:right;
+        border-right:1px solid #999999;
+        /* width:100px; */
+    }
+    
+    
+    /* adjustments */
+    
+    .adj-line td {
+        background-color: #CCCCCC;
+        height:25px;
+        font-size:11px;
+        height: 25px;
+        border-top: 1px solid #999999;
+    }
+    
+    .adj-labels {
+        float: left;
+        width:100px;    
+    }
+    
+    .tax-line-no, .adj-field { float:left; }
+    
+    .adj-field span, .tax-line-no {
+        font-weight:bold;
+    }
+    
+    .tax-line-no {
+        width: 25px;
+    }
+    
+    .tax-line-subtext {
+       font-size:9px;
+    }
+    
+     .adj-subcat .tax-line-no {
+         margin-left: 20px;
+        width: 30px;
+     }
+    
+    .adj-field span {
+        margin-right:3px;
+    }
+    
+    .adj-field {
+        margin-right:35px;
+    }
+    
+    .adj-field input {
+        width: 90px;
+    }
+    
+    #input-box-row .tax-line-no {
+        width:100px;
+    }
+    
+    #adj-label1 {
+        margin-left:20px;
+        margin-right:59px;
+    }
+    
+    #adj-label2 {
+        margin-right:40px;
+    }
+    
+    #adj-label3 {
+        
+    }
+    
+    .adj-line-mumber2 {
+        font-weight: bold;
+        text-align:right;
+        width: 70px;
+    }
+    
+    .adj-total-box input {
+        width: 90px;
+        font-size:11px;
+    }
+    
+    .adj-field input, .adj-total-box input {
+        border:1px solid #999999;
+        text-align: right;
+    }
+    
+    
+    .adj-line td.adj-total-box {
+        background: none;
+        text-align: right;
+        padding-right:2px;
+        border-left: 1px solid #999999;
+        width:90px;
+    }
+    
+    
+    /* new styles */
+    
+    
+    #listed-content td {
+        font-size: 11px;
+        border:1px solid #999999;
+        border-left:none;
+        border-top:none;
+        height: 25px;
+    }
+    
+    .ext-space {
+        width:14px;
+    }
+    
+</style>
+        
+        
+
+
+<div id="withholding-form">
+    <table cellpadding="0" border="0" width="100%">
+        <tr><td>
+            <div id="wform-logo">
+                <div id="form-logo" class="form-logo-image">
+                    <img height="50px" src="{PhBirLogoUrl}">
+                    <span><br>
+	                    Republic of the Philippines<br>
+	                    Department of Finance<br>
+	                    Bureau of Internal Revenue
+                    </span>
+                </div>
+                
+            </div>
+                
+        </td></tr>
+        <tr><td>
+            <div id="wform-head">
+                <div id="form-number" class="form-head-item">
+                	<br>
+                    BIR Form No.<br>
+                    <span class="form-number-disp"><b>1601-EQ</b></span><br>
+                    January 2018
+                </div>
+                
+                <div id="form-title" class="form-head-item">
+                    <span class="sub-textmain"><br>Quarterly Remittance Return</span>
+                    <span class="sub-text1"><br>of Creditable Income Taxes Withheld (Expanded)</span>
+					<span class="sub-text2"><br>Enter all required information in CAPITAL LETTERS using BLACK ink. Mark all applicable boxes with<br>
+	                    an "X". Two copies MUST be filed with the BIR and one held by the Taxpayer.</span>
+	                    
+                </div>
+                <div id="form-logo" class="form-head-item">
+                </div>
+                
+            </div>
+        </td></tr>
+        <tr><td><div id="form-filler"><br></div></td></tr>
+        <tr><td>
+            <div id="wform-part2">
+                <table width="100%" cellpadding="0" cellspacing="0" id="detail-table">
+                    <tr>
+                        <td colspan="5">
+                            <table id="pseudo-header" cellpadding="0" cellspacing="0" width="100%">
+	                            <tr>
+			                        <th colspan="4" class="section-header">
+			                        	Part II - Computation of Tax
+			                        </th>
+			                    </tr>
+                                <tr>
+                                	<th width="15%" class="atc-col">ATC</th>
+                                    <th width="35%" class="tax-base-col">Tax Base (Consolidated for the Quarter)</th>
+                                    <th width="15%" class="tax-rate-col">Tax Rate</th>
+                                    <th width="35%" class="tax-required-col">Tax Withheld (Consolidated for the Quarter)</th>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="5">
+                            <table id="listed-content" cellpadding="0" cellspacing="0" width="100%">
+                                {tcRows}
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                    	<td width="5%"></td>
+                    	<td width="10%"></td>
+                    	<td width="15%"></td>
+                    	<td width="50%"></td>
+                    	<td width="20%"></td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="4" class="adjcol1"><div class="tax-line-no">19</div>Total Taxes Withheld for the Quarter</td>
+                        <td class="adj-total-box" id="wh-field-19">{box19}</td>
+                    </tr>
+					<tr class="adj-line">
+                        <td colspan="2"><div class="tax-line-no">20</div>Less: Remittances Made: </td>
+                        <td colspan="2">1<sup>st</sup> Month of the Quarter</td>
+                        <td class="adj-total-box" id="wh-field-20">
+                        	<input onchange="onChangeTxField('20', this)" id="box20" type="text" value="{box20}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="2"><div class="tax-line-no">21</div></td>
+                        <td colspan="2">2<sup>nd</sup> Month of the Quarter</td>
+                        <td class="adj-total-box" id="wh-field-21">
+                        	<input onchange="onChangeTxField('21', this)" id="box21" type="text" value="{box21}" onkeypress="return IsNumeric(event, this);">
+						</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="1"><div class="tax-line-no">22</div></td>
+                        <td colspan="3">Tax Remitted in Return Previously Filed, if this is an amended return</td>
+                        <td class="adj-total-box" id="wh-field-22">
+                        	<input onchange="onChangeTxField('22', this)" id="box22" type="text" value="{box22}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="1"><div class="tax-line-no">23</div></td>
+                        <td colspan="3">Over-remittance from Previous Quarter of the same taxable year</td>
+                        <td class="adj-total-box" id="wh-field-23">
+                        	<input onchange="onChangeTxField('23', this)" id="box23" type="text" value="{box23}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="4" class="adjcol1"><div class="tax-line-no">24</div>Total Remittances Made 
+                        				<span class="tax-line-subtext">(Sum of Items 20 to 23)</span></td>
+                        <td class="adj-total-box" id="wh-field-24">{box24}</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="4" class="adjcol1"><div class="tax-line-no">25</div><b>Tax Still Due</b>/(Over-remiitance) 
+                        				<span class="tax-line-subtext">(Item 19 Less Item 24)</span></td>
+                        <td class="adj-total-box" id="wh-field-25">{box25}</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="2" class="adjcol1"><div class="tax-line-no">&nbsp;</div>Add: Penalties</td>
+                        <td colspan="2" class="adjcol1"><div class="tax-line-no">26</div>Surcharge</td>
+                        <td class="adj-total-box" id="wh-field-26">
+                        	<input onchange="onChangeTxField('26', this)" id="box26" type="text" value="{box26}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="2" class="adjcol1"></td>
+                        <td colspan="2" class="adjcol1"><div class="tax-line-no">27</div>Interest</td>
+                        <td class="adj-total-box" id="wh-field-27">
+                        	<input onchange="onChangeTxField('27', this)" id="box27" type="text" value="{box27}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="2" class="adjcol1"></td>
+                        <td colspan="2" class="adjcol1"><div class="tax-line-no">28</div>Compromise</td>
+                        <td class="adj-total-box" id="wh-field-28">
+                        	<input onchange="onChangeTxField('28', this)" id="box28" type="text" value="{box28}" onkeypress="return IsNumeric(event, this);">
+                       	</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="2" class="adjcol1"></td>
+                        <td colspan="2" class="adjcol1"><div class="tax-line-no">29</div>Total Penalties <span class="tax-line-subtext">(Sum of Items 26 to 28)</span></td>
+                        <td class="adj-total-box" id="wh-field-29">{box29}</td>
+                    </tr>
+                    <tr class="adj-line">
+                        <td colspan="4" class="adjcol1"><div class="tax-line-no">30</div><b>TOTAL AMOUNT STILL DUE</b>/(Over-remiitance) 
+                        				<span class="tax-line-subtext">(Sum of items 25 and 29)</span></td>
+                        <td class="adj-total-box" id="wh-field-30">{box30}</td>
+                    </tr>
+                    
+                </table>
+            </div>
+        </td></tr>
+</div>

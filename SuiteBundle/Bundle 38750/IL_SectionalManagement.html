@@ -1,0 +1,285 @@
+<%
+var totalColumnsN = 11;
+var totalColumnsN_NoNumberingDx = 5;
+var totalColumnsN_NoNumberingSx = totalColumnsN-totalColumnsN_NoNumberingDx;
+%>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<div id="CLU_navigation" style="margin-top: 10px; margin-bottom: 10px; margin-left: 4px;">
+    <% if (ViewData.showBackRegLink) { %>
+    <a href="<%=ViewData.ConfigLink%>&mode=manreg&recId=<%=ViewData.referrerRecordId%>">
+        <button id="backRegisters" type="button" class="btn btn-info"><%=ViewData.manageRegistersLabel%></button>
+    </a>
+    <% } %>
+    <% if (ViewData.showManageSubsectional) { %>
+    <a href="<%=ViewData.ConfigLink%>&mode=mansub&recId=<%=ViewData.referrerRecordId%>&regid=<%=ViewData.regid%>">
+        <button id="manageSectionals" type="button" class="btn btn-info"><%=ViewData.manageSubSectionalsLabel%></button>
+    </a>
+    <% } %></div>
+<% if (ViewData.VerydebugMode) { %><%=JSON.stringify(ViewData)%><%}%>
+<% if (ViewData.showSectionals) { %>
+<% var layouts = [' ', 'prefix,year,number,suffix', 'prefix,number,year,suffix'];%>
+<table width="100%" class="table table-bordered table-striped" style="margin-top:10px"  border="0" cellpadding="2" cellspacing="1">
+    <tr>
+        <td><strong><%=ViewData.commands%></strong></td>
+        <td><strong><%=ViewData.labelName%></strong></td>
+        <td><strong><%=ViewData.labelType%></strong></td>
+        <td><strong><%=ViewData.labelDimension%></strong></td>
+        <td title="Last generated number"><strong><%=ViewData.labelCurrentNumber%></strong></td>
+        <td><strong><%=ViewData.labelNumberingGaps%></strong></td>
+        <td><strong><%=ViewData.labelPREFIX%></strong></td>
+        <td><strong><%=ViewData.labelSUFFIX%></strong></td>
+        <td><strong><%=ViewData.labelDIGITS%></strong></td>
+        <td><strong><%=ViewData.labelSEPARATOR%></strong></td>
+        <td><strong><%=ViewData.labelLAYOUT%></strong></td>
+    </tr>
+    <tr>
+        <td colspan="<%=totalColumnsN_NoNumberingSx%>" align="right"><strong><%=ViewData.allSectionalsLabel%></strong></td>
+        <td><input type="text" size="<%=ViewData.SizeForPrefixSuffix%>" style="<%=ViewData.FontForInputTxt%>" id="prefix" onChange="onChangeFieldAll('prefix')"/></td>
+        <td><input type="text" size="<%=ViewData.SizeForPrefixSuffix%>" style="<%=ViewData.FontForInputTxt%>" id="suffix" onChange="onChangeFieldAll('suffix')"/></td>
+        <td>
+            <select id="numdigit" onChange="onChangeFieldAll('numdigit')">
+                <option value=""></option>
+                <option value="0">2</option>
+                <option value="1">3</option>
+                <option value="2">4</option>
+                <option value="3">5</option>
+                <option value="4">6</option>
+                <option value="5">7</option>
+                <option value="6">8</option>
+                <option value="7">9</option>
+            </select>
+        </td>
+        <td><input type="text" size="<%=ViewData.SizeForSeparator%>" style="<%=ViewData.FontForInputTxt%>" id="separator" onChange="onChangeFieldAll('separator')"/></td>
+        <td>
+            <select id="layout" onChange="onChangeFieldAll('layout')">
+                <option value="0"> </option>
+                <option value="1"><%=layouts[1]%></option>
+                <option value="2"><%=layouts[2]%></option>
+            </select>
+        </td>
+    </tr>
+    <%
+    var lastVatType = '';
+    var lastRegister = '';
+    %>
+    <% for(var iCountSectionals = 0; iCountSectionals < ViewData.Sectionals.length; iCountSectionals++) {%>
+    <%
+    var sectionalMaskConfig = ViewData.Sectionals[iCountSectionals].sectionalMaskConfig;
+    var sectionalId = ViewData.Sectionals[iCountSectionals].sectionalMaskConfig.sectionalId
+    var sectionalIdLink = ViewData.Sectionals[iCountSectionals].id
+    var isDisabled = "";
+    if(ViewData.Sectionals[iCountSectionals].SectionalsMaxs > 0){
+    isDisabled =  "disabled";
+    }
+    %>
+
+    <%
+    currentRegister = ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectional_registers_text
+    if (currentRegister != lastRegister) {
+    currentVatType = '';
+    %>
+    <tr>
+        <td colspan="<%=totalColumnsN%>" style="font-size: 18px;"><strong><%=currentRegister%> register</strong></td>
+    </tr>
+    <%
+    }
+    %>
+    <%
+    var currentVatTypeId = parseInt(ViewData.Sectionals[iCountSectionals].CUSTRECORD_CLU_IL_SECTIONALS_TYPE_custrecord_clu_il_secttype_vattype);
+    var currentVatType = ViewData.Sectionals[iCountSectionals].CUSTRECORD_CLU_IL_SECTIONALS_TYPE_custrecord_clu_il_secttype_vattype_text;
+    if(currentVatTypeId == 4){
+    currentVatType = "Other"
+    }
+    if (currentVatType != lastVatType) {
+    %>
+    <tr>
+        <td colspan="<%=totalColumnsN%>" style="font-size: 14px;"><strong><%=currentVatType%></strong></td>
+    </tr>
+    <%
+    }
+    %>
+    <tr>
+        <td nowrap style="<%=ViewData.FontForTxt%>  ;padding: 4px;">
+            <a href="<%=ViewData.Sectional_editLink%>&id=<%=sectionalIdLink%>&subid=<%=ViewData.SubsidiaryId%>&solaryearid=<%=ViewData.solarYearId%>" class="btn btn-primary btn-xs" style="margin-right: 5px;">
+                Edit
+            </a>
+            <a class="btn btn-danger btn-xs" <%if (ViewData.isCluUser || ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectionals_subsect_text != 'Default' || ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectional_registers_text != 'Default') { %> href="javascript:CLU_deleteRec('customrecord_il_seqnum_sectionals',<%=sectionalIdLink%>)" <%} else { %>disabled<%}%>>
+            Delete
+            </a>
+        </td>
+        <td id="sectionalName_<%=sectionalId%>" style="<%=ViewData.FontForTxt%>  ;padding: 4px;" ><%=ViewData.Sectionals[iCountSectionals].name%></td>
+        <td style="<%=ViewData.FontForTxt%>  ;padding: 4px;"><%=ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectionals_type_text%></td>
+        <td style="<%=ViewData.FontForTxt%>  ;padding: 4px;"><%=ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectionals_subsect_text%></td>
+        <td style="<%=ViewData.FontForTxt%>  ;padding: 4px;"><% if (parseInt(ViewData.Sectionals[iCountSectionals].SectionalsMaxs) > 0) { %><a href="/app/common/search/searchresults.nl?searchid=customsearch_clu_il_trangap&saverun=T&Transaction_SUBSIDIARY=<%=ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectionals_sub%>&CUSTBODY_CLU_IL_SECTIONAL=<%=sectionalId%>&AXS_CUSTRECORD_IL_SEQNUMB_IS_HOLE=F&AXS_CUSTRECORD_IL_SEQNUMB_ISANERROR=F&whence="><%=ViewData.Sectionals[iCountSectionals].SectionalsMaxs%></a><% } else {  %><% if (ViewData.Sectionals[iCountSectionals].custrecord_clu_il_startfrom) { %><%=ViewData.Sectionals[iCountSectionals].custrecord_clu_il_startfrom%><% } else {  %>0<% } %><% } %></td>
+        <td style="<%=ViewData.FontForTxt%>;padding: 4px;"><% if (parseInt(ViewData.Sectionals[iCountSectionals].SectionalsGapsCount) > 0) { %><%=ViewData.Sectionals[iCountSectionals].SectionalsGapsCount%><% } else {  %>0<% } %></td>
+
+        <% if (ViewData.Sectionals[iCountSectionals].CUSTRECORD_CLU_IL_SECTIONALS_TYPE_custrecord_clu_il_secttype_numberedbyial == 'T') { %>
+        <td style="<%=ViewData.FontForInputTxt%>  ;padding: 4px;"><input type="text" size="<%=ViewData.SizeForPrefixSuffix%>" style="<%=ViewData.FontForInputTxt%>" id="prefix_<%=sectionalId%>" onChange="onChangeField('<%=sectionalId%>')" value="<%=sectionalMaskConfig.prefix%>" <%=isDisabled%>/></td>
+        <td style="<%=ViewData.FontForInputTxt%>  ;padding: 4px;"><input type="text" size="<%=ViewData.SizeForPrefixSuffix%>" style="<%=ViewData.FontForInputTxt%>" id="suffix_<%=sectionalId%>" onChange="onChangeField('<%=sectionalId%>')" value="<%=sectionalMaskConfig.suffix%>" <%=isDisabled%>/></td>
+        <td style="padding: 4px;">
+            <select id="numdigit_<%=sectionalId%>"  value="<%=sectionalMaskConfig.numOfDigit%>" onChange="onChangeField('<%=sectionalId%>')" <%=isDisabled%>>
+            <option value="" <%if(sectionalMaskConfig.numOfDigit == ""){%> selected <%}%> ></option>
+            <option value="0" <%if(sectionalMaskConfig.numOfDigit == 2){%> selected <%}%> >2</option>
+            <option value="1" <%if(sectionalMaskConfig.numOfDigit == 3){%> selected <%}%> >3</option>
+            <option value="2" <%if(sectionalMaskConfig.numOfDigit == 4){%> selected <%}%> >4</option>
+            <option value="3" <%if(sectionalMaskConfig.numOfDigit == 5){%> selected <%}%> >5</option>
+            <option value="4" <%if(sectionalMaskConfig.numOfDigit == 6){%> selected <%}%> >6</option>
+            <option value="5" <%if(sectionalMaskConfig.numOfDigit == 7){%> selected <%}%> >7</option>
+            <option value="6" <%if(sectionalMaskConfig.numOfDigit == 8){%> selected <%}%> >8</option>
+            <option value="7" <%if(sectionalMaskConfig.numOfDigit == 9){%> selected <%}%> >9</option>
+            </select>
+        </td>
+        <td style="padding: 4px;"><input type="text" size="<%=ViewData.SizeForSeparator%>" style="<%=ViewData.FontForInputTxt%>" id="separator_<%=sectionalId%>" onChange="onChangeField('<%=sectionalId%>')" value="<%=sectionalMaskConfig.separator%>" <%=isDisabled%>/></td>
+        <td style="padding: 4px;">
+            <select id="layout_<%=sectionalId%>" onChange="onChangeField('<%=sectionalId%>')"  <%=isDisabled%>>
+            <option value="" <%if(sectionalMaskConfig.layout == 0){%> selected <%}%>></option>
+            <option value="1" <%if(sectionalMaskConfig.layout == 1){%> selected <%}%>> <%=layouts[1]%></option>
+            <option value="2" <%if(sectionalMaskConfig.layout == 2){%> selected <%}%>> <%=layouts[2]%></option>
+            </select>
+            <input type="hidden" id="sectionalTypeId_<%=sectionalId%>" value="<%=sectionalMaskConfig.sectionalTypeId%>"/>
+            <input type="hidden" id="sectionalId_<%=sectionalId%>" value="<%=sectionalMaskConfig.sectionalId%>"/>
+            <input type="hidden" id="currentLen_<%=sectionalId%>" value="<%=sectionalMaskConfig.currentLen%>"/>
+            <input <%if(ViewData.debugMode){%> type="text" <%}else{%> type="hidden" <%}%> size="<%=ViewData.SizeForPreview%>" style="<%=ViewData.FontForInputTxt%>" id="techpreview_<%=sectionalId%>"  value="<%=sectionalMaskConfig.techpreview%>" />
+            <input <%if(ViewData.debugMode){%> type="text" <%}else{%> type="hidden" <%}%> size="<%=ViewData.SizeForPreview%>" style="<%=ViewData.FontForInputTxt%>" id="current_<%=sectionalId%>"  value="<%=sectionalMaskConfig.current%>" />
+
+        </td>
+        <% } else { %>
+        <td style="padding: 4px;" colspan="<%=totalColumnsN_NoNumberingDx%>"></td>
+        <% } %>
+    </tr>
+    <%
+    lastVatType = currentVatType;
+    lastRegister = ViewData.Sectionals[iCountSectionals].custrecord_clu_il_sectional_registers_text;
+    %>
+    <% } %>
+</table>
+<% } %>
+<% if (ViewData.showSubSectionals || ViewData.showRegister) { %>
+<table width="100%" cellpadding="5" cellspacing="5">
+    <% if (ViewData.showSubSectionals) { %>
+    <tr>
+        <td colspan="2" valign="top" style="padding: 5px">
+            <a href="<%=ViewData.Dimension_newLink%>&solaryearid=<%=ViewData.solarYearId%>&regid=<%=ViewData.regid%>"><button id="NewDimension" type="button" class="btn btn-success"><%=ViewData.newDimLabel%></button></a>
+            <table width="100%" class="table table-bordered table-striped" style="margin-top:10px"  border="0" cellpadding="2" cellspacing="1">
+                <tr>
+                    <td colspan="4" style="font-size: 16px;"><strong><%=ViewData.reg_name%></strong></td>
+                </tr>
+                <tr>
+                    <td style="<%=ViewData.FontForTxt%>"><strong><%=ViewData.commands%></strong></td>
+                    <td style="<%=ViewData.FontForTxt%>"><strong><%=ViewData.labelName%></strong></td>
+                    <td style="<%=ViewData.FontForTxt%>"><strong><%=ViewData.labelTrantTypesForDimension%></strong></td>
+                    <td style="<%=ViewData.FontForTxt%>"><strong><%=ViewData.labelEnabledForRegisters%></strong></td>
+                </tr>
+                <% for(var iCountSubSectionals = 0; iCountSubSectionals < ViewData.SubSectionals.length; iCountSubSectionals++) {%>
+                <tr>
+                    <td nowrap style="<%=ViewData.FontForTxt%>">
+                        <a class="btn btn-primary btn-xs" style="margin-right: 5px;" <%if (ViewData.SubSectionals[iCountSubSectionals].name!= 'Default') { %> href="<%=ViewData.Dimension_editLink%>&id=<%=ViewData.SubSectionals[iCountSubSectionals].id%>&solaryearid=<%=ViewData.solarYearId%>" <%} else { %> disabled <% } %>>
+                        Edit
+                        </a>
+                        <a class="btn btn-danger btn-xs" <%if (ViewData.SubSectionals[iCountSubSectionals].name != 'Default') { %> href="javascript:CLU_deleteRec('customrecord_clu_il_subsectional_dim',<%=ViewData.SubSectionals[iCountSubSectionals].id%>)" <%} else { %> disabled <% } %>>
+                        Delete
+                        </a>
+                    </td>
+                    <td style="<%=ViewData.FontForTxt%>"><%=ViewData.SubSectionals[iCountSubSectionals].name%></td>
+                    <%
+                    var tranTypes = '';
+                    var tranTypesStr = ViewData.SubSectionals[iCountSubSectionals].custrecord_clu_il_subsec_dim_applytype_text;
+                    tranTypes = tranTypesStr;
+                    if (tranTypesStr){
+                    tranTypes = tranTypesStr.split(',').join('<br>')
+                    }
+                    %>
+                    <td style="<%=ViewData.FontForTxt%>"><%=tranTypes%></td>
+                    <%
+                    var RegistersTypes = '';
+                    var RegistersTypesStr = ViewData.SubSectionals[iCountSubSectionals].custrecord_clu_il_subsec_dim_avail_regis_text;
+                    RegistersTypes = RegistersTypesStr;
+                    if (RegistersTypesStr){
+                    RegistersTypes = RegistersTypesStr.split(',').join('<br>')
+                    }
+                    %>
+                    <td style="<%=ViewData.FontForTxt%>"><%=RegistersTypes%></td>
+                </tr>
+                <% } %>
+            </table></td>
+    </tr>
+    <% } %>
+    <% if (ViewData.showRegister) { %>
+    <tr>
+        <td colspan="2" valign="top" style="padding: 5px">
+            <a href="<%=ViewData.Registers_newLink%>&solaryearid=<%=ViewData.solarYearId%>"><button id="NewRegister" type="button" class="btn btn-success"><%=ViewData.newRegLabel%></button></a>
+            <table width="100%" class="table table-bordered table-striped" style="margin-top:10px"  border="0" cellpadding="2" cellspacing="1">
+                <% for(var iCountRegisters = 0; iCountRegisters < ViewData.Registers.length; iCountRegisters++) {%>
+                <tr>
+                    <td style="font-size: 16px;">
+                        <div>
+                            <strong><%=ViewData.Registers[iCountRegisters].name%> register</strong>
+                        </div>
+                        <div style="margin-top: 10px">
+                            <a  style="margin-right: 5px;" class="btn btn-info btn-xs" href="<%=ViewData.ConfigLink%>&mode=mansec&regid=<%=ViewData.Registers[iCountRegisters].id%>&recId=<%=ViewData.referrerRecordId%>">
+                                <%=ViewData.ConfigLabel%>
+                            </a>
+                            <a  class="btn btn-primary btn-xs" style="margin-right: 5px;" <%if (ViewData.Registers[iCountRegisters].name != 'Default') { %> href="<%=ViewData.Registers_editLink%>&id=<%=ViewData.Registers[iCountRegisters].id%>&solaryearid=<%=ViewData.solarYearId%>"<%} else {%>disabled<% } %>>
+                            Edit
+                            </a>
+                            <a class="btn btn-danger btn-xs" style="margin-right: 5px;" <%if (ViewData.Registers[iCountRegisters].name != 'Default') { %> href="javascript:CLU_deleteRec('customrecord_clu_il_vatregisters',<%=ViewData.Registers[iCountRegisters].id%>)" <%} else { %>disabled<% } %>>
+                            Delete
+                            </a>
+                        </div>
+                    </td>
+                    <td style="font-size: 14px;">
+                        <% if (typeof ViewData.SectionalsRecordsWithRelatedRecords_GrpByRegisterId[ViewData.Registers[iCountRegisters].id] != 'undefined') { %>
+                        <% var CurrentRegister = ViewData.SectionalsRecordsWithRelatedRecords_GrpByRegisterId[ViewData.Registers[iCountRegisters].id]; %>
+                        <table width="100%" class="table table-bordered table-striped" border="0" cellpadding="2" cellspacing="1">
+                            <tr>
+                                <td style="font-size: 10px; padding: 2px;" width="300px"><strong><%=ViewData.labelName%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="250px"><strong><%=ViewData.labelType%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="40px"><strong><%=ViewData.labelDimension%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="20px"><strong><%=ViewData.labelCurrentNumber%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="20px"><strong><%=ViewData.labelStartFromNumber%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="20px"><strong><%=ViewData.labelNumberingGaps%></strong></td>
+                                <td style="font-size: 10px; padding: 2px;" width="20px"><strong><%=ViewData.labelNumberTran%></strong></td>
+                            </tr>
+                            <% var currentVatType = ''; %>
+                            <% for (var countRegisterSectionals = 0; countRegisterSectionals < CurrentRegister.length; countRegisterSectionals++) { %>
+                            <%
+                            var registerSectional = CurrentRegister[countRegisterSectionals];
+                            var sectionalId = registerSectional.id
+                            var sectionalIdLink = registerSectional.id
+                            %>
+                            <%
+                            var currentVatTypeId = parseInt(registerSectional.CUSTRECORD_CLU_IL_SECTIONALS_TYPE_custrecord_clu_il_secttype_vattype);
+                            var currentVatType = registerSectional.CUSTRECORD_CLU_IL_SECTIONALS_TYPE_custrecord_clu_il_secttype_vattype_text;
+                            if(currentVatTypeId == 4){
+                            currentVatType = "Other"
+                            }
+                            if (currentVatType != lastVatType) {
+                            %>
+                            <tr>
+                                <td colspan="7" style="font-size: 14px;"><strong><%=currentVatType%></strong></td>
+                            </tr>
+                            <% } %>
+                            <tr>
+                                <td style="font-size: 10px; padding: 2px;" width="300px"><%=registerSectional.id%> - <%=registerSectional.name%></td>
+                                <td style="font-size: 10px; padding: 2px;" width="250px"><%=registerSectional.custrecord_clu_il_sectionals_type_text%></td>
+                                <td style="font-size: 10px; padding: 2px;" width="40px"><%=registerSectional.custrecord_clu_il_sectionals_subsect_text%></td>
+                                <td align="right" style="font-size: 10px; padding: 2px;" width="60px"><% if (parseInt(registerSectional.SectionalsMaxs) > 0) { %><%=registerSectional.SectionalsMaxs%><% } else {  %><% if (registerSectional.custrecord_clu_il_startfrom) { %><%=registerSectional.custrecord_clu_il_startfrom%><% } else {  %>0<% } %><% } %></td>
+                                <td align="right" style="font-size: 10px; padding: 2px;" width="60px"><%=registerSectional.SectionalsStartFrom%></td>
+                                <td align="right" style="font-size: 10px; padding: 2px;" width="60px"><% if (parseInt(registerSectional.SectionalsGapsCount) > 0) { %><%=registerSectional.SectionalsGapsCount%><% } else {  %>0<% } %></td>
+                                <td align="right" style="font-size: 10px; padding: 2px;" width="60px"><a href="/app/common/search/searchresults.nl?searchid=customsearch_clu_il_sectional_transactio&saverun=T&CUSTBODY_CLU_IL_SECTIONAL=<%=sectionalId%>"><%=registerSectional.NumberTransactions%></td>
+                            </tr>
+                            <%
+                            lastVatType = currentVatType;
+                            %>
+                            <% } %>
+                        </table>
+                        <% } %>
+                    </td>
+
+                </tr>
+                <% } %>
+            </table></td>
+    </tr>
+    <% } %>
+</table>
+<% } %>

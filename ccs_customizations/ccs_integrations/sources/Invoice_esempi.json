@@ -1,0 +1,750 @@
+{
+    "entity": {
+        "customer__externalid": "SM5853805"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29388",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433418"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 240.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433418"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28907904",
+            "custcolcustcol_ccs_group_id": "AEGLP",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5853810"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29389",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433418"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 30.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433418"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28850778",
+            "custcolcustcol_ccs_group_id": "AE8BQ",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5854616"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29590",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433447"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 45.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28864415",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5854618"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29591",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433420"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 228.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28639577",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5854621"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29592",
+    "trandate": "17/11/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433447"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 90.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28864410",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5854638"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29593",
+    "trandate": "17/11/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433447"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 181.14,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28524536",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        },
+        {
+            "line": 1,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 74.36,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89033
+            },
+            "custcol_ccs_booking": "28524536",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        },
+        {
+            "line": 2,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 181.14,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28524591",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        },
+        {
+            "line": 3,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 74.36,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433447"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89033
+            },
+            "custcol_ccs_booking": "28524591",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+{
+    "entity": {
+        "customer__externalid": "SM5854639"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29594",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433420"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 210.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28859048",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        },
+        {
+            "line": 1,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 110.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89033
+            },
+            "custcol_ccs_booking": "28859048",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+
+{
+    "entity": {
+        "customer__externalid": "SM5854650"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29595",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433420"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 210.0,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28858965",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+
+{
+    "entity": {
+        "customer__externalid": "SM5854652"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29596",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433420"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 115.75,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28760892",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}
+
+{
+    "entity": {
+        "customer__externalid": "SM5854656"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "SM29597",
+    "trandate": "17/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 89
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433420"
+    },
+    "memo": "COSTA SMERALDA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 166.44,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89023
+            },
+            "custcol_ccs_booking": "28734843",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        },
+        {
+            "line": 1,
+            "item": {
+                "internalId": 36
+            },
+            "rate": 81.56,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 33
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433420"
+            },
+            "location": {
+                "location__externalid": 89
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 89033
+            },
+            "custcol_ccs_booking": "28734843",
+            "custcol_ccs_data_commissioni": "17/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 1.0,
+            "custcol_ccs_orig_currency": "EUR"
+        }
+    ]
+}

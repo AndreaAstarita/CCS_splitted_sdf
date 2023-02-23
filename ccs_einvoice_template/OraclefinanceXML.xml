@@ -1,0 +1,134 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<p:FatturaElettronica xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" versione="FPR12">
+   <FatturaElettronicaHeader>
+      <DatiTrasmissione>
+         <IdTrasmittente>
+            <IdPaese>IT</IdPaese>
+            <IdCodice>02545900108</IdCodice>
+         </IdTrasmittente>
+         <ProgressivoInvio>31836687</ProgressivoInvio>
+         <FormatoTrasmissione>FPR12</FormatoTrasmissione>
+         <CodiceDestinatario>XXXXXXX</CodiceDestinatario>
+      </DatiTrasmissione>
+      <CedentePrestatore>
+         <DatiAnagrafici>
+            <IdFiscaleIVA>
+               <IdPaese>IT</IdPaese>
+               <IdCodice>02545900108</IdCodice>
+            </IdFiscaleIVA>
+            <Anagrafica>
+               <Denominazione>Costa Crociere S.p.A</Denominazione>
+            </Anagrafica>
+            <RegimeFiscale>RF01</RegimeFiscale>
+         </DatiAnagrafici>
+         <Sede>
+            <Indirizzo>Piazza Piccapietra, 48</Indirizzo>
+            <CAP>16121</CAP>
+            <Comune>Genova</Comune>
+            <Nazione>IT</Nazione>
+         </Sede>
+         <IscrizioneREA>
+            <Ufficio>GE</Ufficio>
+            <NumeroREA>279842</NumeroREA>
+            <CapitaleSociale>344310720.00</CapitaleSociale>
+            <StatoLiquidazione>LN</StatoLiquidazione>
+         </IscrizioneREA>
+         <Contatti>
+            <Telefono>01054831</Telefono>
+            <Fax>0105483290</Fax>
+         </Contatti>
+      </CedentePrestatore>
+      <CessionarioCommittente>
+         <DatiAnagrafici>
+            <IdFiscaleIVA>
+               <IdPaese>CN</IdPaese>
+               <IdCodice>99999999999</IdCodice>
+            </IdFiscaleIVA>
+            <Anagrafica>
+               <Denominazione>Costa Cruises Shipping Service(Shanghai)Co.,Ltd.</Denominazione>
+            </Anagrafica>
+         </DatiAnagrafici>
+         <Sede>
+            <Indirizzo>1115,Building One,Corporate Avenue,No.222,Hubin Road,Shangha</Indirizzo>
+            <CAP>00000</CAP>
+            <Comune>SHANGHAI</Comune>
+            <Nazione>CN</Nazione>
+         </Sede>
+      </CessionarioCommittente>
+   </FatturaElettronicaHeader>
+   <FatturaElettronicaBody>
+      <DatiGenerali>
+         <DatiGeneraliDocumento>
+            <TipoDocumento>TD01</TipoDocumento>
+            <Divisa>EUR</Divisa>
+            <Data>2022-09-21</Data>
+            <Numero>COS_AR_WF_CT_22 1</Numero>
+            <ImportoTotaleDocumento>1247605.55</ImportoTotaleDocumento>
+            <Causale>Codice Cliente: COSMWF00001</Causale>
+            <Causale>Rif. Pratica: 1</Causale>
+         </DatiGeneraliDocumento>
+      </DatiGenerali>
+      <DatiBeniServizi>
+         <DettaglioLinee>
+            <NumeroLinea>1</NumeroLinea>
+            <Descrizione>test esterometro inv in currency not eur</Descrizione>
+            <PrezzoUnitario>997804.83</PrezzoUnitario>
+            <PrezzoTotale>997804.83</PrezzoTotale>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N3.4</Natura>
+            <AltriDatiGestionali>
+               <TipoDato>FCURRENCY</TipoDato>
+               <RiferimentoTesto>USD</RiferimentoTesto>
+               <RiferimentoNumero>1000000.00</RiferimentoNumero>
+            </AltriDatiGestionali>
+         </DettaglioLinee>
+         <DettaglioLinee>
+            <NumeroLinea>2</NumeroLinea>
+            <Descrizione>test esterometro inv in currency not eur</Descrizione>
+            <PrezzoUnitario>349.51</PrezzoUnitario>
+            <PrezzoTotale>349.51</PrezzoTotale>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N1</Natura>
+            <AltriDatiGestionali>
+               <TipoDato>FCURRENCY</TipoDato>
+               <RiferimentoTesto>USD</RiferimentoTesto>
+               <RiferimentoNumero>350.28</RiferimentoNumero>
+            </AltriDatiGestionali>
+         </DettaglioLinee>
+         <DettaglioLinee>
+            <NumeroLinea>3</NumeroLinea>
+            <Descrizione>test esterometro inv in currency not eur</Descrizione>
+            <PrezzoUnitario>249451.21</PrezzoUnitario>
+            <PrezzoTotale>249451.21</PrezzoTotale>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N2.1</Natura>
+            <AltriDatiGestionali>
+               <TipoDato>FCURRENCY</TipoDato>
+               <RiferimentoTesto>USD</RiferimentoTesto>
+               <RiferimentoNumero>250000.00</RiferimentoNumero>
+            </AltriDatiGestionali>
+         </DettaglioLinee>
+         <DatiRiepilogo>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N1</Natura>
+            <ImponibileImporto>349.51</ImponibileImporto>
+            <Imposta>0.00</Imposta>
+            <RiferimentoNormativo>Not subject to VAT art .15  DPR n. 633/72</RiferimentoNormativo>
+         </DatiRiepilogo>
+         <DatiRiepilogo>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N3.4</Natura>
+            <ImponibileImporto>997804.83</ImponibileImporto>
+            <Imposta>0.00</Imposta>
+            <RiferimentoNormativo>zero rated  art 9 p. 1.1) DPR n. 633/72 - 5%</RiferimentoNormativo>
+         </DatiRiepilogo>
+         <DatiRiepilogo>
+            <AliquotaIVA>0.00</AliquotaIVA>
+            <Natura>N2.1</Natura>
+            <ImponibileImporto>249451.21</ImponibileImporto>
+            <Imposta>0.00</Imposta>
+            <RiferimentoNormativo>Not subject to VAT art. 7 quater lett b) DPR 633/72 - 95%</RiferimentoNormativo>
+         </DatiRiepilogo>
+      </DatiBeniServizi>
+   </FatturaElettronicaBody>
+</p:FatturaElettronica>

@@ -1,0 +1,632 @@
+<%var automaticJournalsEnabled = true;%>
+<%var isDebuggingJournals = false;%>
+<%var isDebuggingCreditsUsage = false;%>
+<%
+function _formatNum(num) {
+return (Math.round(num * 100) / 100).toFixed(2);
+}
+%>
+<%
+var ShowCreatePDFLink = true;
+
+if (typeof templateData.parameters != 'undefined'){
+    if (typeof templateData.parameters.periodId != 'undefined'){
+        if (!templateData.parameters.periodId || templateData.parameters.periodId == 'null'){
+            ShowCreatePDFLink = false;
+        }
+    }
+}
+%>
+<!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">-->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+<body>
+
+<a href="<%=templateData.backLink%>">
+    <button id="backToVatManagement" type="button" class="btn btn-sm btn-primary"><%=templateData.dictionary.back%></button>
+</a>
+
+<% if (templateData.vatSettlement.summaries.length == 0) { %>
+<div class="alert alert-danger" style="margin-top: 10px; margin-bottom: 10px; text-align: center">
+    Nessuna transazione in questo periodo
+</div>
+<% } else { %>
+
+<% if (ShowCreatePDFLink) { %>
+<a href="<%=templateData.printLink%>" target="_blank">
+    <button id="printVatSettlement" type="button" class="btn btn-sm btn-info"><%=templateData.dictionary.exportVatSettlement%></button>
+</a>
+<%}%>
+<div class="alert alert-info" style="margin-top: 5px">
+    <strong><%=templateData.dictionary.memo%>:</strong> <%=templateData.dictionary.lastUpdate%> <%=templateData.lastUpdate%>
+</div>
+<!--
+<%if(templateData.vatGroupParameters.parentVatGroupId && templateData.vatGroupParameters.isParentVatGroupConfigured == false){%>
+    <div class="alert alert-warning" style="margin-top: 5px">
+        <strong><%=templateData.dictionary.memo%>:</strong>  <%=templateData.dictionary.parentVatGroupIsNotConfig%>
+    </div>
+<%}%>
+-->
+<%if(templateData.showTable == true){%>
+<div style="width: 100%; margin-top:20px;">
+    <%=templateData.vatSettlementTable%>
+</div>
+<%}%>
+
+<%if(templateData.showUI == true){%>
+<form id="compensationForm" name="compensationForm" method="post" action="">
+    <style>
+        #vatSettlementTable td, #paymentTable td, #annualCreditTable td, #accontoTable td, #refundsTable td, #closingVatSettlementTable td {
+            vertical-align: middle;
+            height: 50px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+    </style>
+    <%if(templateData.actionResult){%>
+    <div id="userMessage"
+         class="alert <%if(templateData.actionResult.success){%>alert-success<%}else{%>alert-danger<%}%>"
+         style="margin-top: 10px; margin-bottom: 10px;"><%=templateData.actionResult.details%>
+    </div>
+    <%}%>
+
+    <% if (isDebuggingJournals){ %>
+    <button id="closeVatSettlementBtn" name="closeVatSettlementBtn" type="submit" class="btn btn-sm btn-danger" value="closeVatSettlementCredit">
+        <%=templateData.dictionary.makeVatSettlementAsDefinitive%> (close VAT Settl CREDIT)
+    </button>
+    <button id="closeVatSettlementBtn" name="closeVatSettlementBtn" type="submit" class="btn btn-sm btn-danger" value="closeVatSettlement">
+        <%=templateData.dictionary.makeVatSettlementAsDefinitive%> (close VAT Settl)
+    </button>
+    <button id="makePaymentBtn" name="makePaymentBtn" type="submit" class="btn btn-sm btn-info" value="makePayment">
+        <%=templateData.dictionary.makePayment%> (make payment)
+    </button>
+    <%} %>
+    <table style="margin:20px auto; width:100%">
+        <tr>
+            <td style="vertical-align: top; width: 50%; padding-right:20px;">
+                <table id="vatSettlementTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2"
+                       cellspacing="1">
+
+                    <%if(templateData.vatSettlement.periodIsOnDebit == true){%>
+
+                    <tr>
+                        <td colspan="2" class="bold" style="font-size:16px; border-right:0"><%=templateData.dictionary.compensation%></td>
+                        <td align="right" style="border-left:0">
+                            <%if(templateData.periodIsDefinitive != true && templateData.periodIsClosed != true && templateData.vatGroupParameters.isControlledSubsidiariesClosed){%>
+                            <button id="saveCompensationBtn" type="submit" name="saveCompensationBtn" class="btn btn-sm btn-primary"
+                                    value="saveCompensation"><%=templateData.dictionary.save%>
+                            </button>
+                            <%}%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.totalDebitVatAmount%></td>
+                        <td class="bold" align="right"><%=_formatNum(templateData.vatSettlement.totalDebitVatAmount)%></td>
+                        <td align="right" style="width: 100px;"></td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.totalCreditVatAmount%></td>
+                        <td class="bold" align="right"><%=_formatNum(templateData.vatSettlement.totalCreditVatAmount)%></td>
+                        <td align="right"></td>
+                    </tr>
+                        <%if(templateData.vatGroupParameters.isController){%>
+                            <tr>
+                                <%if(templateData.vatSettlement.periodIsOnDebitOriginal == true){%>
+                                    <td><%=templateData.dictionary.debitVatAmount%></td>
+                                <%}else{%>
+                                    <td><%=templateData.dictionary.creditVatAmount%></td>
+                                <%}%>
+                                <td class="bold" align="right" id="totalVatAmount2"><%=_formatNum(Math.abs(templateData.vatSettlement.totalVatAmountOriginal))%></td>
+                                <td align="right"></td>
+                            </tr>
+                            <tr>
+                                <%if(templateData.vatSettlement.totalBalanceControlledSubsidiaries <= 0){%> 
+                                    <td><%=templateData.dictionary.creditVatAmountControlled%></td>
+                                <%}else{%>
+                                    <td><%=templateData.dictionary.debitVatAmountControlled%></td>
+                                <%}%>
+                                <td class="bold" align="right" id="totalVatAmount3"><%=_formatNum(Math.abs(templateData.vatSettlement.totalBalanceControlledSubsidiaries))%></td>
+                                <td align="right"></td>
+                            </tr>
+                            <tr>
+                                <td><%=templateData.dictionary.debitVatAmountGroup%></td>
+                                <td class="bold" align="right" id="totalVatAmount"><%=_formatNum(templateData.vatSettlement.totalVatAmount)%></td>
+                                <td align="right"></td>
+                            </tr>
+                        <%}else{%>
+                            <tr>
+                                <td><%=templateData.dictionary.debitVatAmount%></td>
+                                <td class="bold" align="right" id="totalVatAmount"><%=_formatNum(templateData.vatSettlement.totalVatAmount)%></td>
+                                <td align="right"></td>
+                            </tr>
+                        <%}%>
+                    <%_.each(templateData.vatSettlement.credits, function(credit){%>
+                    <tr>
+                        <%if(!templateData.languageIsIT && credit.label_eng){%>
+                        <td><%=credit.label_eng%></td>
+                        <%}else{%>
+                        <td><%=credit.label%></td>
+                        <%}%>
+                        <td align="right">
+                            <input class="form-control form-control-sm" type="number" min="0" step="0.01" name="txt_<%=credit.id%>"
+                                   id="txt_<%=credit.id%>"
+                                   value="<%=_formatNum((typeof credit.value != 'undefined') ? credit.value : credit.maxValue)%>"
+                                   style="text-align:right;"
+                                   onblur="CLU_validateAndRecalcCredits('<%=credit.id%>');"/>
+                            <div class="invalid-feedback" id="txt_feedback_<%=credit.id%>">
+                            </div>
+                        </td>
+                        <td align="right" id="subtot_<%=credit.id%>"></td>
+                    </tr>
+                    <%if(credit.showMemo == true){%>
+                    <tr>
+                        <td><%=templateData.dictionary.taxesCreditAppliedInCompensation%></td> <!--TODO-->
+                        <td class="bold">
+                            <textarea class="form-control form-control-sm" name="txt_memo_<%=credit.id%>" id="txt_memo_<%=credit.id%>"
+                                      onblur="CLU_validateAndRecalcCredits('<%=credit.id%>');"><%=credit.memo%></textarea>
+                        </td>
+                        <td align="right"></td>
+                    </tr>
+                    <%}%>
+                    <%})%>
+                    <tr>
+                        <td><%=templateData.dictionary.finalDebitVatAmount%></td>
+                        <td class="bold" align="right" id="finalTotalVatAmount"><%=_formatNum(templateData.vatSettlement.finalTotalVatAmount)%></td>
+                        <td align="right"></td>
+                    </tr>
+
+                    <%} else {%><!-- templateData.vatSettlement.periodIsOnDebit != true -->
+                        <!-- FIXME: -->
+                        <tr>
+                            <td><%=templateData.dictionary.totalDebitVatAmount%></td>
+                            <td class="bold" align="right"><%=_formatNum(templateData.vatSettlement.totalDebitVatAmount)%></td>
+                            <td align="right" style="width: 100px;"></td>
+                        </tr>
+                        <tr>
+                            <td><%=templateData.dictionary.totalCreditVatAmount%></td>
+                            <td class="bold" align="right"><%=_formatNum(templateData.vatSettlement.totalCreditVatAmount)%></td>
+                            <td align="right"></td>
+                        </tr>
+                        <%if(templateData.vatGroupParameters.isController){%>
+                            <tr>
+                                <%if(templateData.vatSettlement.periodIsOnDebitOriginal == true){%>
+                                    <td><%=templateData.dictionary.debitVatAmount%></td>
+                                <%}else{%>
+                                    <td><%=templateData.dictionary.creditVatAmount%></td>
+                                <%}%>
+                                <td class="bold" align="right" id="totalVatAmount2"><%=_formatNum(Math.abs(templateData.vatSettlement.totalVatAmountOriginal))%></td>
+                                <td align="right"></td>
+                            </tr>
+                            <tr>
+                                <%if(templateData.vatSettlement.totalBalanceControlledSubsidiaries <= 0){%> 
+                                    <td><%=templateData.dictionary.creditVatAmountControlled%></td>
+                                <%}else{%>
+                                    <td><%=templateData.dictionary.debitVatAmountControlled%></td>
+                                <%}%>
+                                <td class="bold" align="right" id="totalVatAmount3"><%=_formatNum(Math.abs(templateData.vatSettlement.totalBalanceControlledSubsidiaries))%></td>
+                                <td align="right"></td>
+                            </tr>
+                            <tr>
+                                <td><%=templateData.dictionary.creditVatAmountGroup%></td>
+                                <td class="bold" align="right"><%=_formatNum(Math.abs(templateData.vatSettlement.totalVatAmount))%></td>
+                                <td align="right"></td>
+                            </tr>
+                        <%}else{%>
+                            <tr>
+                                <td><%=templateData.dictionary.creditVatAmount%></td>
+                                <td class="bold" align="right"><%=_formatNum(templateData.vatSettlement.finalTotalAbsoluteVatAmount)%></td>
+                                <td align="right"></td>
+                            </tr>
+                        <%}%>
+                    <%}%>
+                </table>
+                <%if(templateData.vatGroupParameters.isController){%>
+                <table id="vatControlledAmounts" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0;" colspan="4"><%=templateData.dictionary.groupVatProspectus%></td>
+                    </tr>
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0;"><%=templateData.dictionary.subsidiaryName%></td>
+                        <td class="bold" style="font-size:16px; border-right:0;"><%=templateData.dictionary.vatSales%></td>
+                        <td class="bold" style="font-size:16px; border-right:0;"><%=templateData.dictionary.vatPurchases%></td>
+                        <td class="bold" style="font-size:16px; border-right:0;"><%=templateData.dictionary.balance%></td>
+                    </tr>
+                    <%_.each(templateData.vatGroupParameters.solarPeriodsAmounts, function(element){%>
+                        <%if(element.custrecord_clu_il_solper_vatisclosed){%>
+                            <tr>
+                        <%} else {%>
+                            <tr style="background-color: #FC7B70">
+                        <%}%>
+                            <td><%=element.subsidiaryName%></td>
+                            <td><%=element.custrecord_clu_il_solper_iva_esigibile%></td>
+                            <td><%=element.custrecord_clu_il_solper_iva_detratta%></td>
+                            <td><%=element.balance%></td>
+                        </tr>
+                    <%});%>                    
+                    <tr>
+                        <td  colspan="3"></td>
+                        <td><%=templateData.vatGroupParameters.totalBalance%></td>
+                    </tr>
+                </table>
+                <table id="vatControlledAmountsDownload" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0;" colspan="3"><%=templateData.dictionary.groupVatProspectus%></td>
+                        <td class="bold" style="font-size:16px; border-right:0;" colspan="1"><a href="#" id="test" onClick="javascript:fnExcelReport();">download</a></td>
+                    </tr>
+                </table>
+                <% } %> 
+            </td>
+
+
+            <td style="vertical-align: top; width: 50%; padding-left:20px;">
+                <%if(automaticJournalsEnabled == true){%>
+                <%if(templateData.vatSettlement.finalPeriodIsOnDebit == true && templateData.periodIsClosed == true && !templateData.paymentJournal && !templateData.vatGroupParameters.parentVatGroupId){%>
+                <table id="paymentTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <%if(templateData.vatSettlement.finalPeriodIsOnDebit == true && templateData.periodIsClosed == true){%>
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"><%=templateData.dictionary.payment%></td>
+                        <td align="right" style="border-left:0">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="bold" style="font-size:12px; border-right:0; width:50%;"><%=templateData.dictionary.paymentExplain%></td>
+                    </tr>
+                    <%if(templateData.periodVatSettlementIsCompleted == false){%>
+                    <tr>
+                        <td><%=templateData.dictionary.date%></td>
+                        <td class="bold">
+                            <input class="form-control form-control-sm" type="date" name="txt_paymentDate" id="txt_paymentDate">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.memo%></td>
+                        <td class="bold">
+                            <textarea class="form-control form-control-sm" name="txt_paymentMemo" id="txt_paymentMemo"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.bankAccount%></td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_paymentAccount" name="sel_paymentAccount">
+                                <option value=""></option>
+                                <%_.each(templateData.accountsList, function(account){%>
+                                <option value="<%=account.id%>"
+                                <%if(account.id == templateData.paymentAccount){%>selected<%}%>><%=account.name%></option>
+                                <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.attachF24%> <% if (templateData.F24FolderLink) { %><a target="_blank"
+                                                                                                             href="<%=templateData.F24FolderLink%>"><%=templateData.dictionary.openF24Link%></a><%
+                            } %>
+                        </td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_attachf24" name="sel_attachf24">
+                                <option value=""></option>
+                                <%_.each(templateData.f24FilesList, function(f24){%>
+                                <option value="<%=f24.id%>"><%=f24.name%></option>
+                                <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"></td>
+                        <td align="right" style="border-left:0">
+                            <button id="makePaymentBtn" name="makePaymentBtn" type="submit" class="btn btn-sm btn-info" value="makePayment">
+                                <%=templateData.dictionary.makePayment%>
+                            </button>
+                        </td>
+                    </tr>
+                    <% if (!templateData.paymentJournal) { %>
+                    <tr>
+                        <td><%=templateData.dictionary.paymentJournal%></td>
+
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_paymentJournal" name="sel_paymentJournal"
+                            <%if(templateData.periodVatSettlementIsCompleted == true){%>disabled<%}%>>
+                            <option value=""></option>
+                            <%_.each(templateData.journalsList, function(journal){%>
+                            <option value="<%=journal.id%>"
+                            <%if(journal.id == templateData.paymentJournal){%>selected<%}%>><%=journal.label%></option>
+                            <%});%>
+                            </select>
+                        </td>
+
+                    </tr>
+                    <%}%>
+                    <%}%>
+
+                    <tr>
+                        <td><%=templateData.dictionary.attachF24%> <% if (templateData.F24FolderLink) { %><a target="_blank"
+                                                                                                             href="<%=templateData.F24FolderLink%>"><%=templateData.dictionary.openF24Link%></a><%
+                            } %>
+                        </td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_attachf24_link" name="sel_attachf24_link"
+                            <%if(templateData.periodVatSettlementIsCompleted == true){%>disabled<%}%>>
+                            <option value=""></option>
+                            <%_.each(templateData.f24FilesList, function(f24){%>
+                            <option value="<%=f24.id%>"><%=f24.name%></option>
+                            <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <%if(templateData.periodVatSettlementIsCompleted == false){%>
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"></td>
+                        <td align="right" style="border-left:0">
+                            <button id="linkPaymentBtn" name="linkPaymentBtn" type="submit" class="btn btn-sm btn-info" value="linkPayment">
+                                <%=templateData.dictionary.linkPayment%>
+                            </button>
+                        </td>
+                    </tr>
+                    <%}%>
+                    <%}%>
+                </table>
+                <%}%>
+                <%}%>
+
+                <%if(templateData.isLastPeriod == true){%>
+                <table id="accontoTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;">
+                            <%=templateData.dictionary.annualVatPrePaymentManagement%>
+                        </td>
+                        <td align="right" style="border-left:0;">
+                            <%if(templateData.vatSettlement.annualVatDepositAlreadySaved == false){%>
+                            <button id="saveAccontoBtn" name="saveAccontoBtn" type="submit" class="btn btn-sm btn-primary" value="saveAcconto">
+                                <%=templateData.dictionary.save%>
+                            </button>
+                            <%}%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.annualVatPrePaymentCredit%></td>
+                        <td align="right"><input class="form-control form-control-sm" type="number" min="0" step="0.01"
+                                                 value="<%=_formatNum(templateData.vatSettlement.annualVatDeposit)%>"
+                                                 onblur="setTwoNumberDecimal('#txt_accontoIVA')" name="txt_accontoIVA" id="txt_accontoIVA"
+                                                 style="text-align:right;" <%if(templateData.vatSettlement.annualVatDepositAlreadySaved ==
+                            true){%>disabled<%}%>/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.calculationMethod%></td>
+                        <td align="right">
+                            <select style="padding: 2px;" class="form-control form-control-sm" name="select_calculationMethod" id="select_calculationMethod" <%if(templateData.vatSettlement.annualVatDepositAlreadySaved ==
+                            true){%>disabled<%}%>>
+                            <option value="1" <%if(templateData.vatSettlement.calculationMethod == 1){%> selected <%}%>>1 - Storico</option>
+                            <option value="2" <%if(templateData.vatSettlement.calculationMethod == 2){%> selected <%}%>>2 - Previsionale</option>
+                            <option value="3" <%if(templateData.vatSettlement.calculationMethod == 3){%> selected <%}%>>3 – Analitico/Effettivo</option>
+                            <option value="4" <%if(templateData.vatSettlement.calculationMethod == 4){%> selected <%}%>>4 – Soggetti operanti nel settore telecomunicazioni, somministrazione di acqua, energia elettrica, raccolta e smaltimento rifiuti..</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <%}%>
+
+                <%if(templateData.annualCreditVatAmountAlreadyRetrived == false && !templateData.vatGroupParameters.parentVatGroupId){%>
+                <table id="annualCreditTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2"
+                       cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"><%=templateData.dictionary.annualVatPrePaymentCredit%>
+                        </td>
+                        <td align="right" style="border-left:0;">
+                            <button id="moveAnnualCreditBtn" name="moveAnnualCreditBtn" type="submit" class="btn btn-sm btn-success"
+                                    value="moveAnnualCredit">
+                                <%=templateData.dictionary.retrivePreviousYearCredit%>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Credito anno precedente residuo</td>
+                        <td align="right">
+                            <input class="form-control form-control-sm" type="number" min="0" step="0.01"
+                                   value="<%=_formatNum(templateData.vatSettlement.previousYearTotalCreditVatAmount)%>"
+                                   onblur="setTwoNumberDecimal('#txt_annualCredit')" name="txt_annualCredit" id="txt_annualCredit"
+                                   style="text-align:right;"/>
+                            <div class="invalid-feedback" id="txt_feedback_annualCredit"></div>
+                        </td>
+                    </tr>
+                </table>
+                <%}%>
+
+                <% if (templateData.periodClosingJournal || templateData.paymentJournal || templateData.interestsJournal) { %>
+                <table id="periodClosingJournal" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0;" colspan="2"><%=templateData.dictionary.vatJournalEntries%></td>
+                    </tr>
+                    <% if (templateData.periodClosingJournal) { %>
+                    <tr>
+                        <td><%=templateData.dictionary.closingPeriodJournal%></td>
+                        <td>
+                            <a target="_blank" href="<%=templateData.closingPeriodJournalLink%>"><button type="button" class="btn btn-sm btn-info">Journal Entry <%=templateData.periodClosingJournalName%></button></a>
+                        </td>
+                    </tr>
+                    <%}%>
+                    <% if (templateData.paymentJournal) { %>
+                    <tr>
+                        <td><%=templateData.dictionary.paymentJournal%></td>
+                        <td><a target="_blank" href="<%=templateData.paymentJournalLink%>"><button type="button" class="btn btn-sm btn-info">Journal Entry <%=templateData.paymentJournalName%></button></a></td>
+                    </tr>
+                    <% } %>
+                    <% if (templateData.interestsJournal) { %>
+                    <tr>
+                        <td><%=templateData.dictionary.interestsJournal%></td>
+                        <td><a target="_blank" href="<%=templateData.interestJournalLink%>"><button type="button" class="btn btn-sm btn-info">Journal Entry <%=templateData.interestsJournalName%></button></a></td>
+                    </tr>
+                    <% } %>
+
+                    <% if (templateData.periodVatGroupJournal) { %>
+                        <tr>
+                            <td><%=templateData.dictionary.vatGroupJournal%></td>
+                            <td>
+                                <a target="_blank" href="<%=templateData.periodVatGroupJournalLink%>"><button type="button" class="btn btn-sm btn-info">Journal Entry <%=templateData.vatGroupJournalName%></button></a>
+                            </td>
+                        </tr>
+                    <%}%>
+                </table>
+                <% } %> 
+
+                <%if(templateData.periodIsDefinitive == true && (templateData.periodIsClosed != true || (templateData.classesIsMandatory == true ||
+                templateData.departmentsIsMandatory == true || templateData.locationsIsMandatory == true || templateData.periodIsQuarter == true))){%>
+                <table id="closingVatSettlementTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2"
+                       cellspacing="1">
+                    <%if(templateData.periodIsClosed != true && templateData.vatGroupParameters.isControlledSubsidiariesClosed){%>
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"><%=templateData.dictionary.closePeriod%></td>
+                        <td align="right" style="border-left:0;">
+                            <%if(templateData.periodIsClosed != true){%>
+                            <button id="closeVatSettlementBtn" name="closeVatSettlementBtn" type="submit" class="btn btn-sm btn-danger"
+                            <%if(templateData.vatSettlement.periodIsOnDebit ==
+                            true){%>value="closeVatSettlement"<%}else{%>value="closeVatSettlementCredit"<%}%>>
+                            <%=templateData.dictionary.makeVatSettlementAsDefinitive%>
+                            </button>
+                            <%}%>
+                        </td>
+                    </tr>
+                    <%}%>
+                    <%if(templateData.classesIsMandatory == true){%>
+                    <tr>
+                        <td>Class</td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_class" name="sel_class" <%if(templateData.periodIsClosed ==
+                            true){%>disabled<%}%>>
+                            <option value=""></option>
+                            <%_.each(templateData.classesList, function(class){%>
+                            <option value="<%=class.id%>"
+                            <%if(class.id == templateData.classification){%>selected<%}%>><%=class.name%></option>
+                            <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <%}%>
+                    <%if(templateData.departmentsIsMandatory == true){%>
+                    <tr>
+                        <td>Department</td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_department" name="sel_department" <%if(templateData.periodIsClosed ==
+                            true){%>disabled<%}%>>
+                            <option value=""></option>
+                            <%_.each(templateData.departmentsList, function(department){%>
+                            <option value="<%=department.id%>"
+                            <%if(department.id == templateData.department){%>selected<%}%>><%=department.name%></option>
+                            <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <%}%>
+                    <%if(templateData.locationsIsMandatory == true){%>
+                    <tr>
+                        <td>Location</td>
+                        <td class="bold">
+                            <select class="form-control form-control-sm" id="sel_location" name="sel_location" <%if(templateData.periodIsClosed ==
+                            true){%>disabled<%}%>>
+                            <option value=""></option>
+                            <%_.each(templateData.locationsList, function(location){%>
+                            <option value="<%=location.id%>"
+                            <%if(location.id == templateData.location){%>selected<%}%>><%=location.name%></option>
+                            <%});%>
+                            </select>
+                        </td>
+                    </tr>
+                    <%}%>
+                </table>
+                <%}%>
+                <% if (templateData.periodIsDefinitive != true) { %>
+                <table id="showSetPeriodAsDefinitive" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2"
+                       cellspacing="1">
+                    <tr>
+                        <td><%=templateData.dictionary.mustSetPeriodAsDefinitive%></td>
+                        <td><a href="<%=templateData.backLink%>">
+                            <button id="backToVatManagement" type="button" class="btn btn-sm btn-primary"><%=templateData.dictionary.backLite%>
+                            </button>
+                        </a></td>
+                    </tr>
+                </table>
+                <%}%>
+                <%if(!templateData.vatGroupParameters.parentVatGroupId){%>
+                <table id="refundsTable" class="table table-bordered table-striped" style="width: 100%;" border="0" cellpadding="2" cellspacing="1">
+                    <tr>
+                        <td class="bold" style="font-size:16px; border-right:0; width:50%;"><%=templateData.dictionary.creditRefundManagement%></td>
+                        <td align="right" style="border-left:0;">
+                            <%if(templateData.vatSettlement.creditRefundAlreadySaved == false){%>
+                            <button id="saveRefundBtn" name="saveRefundBtn" type="submit" class="btn btn-sm btn-primary" value="saveRefund">
+                                <%=templateData.dictionary.save%>
+                            </button>
+                            <%}%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><%=templateData.dictionary.requestedRefund%></td>
+                        <td align="right">
+                            <input class="form-control form-control-sm" type="number" min="0" step="0.01"
+                                   value="<%=_formatNum(templateData.vatSettlement.creditRefund)%>" onblur="setTwoNumberDecimal('#txt_refund')"
+                                   name="txt_refund" id="txt_refund" style="text-align:right;"
+                            <%if(templateData.vatSettlement.creditRefundAlreadySaved == true){%>disabled<%}%>/>
+                            <div class="invalid-feedback" id="txt_feedback_creditRefund"></div>
+                        </td>
+                    </tr>
+                </table>
+                <%}%>
+            </td>
+        </tr>
+    </table>
+
+    <%_.each(templateData.parameters, function(param, paramName){%>
+    <input type="hidden" name="<%=paramName%>" id="<%=paramName%>" value="<%=param%>"/>
+    <%});%>
+    <input type="hidden" name="periodIsClosed" id="periodIsClosed" value="<%=templateData.periodIsClosed%>"/>
+    <input type="hidden" name="periodVatSettlementIsCompleted" id="periodVatSettlementIsCompleted"
+           value="<%=templateData.periodVatSettlementIsCompleted%>"/>
+    <%
+    var FieldType = 'hidden';
+    if (isDebuggingCreditsUsage) {
+    FieldType = 'textarea';
+    }
+    %>
+    <input type="<%=FieldType%>" name="vatSettlementCredits" id="vatSettlementCredits"
+           value='<%=JSON.stringify(templateData.vatSettlement.credits)%>'/>
+
+    <input type="hidden" name="maxCreditRefund" id="maxCreditRefund" value="<%=templateData.vatSettlement.remainingAnnualCreditVatAmount%>"/>
+    <input type="hidden" name="maxPreviousYearTotalCreditVatAmount" id="maxPreviousYearTotalCreditVatAmount"
+           value="<%=templateData.vatSettlement.previousYearTotalCreditVatAmount%>"/>
+</form>
+<%}%>
+<%}%>
+
+<script>
+    function fnExcelReport() {
+        var tab_text = '<html xmlns:x="urn:schemas-microsoft-com:office:excel">';
+        tab_text = tab_text + '<head><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>';
+
+        tab_text = tab_text + '<x:Name>Test Sheet</x:Name>';
+
+        tab_text = tab_text + '<x:WorksheetOptions><x:Panes></x:Panes></x:WorksheetOptions></x:ExcelWorksheet>';
+        tab_text = tab_text + '</x:ExcelWorksheets></x:ExcelWorkbook></xml></head><body>';
+
+        tab_text = tab_text + "<table border='1px'>";
+        tab_text = tab_text + jQuery('#vatControlledAmounts').html();
+        tab_text = tab_text + '</table></body></html>';
+
+        var data_type = 'data:application/vnd.ms-excel';
+        
+        var ua = window.navigator.userAgent;
+        var msie = ua.indexOf("MSIE ");
+        
+        if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./)) {
+            if (window.navigator.msSaveBlob) {
+                var blob = new Blob([tab_text], {
+                    type: "application/csv;charset=utf-8;"
+                });
+                navigator.msSaveBlob(blob, 'Test file.xls');
+            }
+        } else {
+            jQuery('#test').attr('href', data_type + ', ' + encodeURIComponent(tab_text));
+            jQuery('#test').attr('download', 'Test file.xls');
+        }
+
+    }
+</script>
+</body>

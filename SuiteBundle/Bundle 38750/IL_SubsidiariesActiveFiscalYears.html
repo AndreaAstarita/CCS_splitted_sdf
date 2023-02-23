@@ -1,0 +1,148 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<!--<div style="padding-top:5px;"><a href="<%=ConfigUrl%>" class="btn btn-success">Config</a></div>-->
+<%
+    var displayType = '';
+    var alertClass = '';
+    if(actionStatus == 'NOK'){
+        alertClass = 'alert alert-danger';
+    }else if(actionStatus == 'OK'){
+        alertClass = 'alert alert-success';
+    }else{
+        displayType = 'none';
+    }
+
+    var logMessage = '';
+    if(actionLog){
+        logMessage = actionLog;
+    }else{
+        logMessage = "Errore, impossibile leggere lo stato dell'azione eseguita, si prega di contattare l'assistenza";
+    }
+%>
+<div class="<%=alertClass%>" style="margin-top:20px;  display: <%=displayType%>;" width="100%;" border="0"><%=logMessage%></div>
+<table id="sortedTable" class="table table-bordered table-striped" style="margin-top:20px" width="100%" border="0" cellpadding="2" cellspacing="1">
+    <tr>
+        <th>&nbsp;</th>
+        <th style="text-decoration: underline;cursor: pointer;" id="sub_header"><b><%=Dictionary.subsidiaryHeader%></b></th>
+        <th style="text-decoration: underline;cursor: pointer;" id="year_header"><b><%=Dictionary.fiscalYearHeader%></b></th>
+        <th width="140px"><b><%=Dictionary.generalLedgerHeader%></b></th>
+        <th width="140px"><b><%=Dictionary.sectionalManagementHeader%></b></th>
+        <th width="140px"><b><%=Dictionary.vatManagementHeader%></b></th>
+        <th width="140px"><b><%=Dictionary.spesometroManagementHeader%></b></th>
+        <th width="140px"><b><%=Dictionary.numberingConfigHeader%></b></th>
+        <th width="140px"></th>
+    </tr>
+    <%
+    var lastFy = '';
+    %>
+    <% _.each(SubsidiariesFiscalYears, function(SubsidiariesFiscalYear){%>
+    <%
+    var SubYearIdentifier = SubsidiariesFiscalYear.custrecord_clu_il_gl_subsidiary + '_' + SubsidiariesFiscalYear.custrecord_clu_il_gl_fiscal_year_id;
+    %>
+    <%
+    var numberingConfEnabled = false;
+    if (typeof SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier] != 'undefined') {
+    var SubsidiarySolarYearId = SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier][0].id
+    var numberingConfEnabled = SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier][0].numberingConfEnabled
+    }
+    else {
+    var SubsidiarySolarYearId = -999
+    }
+    %>
+    <%
+    var currentFy = SubsidiariesFiscalYear.custrecord_clu_il_gl_fiscal_year
+    if (currentFy != lastFy) {
+    %>
+    <tr>
+        <td colspan="9" style="font-size: 16px;font-weight: bold;"><%=currentFy%></td>
+    </tr>
+    <%
+    }
+    %>
+    <tr>
+        <td><%if(false){%><a class="btn btn-danger btn-xs" href="<%=deleteRecordSuiUrl%>&deleteRecordId=<%=SubsidiariesFiscalYear.id%>&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>"><%=Dictionary.deleteBtn%></a><%}%></td>
+        <td><%=SubsidiariesFiscalYear.custrecord_clu_il_gl_subsidiary_text%></td>
+        <td><%=SubsidiariesFiscalYear.custrecord_clu_il_gl_fiscal_year%></td>
+        <td width="120px"><a class="btn btn-info btn-xs" href="<%=SubsidiariesFiscalPeriodsUrl%>&id=<%=SubsidiariesFiscalYear.id%>"><%=Dictionary.GeneralLedgerBtn%></a></td>
+
+        <% if (typeof SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier] != 'undefined'){%>
+        <% if (numberingConfEnabled) { %>
+        <td width="120px"><a class="btn btn-info btn-xs" href="<%=ConfigLink%>&recId=<%=SubsidiarySolarYearId%>"><%=Dictionary.SectionalsBtn%></a></td>
+        <% } else { %>
+        <td width="120px"></td>
+        <% } %>
+        <% } else { %>
+        <td width="120px">Missing VAT Setup, please contact support</td>
+        <% } %>
+        <% if (typeof SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier] != 'undefined'){%>
+        <td width="120px"><a class="btn btn-info btn-xs" href="<%=SubsidiariesSolarPeriodsUrl%>&id=<%=SubsidiarySolarYearId%>&app=vt"><%=Dictionary.VATmanagementBtn%></a></td>
+        <% } else { %>
+        <td width="120px">Missing VAT Setup, please contact support</td>
+        <% } %>
+
+        <% if (typeof SubsidiariesSolarYears_GrpByFiscalYearIdAndSubId[SubYearIdentifier] != 'undefined'){%>
+        <td width="120px"><a class="btn btn-info btn-xs" href="<%=SubsidiariesSolarPeriodsUrl%>&id=<%=SubsidiarySolarYearId%>&app=sp"><%=Dictionary.SpesometroBtn%></a></td>
+        <% } else { %>
+        <td width="120px"></td>
+        <% } %>
+        <% if (numberingConfEnabled) { %>
+
+          <%var currentSubsidiaryId = SubsidiariesFiscalYear.custrecord_clu_il_gl_subsidiary;
+            var subsidiarySolarYearKey = currentSubsidiaryId + '_' + SubsidiarySolarYearId;
+            if (typeof NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey] != 'undefined'){
+            var subsidiaryId = NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].SubsidiaryId;
+            var isSynced = NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].isSynced;
+            var isBlockingAutoSync = NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].isBlockingAutoSync;
+            var isToSyncBecauseReasonString = '';
+            if (typeof NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].isToSyncBecauseReasons != 'undefined'){
+                isToSyncBecauseReasonString = NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].isToSyncBecauseReasons.join(', ') || '';
+            }
+            %>
+                <% if (isAdminUser && typeof isSynced != 'undefined' && !isSynced){%>
+                    <% if (!isBlockingAutoSync){%>
+                        <td><a class="btn btn-info btn-xs" href="<%=NumberingSetupServiceUrl%>&action=lauchConfigSetup&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>&subsidiaryId=<%=subsidiaryId%>"><%=Dictionary.performConfigBtn%></a></td>
+                    <% } else { %>
+                        <td><a class="btn btn-info btn-xs" href="<%=NumberingSetupServiceUrl%>&action=contactSupport&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>&subsidiaryId=<%=subsidiaryId%>&isToSyncBecauseReasonString=<%=isToSyncBecauseReasonString%>"><%=Dictionary.contactSupportBtn%></a></td>
+                    <% } %>
+                <% } else { %>
+                    <td><button class="btn btn-default btn-xs" onclick="window.open('<%=NumberingSetupServiceUrl%>&action=lauchConfigSetup&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>&subsidiaryId=<%=subsidiaryId%>', '_blank')" disabled><%=Dictionary.performConfigBtn%></button></td>
+                <% } %>
+            <% } else { %>
+                <td><button class="btn btn-default btn-xs" onclick="window.open('<%=NumberingSetupServiceUrl%>&action=lauchConfigSetup&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>&subsidiaryId=<%=subsidiaryId%>', '_blank')" disabled><%=Dictionary.performConfigBtn%></button></td>
+            <% } %>
+        <% } else { %>
+        <td width="120px"></td>
+        <% } %>
+
+
+        <% if (numberingConfEnabled) { %>
+            <%var currentSubsidiaryId = SubsidiariesFiscalYear.custrecord_clu_il_gl_subsidiary;
+            var subsidiarySolarYearKey = currentSubsidiaryId + '_' + SubsidiarySolarYearId;
+            if (typeof NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey] != 'undefined'){
+                var isDefSectionalsSynced = NumberingSetupStatusGrpBySolarYearId[subsidiarySolarYearKey].isSynced;
+                if(typeof customSectionalsSetupStatusGrpBySolarYearId[SubsidiarySolarYearId] != 'undefined'){
+                    var isCustomSectionalSynced = customSectionalsSetupStatusGrpBySolarYearId[SubsidiarySolarYearId].isSynced;
+                    if(!isCustomSectionalSynced){
+            %>
+                        <%if(isDefSectionalsSynced){%>
+                            <td><a class="btn btn-info btn-xs" href="<%=AutoSetupCustomSectionalsUrl%>&currentRecordId=<%=currentRecordId%>&SubsidiarySolarYearId=<%=SubsidiarySolarYearId%>&subsidiaryId=<%=subsidiaryId%>&currentFy=<%=currentFy%>" target="_blank"><%=Dictionary.setupCustomSectionalsBtn%></a></td>
+                        <%}else{%>
+                            <td><a class="btn btn-default btn-xs" disabled><%=Dictionary.setupCustomSectionalsBtn%></a></td>
+                        <%}%>
+                    <%}else{%>
+                        <td><a class="btn btn-default btn-xs" disabled><%=Dictionary.setupCustomSectionalsBtn%></a></td>
+                    <%}%>
+                <%}else{%>
+                    <td><a class="btn btn-default btn-xs" disabled><%=Dictionary.setupCustomSectionalsBtn%></a></td>
+                <%}%>
+            <% } else { %>
+                <td><a class="btn btn-default btn-xs" disabled><%=Dictionary.setupCustomSectionalsBtn%></a></td>
+            <% } %>
+        <% } else { %>
+        <td width="120px"></td>
+        <% } %>
+    </tr>
+    <%
+    lastFy = SubsidiariesFiscalYear.custrecord_clu_il_gl_fiscal_year
+    %>
+    <%});%>
+</table>

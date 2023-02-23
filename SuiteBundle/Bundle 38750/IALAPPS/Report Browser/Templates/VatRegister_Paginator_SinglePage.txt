@@ -1,0 +1,17 @@
+<% if (this.nPageNumber == this.nFirstPageOfRegister) { %>
+
+<table id="paginator_<%=this.sRegistryType%>" class="paginator" style="clear:both;" align="left" >
+  <tr>
+    <td class="paginator_regTitle" onClick = "APP.VatRegisterClass_instance.oReportHandler.displayFirstSubRegisterPage({sRegistryType: '<%=this.sRegistryType%>'});"><%=this.sRegistryTitle%></td>
+    <% for(var sSectionalType in this.oRegistersAdditionalData.oSectionalsAdditionalData) { %>
+    <td id="paginator_sectionals_<%=this.sRegistryType%>" class="paginator_sectionals" onClick = "APP.VatRegisterClass_instance.oReportHandler.displayFirstSectionalPage({nPageNumber: '<%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].nFirstPageIndex%>', sRegistryType: '<%=this.sRegistryType%>', sSectionalType: '<%=sSectionalType%>'});" nowrap><%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].sSectionalName%></td>
+    <% for(var iCountPeriods = 0; iCountPeriods < this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods.length; iCountPeriods++) { %>
+    <td style="display:none;" id="paginator_regMonths_<%=this.sRegistryType%>_<%=sSectionalType%>" class="paginator_regMonths" onClick = "APP.VatRegisterClass_instance.oReportHandler.displayPage({nPageNumber: '<%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods[iCountPeriods].nIndexForMonthInRegister%>'});"><%=this.oRegistersAdditionalData.oSectionalsAdditionalData[sSectionalType].oaOrderedPeriods[iCountPeriods].sMonth%></td>
+    <% } %>
+    <% } %>
+    <% } %>
+    <td title="<%=parseInt(this.nOverallIndex)%>" style="display:none;" class="paginator_pages" onClick = "APP.VatRegisterClass_instance.oReportHandler.displayPage({nPageNumber: <%=this.nOverallIndex%>});" id="paginator_page_<%=this.sRegistryType%>_<%=this.nOverallIndex%>" nowrap><%=parseInt(this.nPageNumber)%><% if (this.bIsVatSettlementPage) { %> - <%=this.sMonthName%><% } %></td>
+    <% if (this.nPageNumber == this.nTotalPages) { %>
+  </tr>
+</table>
+<% } %>

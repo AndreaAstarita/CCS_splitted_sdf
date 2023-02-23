@@ -1,0 +1,91 @@
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<style>
+
+    .fileImg{
+        margin-right:10px;
+    }
+</style>
+<table width="100%" class="table table-bordered table-striped" style="margin-top:10px"  border="0" cellpadding="2" cellspacing="1">
+    <tr>
+        <td style="font-size: 16px;">
+            <div>
+                <strong><%=registerName%> register</strong>
+            </div>
+        </td>
+        <td style="font-size: 14px;">
+            <table width="100%" class="table table-bordered table-striped" border="0" cellpadding="2" cellspacing="1">
+                <tr>
+                    <td style="font-size: 10px; padding: 2px;" width="300px"><strong><%=labelName%></strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="250px"><strong><%=labelType%></strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="20px"><strong><%=labelDimension%></strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px"><strong>PDF</strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px"><strong>PDF V2</strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px"><strong>XLS</strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px"><strong>XLS V2</strong></td>
+                </tr>
+                <%_.each(sectionalsGroupedByVatType, function(sectionals){%>
+                <tr>
+                    <td colspan="3" style="font-size: 14px;"><strong><%=sectionals[0].vatType_text%></strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                    </td>
+                </tr>
+
+                <%_.each(sectionals, function(sectional){%>
+                <tr>
+                    <td style="font-size: 10px; padding: 2px;" width="300px"><%=sectional.name%></td>
+                    <td style="font-size: 10px; padding: 2px;" width="250px"><%=sectional.sectionalType_text%></td>
+                    <td style="font-size: 10px; padding: 2px;" width="20px"><%=sectional.subSectional_tetx%></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(sectional.pdfFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(sectional.bigDataPdfFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(sectional.xlsFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(sectional.bigDataXlsFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>
+                    </td>
+                </tr>
+                <%});%>
+                <%});%>
+                <tr>
+                    <td colspan="3" style="font-size: 14px;"><strong>Summary</strong></td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(summaryPdfFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(bigDataSummaryPdfFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(summaryXlsFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>
+                    </td>
+                    <td style="font-size: 10px; padding: 2px;" width="100px">
+                        <%_.each(bigDataSummaryXlsFileURLs, function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>
+                    </td>
+                </tr>
+            </table>
+        </td>
+
+    </tr>
+</table>

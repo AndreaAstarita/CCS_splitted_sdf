@@ -1,0 +1,226 @@
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<style>
+    a,
+    a:hover,
+    a:active,
+    a:visited,
+    a:focus{
+        color:white;
+        text-decoration: none;
+    }
+    .tbl{
+        margin:0 auto;
+        width:100%
+    }
+    .period{
+        text-align:center;
+        width: 150px;
+        padding:30px;
+        float:left;
+        margin:0 15px 0 0;
+        border-right:1px solid black;
+        border-bottom:1px solid black;
+    }
+
+    .fileDiv{
+        float:left;
+        margin-right:10px;
+        padding-right:10px;
+        border-right:1px solid #ddd;
+        width: 135px;
+    }
+
+    .fileImg{
+        width:30px;
+        height:30px;
+        margin-right:10px;
+    }
+
+    .row{
+        margin-top:30px;
+        padding:0;
+    }
+
+    th{
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .tbl tr:nth-child(even) {background: #EEE}
+    .tbl tr:nth-child(odd) {background: #FFF}
+</style>
+<%
+var formatFileSize = function(size){
+try {
+if(size) {
+var parsedSize = parseFloat(size, 10);
+var mbParsedSize = parsedSize / 1024;
+if (mbParsedSize < 1) {
+return _formatNumber({number: parsedSize}) + ' KB'
+} else {
+return _formatNumber({number: mbParsedSize}) + ' MB'
+}
+}else{
+nlapiLogExecution('ERROR', 'formatFileSize', 'an error occured while reading func parameter, size: ' + size);
+}
+}
+catch (err) {
+nlapiLogExecution('ERROR', 'formatFileSize', 'error parsing size parameter');
+}
+}
+
+_formatNumber = function(params) {
+var number = params.number;         // numero da formattare
+var sepDecimale = params.sepDecimale||',';           // separatore decimale
+var sepMigliaia = params.sepMigliaia||'.';           // separatore delle migliaia
+var decimali = params.decimali||2;             // numero di cifre decimali
+var bArrotonda = params.bArrotonda||true;           // se vale true, il numero viene arrotondato, altrimenti troncato
+
+if (bArrotonda)
+{
+number = arrotondaNumero({
+number: number,
+decimali: decimali
+});
+}
+
+// ----------------------------
+number = '' + safeParseFloat(number);
+// ----------------------------
+var saParti = number.split('.');
+// ----------------------------
+var parteDecimale = '';
+if (saParti.length > 1)
+{
+parteDecimale = saParti[1];
+}
+for (var i = 0; i < decimali; i++)
+{
+parteDecimale += '0';
+}
+parteDecimale = parteDecimale.substr(0, decimali);
+if (parteDecimale.length > 0)
+{
+parteDecimale = sepDecimale + parteDecimale;
+}
+// ----------------------------
+var parteIntera = saParti[0];
+if (sepMigliaia != '')
+{
+var regexp = /(\d+)(\d{3})/;
+while (regexp.test(parteIntera))
+{
+parteIntera = parteIntera.replace(regexp, '$1' + sepMigliaia + '$2');
+}
+}
+// ----------------------------
+return parteIntera + parteDecimale;
+};
+
+var arrotondaNumero = function(params) {
+var number = params.number;
+var decimali = params.decimali||2;
+
+var potenza10 = 1;
+for (var i = 0; i < decimali; i++)
+{
+potenza10 *= 10;
+}
+
+var numberShifted = Math.round(number * potenza10);
+
+return numberShifted / potenza10;
+};
+
+var safeParseFloat = function(numberString) {
+if (numberString == null
+|| typeof(numberString) == 'undefined')
+{
+numberString = '';
+}
+
+var b1stParamIsArray = (typeof numberString == 'object');
+
+var saStrings = numberString;
+var numbers = new Array();
+if (!b1stParamIsArray)
+{
+saStrings = new Array(''+saStrings);
+}
+for (var i = 0; i < saStrings.length; i++)
+{
+var nFloat = parseFloat(''+saStrings[i], 10);
+if (isNaN(nFloat))
+nFloat = 0;
+numbers.push(nFloat);
+}
+
+if (!b1stParamIsArray)
+{
+return numbers[0];
+}
+
+return numbers;
+};
+%>
+<script>
+  var IL_formatDate = function(datetimestamp){
+    var formattedDate = '';
+    if(datetimestamp){
+      var date = new Date(datetimestamp);
+      var day = date.getDate();
+      var monthIndex = date.getMonth();
+      var year = date.getFullYear();
+      var minutes = date.getMinutes();
+      var hours = date.getHours();
+      formattedDate = (day + '/' + (monthIndex+1) + '/' + year + ' ' + hours + ':' + (minutes > 9 ? minutes : ('0' + minutes))) || '';
+    }
+    return formattedDate;
+  }
+</script>
+<div style="width:98%">
+<%if(_.size(client)>0){%>
+<table align="center" class="table table-bordered table-striped" style="margin-top:20px;">
+    <thead>
+    <tr>
+        <th>Periodo</th>
+        <th>Files</th>
+    </tr>
+    </thead>
+    <%_.each(client, function(pdfFiles, period){%>
+    <tr>
+        <td style="width:150px; text-align:center;" >
+            <span><%=period%></span>
+        </td>
+        <td class="row" >
+            <%_.each(pdfFiles, function(pdfFile, i){%>
+            <div class="fileDiv">
+                <table>
+                    <tr>
+                        <td align="center" rowspan="2">
+                            <a href="<%=pdfFile.url%>&_xd=T">
+                                <img class="fileImg" src="<%=pdfIcon%>"/>
+                            </a>
+                        </td>
+                        <td>
+                            <%= formatFileSize(pdfFile.documentsize)%>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <script>
+                              document.write(IL_formatDate(<%=pdfFile.lastRefresh%>))
+                            </script>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <%});%>
+        </td>
+    </tr>
+    <%});%>
+</table>
+<%}%>
+</div>

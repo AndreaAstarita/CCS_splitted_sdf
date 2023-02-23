@@ -1,0 +1,1050 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<ss:Workbook xmlns:o="urn:schemas-microsoft-com:office:office"
+             xmlns:x="urn:schemas-microsoft-com:office:excel"
+             xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+             xmlns:clu_fw_xmltemplate="http://www.clustin.com/fw_xmltemplate/1.0"
+             xmlns:html="http://www.w3.org/TR/REC-html40">
+    <ss:DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+        <ss:Author>Federico</ss:Author>
+        <ss:LastAuthor>Federico</ss:LastAuthor>
+        <ss:Created>2014-01-17T23:00:44Z</ss:Created>
+        <ss:LastSaved>2014-01-19T01:11:38Z</ss:LastSaved>
+        <ss:Version>14.00</ss:Version>
+    </ss:DocumentProperties>
+    <ss:OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+        <ss:AllowPNG/>
+    </ss:OfficeDocumentSettings>
+    <ss:ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+        <ss:WindowHeight>9528</ss:WindowHeight>
+        <ss:WindowWidth>22980</ss:WindowWidth>
+        <ss:WindowTopX>0</ss:WindowTopX>
+        <ss:WindowTopY>72</ss:WindowTopY>
+        <ss:ProtectStructure>False</ss:ProtectStructure>
+        <ss:ProtectWindows>False</ss:ProtectWindows>
+    </ss:ExcelWorkbook>
+    <ss:Styles>
+        <ss:Style ss:ID="Default" ss:Name="Normal">
+            <ss:Alignment ss:Vertical="Bottom"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat/>
+            <ss:Protection/>
+        </ss:Style>
+        <ss:Style ss:ID="m96881728">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96881584">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96881300">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96881380">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96881096">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880852">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880872">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880892">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880912">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#D9D9D9" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880668">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880688">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="m96880708">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s62">
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+        </ss:Style>
+        <ss:Style ss:ID="s64">
+            <ss:Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="14" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s66">
+            <ss:Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s67">
+            <ss:Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="7" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s68">
+            <ss:Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="7" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s69">
+            <ss:Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="7" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#BFBFBF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s77">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s78">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s79">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s80">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s81">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s82">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s83">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s86">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s87">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s88">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s89">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s90">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#F2F2F2" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s100">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s104">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s105">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s114">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s118">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s119">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="12" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s121">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s122">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s125">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s126">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s128">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders/>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s129">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s131">
+            <ss:Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="8" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat ss:Format="@"/>
+        </ss:Style>
+        <ss:Style ss:ID="s133">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+        <ss:Style ss:ID="s134">
+            <ss:Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <ss:Borders>
+                <ss:Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2"/>
+                <ss:Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2"/>
+            </ss:Borders>
+            <ss:Font ss:FontName="Arial" x:Family="Swiss" ss:Size="11" ss:Color="#000000"
+                     ss:Bold="1"/>
+            <ss:Interior ss:Color="#DDD9C4" ss:Pattern="Solid"/>
+            <ss:NumberFormat
+                    ss:Format="_-&quot;€&quot;\ * #,##0.00_-;\-&quot;€&quot;\ * #,##0.00_-;_-&quot;€&quot;\ * &quot;-&quot;??_-;_-@_-"/>
+        </ss:Style>
+    </ss:Styles>
+    <ss:Worksheet ss:Name="Liquidazione iva">
+        <ss:Table ss:ExpandedColumnCount="6" x:FullColumns="1"
+                  x:FullRows="1" ss:StyleID="s62" ss:DefaultRowHeight="13.8">
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="163"/>
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="215"/>
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="65"/>
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="65"/>
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="65"/>
+            <ss:Column ss:StyleID="s62" ss:AutoFitWidth="0" ss:Width="65"/>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_COMPANYNAME" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="s66"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VATSETTLEMENT_DESCRIPTION" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12"/>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:StyleID="s67"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s69"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="m96880668"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_NATIONAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="PURCHASES_NATIONAL">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="m96880688"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_INTRA_UE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="PURCHASES_INTRA_UE">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_INTRA_UE_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="m96880708"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_EXTRA_UE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="PURCHASES_EXTRA_UE">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_EXTRA_UE_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            //----------------------------------------------------------------------------------------------------------------------------------------------------------
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="5" ss:StyleID="m96880708"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_NATIONAL_RCH" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="PURCHASES_NATIONAL_RCH">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NATIONAL_RCH_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            //----------------------------------------------------------------------------------------------------------------------------------------------------------
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:StyleID="s86"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_PURCHASES_TOTAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s87"/>
+                <ss:Cell ss:StyleID="s88"/>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s90"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_PURCHASES_TAXAMOUNT_NONDEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:StyleID="s67"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s69"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880852"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES_NATIONAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="SALES_NATIONAL">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880872"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES_INTRA_UE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="SALES_INTRA_UE">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_INTRA_UE_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_INTRA_UE_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880892"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES_EXTRA_UE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="SALES_EXTRA_UE">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_EXTRA_UE_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_EXTRA_UE_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            //-----------------------------------------------------------------------------------------------------------------------------------------------------------
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880892"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES_NATIONAL_RCH" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="SALES_NATIONAL_RCH">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_RCH_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NATIONAL_RCH_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            //-----------------------------------------------------------------------------------------------------------------------------------------------------------
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:StyleID="s86"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SALES_TOTAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s87"/>
+                <ss:Cell ss:StyleID="s88"/>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s90"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_SALES_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VATMOSS" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:StyleID="s67"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s69"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880852"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VATMOSS_NATIONAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="VATMOSS_NATIONAL">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NATIONAL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NATIONAL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:StyleID="s86"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VATMOSS_TOTAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s87"/>
+                <ss:Cell ss:StyleID="s88"/>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s90"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_VATMOSS_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ESALES" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:StyleID="s67"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s69"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880852"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ESALES_NATIONAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="ESALES_NATIONAL">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NATIONAL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:StyleID="s86"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ESALES_TOTAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s87"/>
+                <ss:Cell ss:StyleID="s88"/>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s90"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_ESALES_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="18">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="s64"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_CASHSALES" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:StyleID="s67"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXCODE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXRATE" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s68"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s69"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBLCOL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="4" ss:StyleID="m96880852"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_CASHSALES_NATIONAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <clu_marker_set_wrapper>
+                <clu_fw_xmltemplate:marker_set id="CASHSALES_NATIONAL">
+                    <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                        <ss:Cell ss:StyleID="s77"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXCODE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s78"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXDESCRIPTION" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s79"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker_set_column id="TAXRATE" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s80"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                        <ss:Cell ss:StyleID="s81"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker_set_column id="TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+                    </ss:Row>
+                </clu_fw_xmltemplate:marker_set>
+            </clu_marker_set_wrapper>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12">
+                <ss:Cell ss:StyleID="s77"/>
+                <ss:Cell ss:StyleID="s78"/>
+                <ss:Cell ss:StyleID="s79"/>
+                <ss:Cell ss:StyleID="s82"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NATIONAL_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s83"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NATIONAL_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:StyleID="s86"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_CASHSALES_TOTAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s87"/>
+                <ss:Cell ss:StyleID="s88"/>
+                <ss:Cell ss:StyleID="s89"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_NETAMOUNTNOTAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s90"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SUMCOL_CASHSALES_TAXAMOUNT_DEDUCTIBLE" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12"/>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96880912"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_SUMMARY_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_GROSS_TAXAMOUNT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="GROSS_TAXAMOUNT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_GROSS_TAXAMOUNT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="GROSS_TAXAMOUNT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SPLIT_PAYMENT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SPLIT_PAYMENT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_SPLIT_PAYMENT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="SPLIT_PAYMENT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_MOSS_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_MOSS_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_MOSS_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_MOSS_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TAXAMOUNT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_TAXAMOUNT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TAXAMOUNT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_TOTAL_TAXAMOUNT_CREDIT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TOTAL_TAXAMOUNT_CREDIT_OF_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TOTAL_TAXAMOUNT_DEBIT_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96881096"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_SUMMARY" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_PAID" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_PAID" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_USED_BEFORE_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_USED_BEFORE_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ADVANCE_VAT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ADVANCE_VAT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96881300"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_SUMMARY" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_CREDIT" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_CREDIT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_CREDIT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_CREDIT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96881380"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_SUMMARY" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_USED_BEFORE_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_USED_BEFORE_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_USED_IN_CURRENT_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_ANNUAL_VAT_CREDIT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="ANNUAL_VAT_CREDIT_REMAINING" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s105"/>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96881584"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_INTEREST_VAT_SETTLEMENT_QUARTERLY_SUMMARY" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="11.25">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s100"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_INTEREST_VAT_SETTLEMENT_QUARTERLY" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s104"/>
+                <ss:Cell ss:StyleID="s105"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="INTEREST_VAT_SETTLEMENT_QUARTERLY" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15.75">
+                <ss:Cell ss:MergeAcross="3" ss:StyleID="m96881728"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VATSETTLEMENT_SUMMARY_OF_PERIOD" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="16.5">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s114"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_TOTAL_VAT_CREDIT_DEBIT" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s118"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TOTAL_VAT_CREDIT" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s119"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="TOTAL_VAT_DEBIT" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="12"/>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s121"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_SUMMARY_OTHER_TAX" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s125"/>
+                <ss:Cell ss:StyleID="s126"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_SUMMARY_OTHER_TAX" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s122"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_REFUND_ANNUAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s128"/>
+                <ss:Cell ss:StyleID="s129"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_REFUND_ANNUAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+            <ss:Row ss:AutoFitHeight="0" ss:Height="15">
+                <ss:Cell ss:MergeAcross="1" ss:StyleID="s131"><ss:Data ss:Type="String"><clu_fw_xmltemplate:marker id="LBL_VAT_REFUND_INTRA_ANNUAL" /></ss:Data></ss:Cell>
+                <ss:Cell ss:StyleID="s133"/>
+                <ss:Cell ss:StyleID="s134"><ss:Data ss:Type="Number"><clu_fw_xmltemplate:marker id="VAT_REFUND_INTRA_ANNUAL" /></ss:Data></ss:Cell>
+            </ss:Row>
+        </ss:Table>
+        <ss:WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+            <ss:PageSetup>
+                <ss:Header x:Margin="0.3"/>
+                <ss:Footer x:Margin="0.3"/>
+                <ss:PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+            </ss:PageSetup>
+            <ss:Unsynced/>
+            <ss:Print>
+                <ss:ValidPrinterInfo/>
+                <ss:PaperSizeIndex>9</ss:PaperSizeIndex>
+                <ss:HorizontalResolution>1200</ss:HorizontalResolution>
+                <ss:VerticalResolution>1200</ss:VerticalResolution>
+            </ss:Print>
+            <ss:Selected/>
+            <ss:Panes>
+                <ss:Pane>
+                    <ss:Number>3</ss:Number>
+                    <ss:RangeSelection>R1C1:R1C6</ss:RangeSelection>
+                </ss:Pane>
+            </ss:Panes>
+            <ss:ProtectObjects>False</ss:ProtectObjects>
+            <ss:ProtectScenarios>False</ss:ProtectScenarios>
+        </ss:WorksheetOptions>
+    </ss:Worksheet>
+</ss:Workbook>

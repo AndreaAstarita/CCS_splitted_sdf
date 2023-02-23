@@ -1,0 +1,8 @@
+    <DatiGenerali>
+        <TipoDocumento><%=CluNlapiEscapeXML(tranData.documentType)%></TipoDocumento>
+        <Data><%=CluNlapiEscapeXML(tranData.trandate)%></Data>
+        <Numero><%=CluNlapiEscapeXML(tranData.tranid)%></Numero>
+        <% if (declarationType == 'DTR') { %><%if(typeof (tranData.registrationDate) != 'undefined'){%><DataRegistrazione><%=CluNlapiEscapeXML(tranData.registrationDate)%></DataRegistrazione><%}%><%}%>
+    </DatiGenerali>
+
+

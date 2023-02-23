@@ -1,0 +1,11 @@
+<DatiRiepilogo>
+    <ImponibileImporto><%=taxLine.baseAmount%></ImponibileImporto>
+    <%if(typeof(taxLine.taxAmount) != 'undefined' && typeof(taxLine.rate) != 'undefined'){%>
+    <DatiIVA>
+        <Imposta><%=taxLine.taxAmount%></Imposta>
+        <Aliquota><%=taxLine.rate%>.00</Aliquota>
+    </DatiIVA>
+    <%}%>
+    <% if (taxLine.natura) { %><Natura><%=taxLine.natura%></Natura><%}%>
+    <EsigibilitaIVA><%=taxLine.esigibilitaIVA%></EsigibilitaIVA>
+</DatiRiepilogo>

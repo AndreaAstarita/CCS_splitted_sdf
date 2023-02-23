@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Documento senza titolo</title>
+<style>
+div.layout
+{
+  text-align: center;
+}
+div.centre
+{
+  text-align: left;
+  width: 98%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+	padding:10px;
+	cursor: auto;
+	font-family: 'Open Sans', Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000;
+}
+
+div.centre a:link
+{
+	color: rgb(37, 85, 153);
+	text-decoration:none;
+	font-size: 11px;
+}
+
+div.centre a:visited
+{
+	color: rgb(37, 85, 153);
+	text-decoration:none;
+	font-size: 11px;
+}
+
+div.centre a:hover
+{
+	color: #993300;
+	text-decoration:none;
+	font-size: 11px;
+}
+
+div.centre a:active
+{
+	color: #993300;
+	text-decoration:none;
+	font-size: 11px;
+}
+
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+
+</style>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppPublicLibs/JqueryANDBlockUI.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/Object.js"></script> 
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/LiteTemplateHandler.js"></script>
+<script type='text/javascript' src="script=GetFileProxyURL&fileId=ClientAppFWLibs/LiteAjaxHandler.js"></script>
+</head>
+
+<body>
+<div class="layout">
+  <div class="centre">
+    <div id="pageBody"></div>
+  </div>
+</div>
+</body>
+</html>
+<script>
+
+$(document).ready(function () 
+{
+		var oTaxCodeCollection = new TaxCodeCollection()
+		
+		var success_fetchTemplate = function(oaXHR)
+		{
+			var sTemplate = oaXHR;
+			
+			var success_fetchTaxCodeCollection = function(oaXHR)
+			{
+				sTestText = 'success';
+				oTaxCodeCollection.setTaxCodes({oaTaxCodes: oaXHR.oaTaxCodes});
+				
+				var oaTaxCodes = oTaxCodeCollection.getTaxCodes();
+				
+				var success_fetchMore = function(identifier,oaXHR)
+				{
+					oaXHR.oaTaxCodes[identifier].oTaxCodesAdditionalInfo = oaTaxCodes.oTaxCodesAdditionalInfo;
+					oaXHR.oaTaxCodes[identifier].sAdditionalInfo = JSON.stringify(oaTaxCodes.oTaxCodesAdditionalInfo);
+					
+					var oData = {oaTaxCodes: oTaxCodeCollection.getTaxCodes()};
+					var oCompileTemplateFunction = getCompileFunction(sTemplate)
+					
+					var sResultHtml = getCompiledHtml(oCompileTemplateFunction,oData);
+					
+					$('#pageBody').html(sResultHtml)
+				}
+				
+				var failure_fetchMore = function(identifier,oaXHR)
+				{
+					
+				}
+				
+				for (var i = 0; i < oaTaxCodes.length; i++)
+				{
+					callMoreTimesNetsuite('/app/site/hosting/scriptlet.nl?script=679&deploy=1&ca=getTaxCodes',success_fetchMore,failure_fetchMore,i)
+				}
+				
+			}
+			
+			var failure_fetchTaxCodeCollection = function()
+			{
+				$('#pageBody').html('<div>Error fetching tax code collection</div>')
+			}
+			
+			callNetsuite('/app/site/hosting/scriptlet.nl?script=679&deploy=1&ca=getTaxCodes',success_fetchTaxCodeCollection,failure_fetchTaxCodeCollection)
+		}
+		
+		var failure_fetchTemplate = function(oaXHR)
+		{
+			$('#pageBody').html('<div>Error fetching template</div>')
+		}
+		
+		callNetsuiteForGetFileContent('script=GetFileProxyURL&fileId=Resources/TaxCodeTable.html',success_fetchTemplate,failure_fetchTemplate)
+
+})
+</script>

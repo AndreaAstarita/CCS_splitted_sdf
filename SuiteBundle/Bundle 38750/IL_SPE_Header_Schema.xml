@@ -1,0 +1,13 @@
+<DatiFatturaHeader>
+    <ProgressivoInvio>$ProgressivoInvio$</ProgressivoInvio>
+    <%if(typeof(headerData.FiscalCode) != 'undefined' && typeof(headerData.CaricaCode) != 'undefined'){%>
+    <Dichiarante>
+        <CodiceFiscale><%=headerData.FiscalCode%></CodiceFiscale>
+        <Carica><%=CluNlapiEscapeXML(headerData.CaricaCode)%></Carica>
+    </Dichiarante>
+    <%}%>
+    <% if (headerData.useIdSistemaTag) { %>
+    <IdSistema></IdSistema>
+    <% } %>
+
+</DatiFatturaHeader>

@@ -1,0 +1,117 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<%
+maxTypeError = 200;
+%>
+<% if (Verbosedebug) {%>
+entityError: <%=entityError%></br>
+transactionError: <%=transactionError%></br>
+entityErrors: <%=JSON.stringify(entityErrors)%></br>
+transactionErrors: <%=JSON.stringify(transactionErrors)%></br>
+<% }%>
+<% if (WarnReplacements) {%>
+<% if (WarnReplacements.length > 0) {%>
+<div class="alert alert-danger" style="margin-top:20px; width:100%">ATTENZIONE: in adeguamento alla normativa, sono state normalizzate le lunghezze di alcuni campi</div>
+<table width="100%" class="table table-bordered table-striped" style="margin-top:6px"  border="0" cellpadding="2" cellspacing="1">
+    <tr>
+        <td><strong>Valore originale</strong></td>
+        <td><strong>Valore sostituito</strong></td>
+        <td><strong>Motivazione</strong></td>
+    </tr>
+    <% for(var i = 0; i < WarnReplacements.length; i++) {%>
+    <tr>
+        <td><%=WarnReplacements[i].originalValue%></td>
+        <td><%=WarnReplacements[i].ReplacedValue%></td>
+        <td><%=WarnReplacements[i].ReplacementWarn%></td>
+    </tr>
+    <% } %>
+</table>
+<% }%>
+<% }%>
+<div class="alert alert-info" style="margin-top:20px; width:100%"><strong>Numero record estratti: <%=totTransaction%></strong></div>
+<% if(entityError || transactionError){%>
+<div class="alert alert-danger">Sono presenti errori su alcune transazioni, impossibile generare la dichiarazione correggere e ricaricare la pagina.</div>
+<div class="alert alert-info"><table width="100%" border="0" cellpadding="1" cellspacing="1" bgcolor="#666666">
+    <tr>
+        <td width="32%" valign="top" style="font-size:12px"><p><strong>In caso di dati mancanti sugli indirizzi delle entità è necessario:</strong></p>
+            <p>              - 1 Modificare il dato sull'entità<BR>
+                - 2 Editare la transazione<BR>
+                - 3 Deselezionare e riselezionare l'indirizzo  (Billing -> Billing Address -> <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BILL TO SELECT) <BR>
+                - 4 Salvare la transazione</p><p>- 5 Ripetere l'operazione per tutte le transazioni dell'entità</p></td>
+        <td width="35%" valign="top" ><p style="font-size:12px"><strong>In caso di tax summary : </strong></p>
+            <p style="font-size:12px">- 1 Editare la transazione<BR>
+                - 2 Salvare la transazione</p>
+            <p style="font-size:12px">Se non è possibile editare la transazione, come in alcuni casi di fatture in Reverse Charge e Withholding Tax, si prega di contattare il support</p>
+            <p style="font-size:12px">E' possibile aggiornare il tax summary massivamente<BR>
+            </p></td>
+        <td width="33%" valign="top" ><p style="font-size:12px"><strong>Numero protocollo mancante: </strong><BR>
+            - Se si verificano casi di transazioni con numero protocollo mancante, si prega di contattare il support. </p>
+        </td>
+    </tr>
+
+</table></div>
+<%}%>
+
+<% if(entityError){%>
+<% var totalEntErrorCounter = 0; %>
+<% var MaximumReached = false; %>
+<table width="100%" class="table table-bordered table-striped" style="margin-top:6px"  border="0" cellpadding="2" cellspacing="1">
+    <tr>
+        <td colspan="2" width="100%" nowrap><strong>Errori su entità da correggere</strong></td>
+    </tr>
+
+    <% _.each(entityErrors, function DrawVTDPeriods(entityError){%>
+    <% for(var i = 0; i < entityError.length; i++) {%>
+    <% if (totalEntErrorCounter < maxTypeError) { %>
+    <tr>
+        <%if(i == 0 ){%><td width="100%" rowspan="<%=entityError.length%>" nowrap><a href="<%=entityError[i].entityLink%>" ><%=entityError[i].entityName%></a></td><%}%>
+        <td  width="100%" nowrap><%=entityError[i].errorMsg%></td>
+    </tr>
+    <%} else {
+    MaximumReached = true;
+    } %>
+    <% totalEntErrorCounter++ %>
+    <%}%>
+    <%});%>
+    <% if (MaximumReached) { %>
+    <tr>
+        <td colspan="2" width="100%" nowrap><strong>Mostrati solo i primi <%=maxTypeError%> errori.</strong></td>
+    </tr>
+    <% } %>
+</table>
+<%} else{%>
+<div class="alert alert-success">Tutti i dati delle entità risultano validi</div>
+<%}%>
+<% if(transactionError){%>
+<% var totalTranErrorCounter = 0; %>
+<% var MaximumReached = false; %>
+<table id="transTable" width="100%" class="table table-bordered table-striped" style="margin-top:6px"  border="0" cellpadding="2" cellspacing="1">
+    <tbody>
+    <tr>
+        <th colspan="2" width="100%" nowrap><strong>Errori su transazioni da correggere</strong></th>
+    </tr>
+    <%
+    _.each(transactionErrors, function DrawVTDPeriods(transactionError, IndexTranErrors){%>
+    <% for(var i = 0; i < transactionError.length; i++) {%>
+    <% if (totalTranErrorCounter < maxTypeError) { %>
+    <tr>
+
+        <td width="100%" nowrap><a href="<%=transactionError[i].tranLink%>"> <% if (transactionError[i].tranId != 643634563457345734567) { %><%=transactionError[i].tranId%></a><%}%></td>
+        <td  width="100%" nowrap><%=transactionError[i].errorMsg%></td>
+    </tr>
+    <%} else {
+    MaximumReached = true;
+    } %>
+    <% totalTranErrorCounter++ %>
+    <% } %>
+    <%});%>
+    <% if (MaximumReached) { %>
+    <tr>
+        <td colspan="2" width="100%" nowrap><strong>Mostrati solo i primi <%=maxTypeError%> errori.</strong></td>
+    </tr>
+    <% } %>
+    </tbody>
+</table>
+<%} else{%>
+<div class="alert alert-success">Tutti i dati delle transazioni risultano validi</div>
+<%}%>

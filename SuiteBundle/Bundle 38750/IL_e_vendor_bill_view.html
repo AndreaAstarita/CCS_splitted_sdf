@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/2.4.0/ui-bootstrap-tpls.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/lodash/4.17.4/lodash.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous">
+    </script>
+
+    <script src="https://momentjs.com/downloads/moment.js"></script>
+
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+
+    <style>
+        .refKeyBtn:hover{
+            background-color: red;
+        }
+
+        .filterable .panel-heading .pull-right {
+            margin-top: -28px;
+        }
+
+        .filterable .filters input[disabled] {
+            background-color: transparent;
+            border: none;
+            cursor: auto;
+            box-shadow: none;
+            padding: 0;
+            height: auto;
+        }
+
+        .filterable .filters input[disabled]::-webkit-input-placeholder {
+            color: #333;
+        }
+
+        .filterable .filters input[disabled]::-moz-placeholder {
+            color: #333;
+        }
+
+        .filterable .filters input[disabled]:-ms-input-placeholder {
+            color: #333;
+        }
+
+        .bg-light>.panel-heading {
+            color: #fff;
+            background-color: #337ab7;
+            border-color: #337ab7;
+        }
+
+        .panel-title {
+            margin-top: 0;
+            margin-bottom: 0;
+            font-size: 16px;
+            color: inherit;
+        }
+
+        .panel-heading {
+            padding: 10px 15px;
+            border-bottom: 1px solid transparent;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+        }
+
+        .pull-right {
+            float: right;
+        }
+
+        .hiddenDiv {
+            visibility: hidden;
+            display: none;
+        }
+
+        .bd-modal-lg .modal-dialog {
+            display: table;
+            position: relative;
+            margin: 0 auto;
+            top: calc(50% - 24px);
+        }
+
+        .spaceBetween {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mandatorySymbol {
+            font-weight: bold;
+            color: darkred;
+        }
+
+        .mandatoryFields {
+            font-size: x-small;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        .dragableDiv {
+            cursor: move;
+            z-index: 20;
+        }
+
+        .copyBtn:hover {
+            cursor: pointer;
+        }
+
+        .fixedFilters {
+            position: absolute;
+            height: 430px;
+            width: 876px;
+            right: 20px;
+            top: 150px;
+            background-color: aliceblue;
+            font-size: medium;
+            border-style: solid;
+            border-radius: 1%;
+            padding: 0 10px 10px 10px;
+            color: black;
+            border-color: black;
+            border-width: thin;
+            box-shadow: 9px 7px 10px -7px rgba(0, 0, 0, 0.56);
+            -border-radius: 15px;
+            overflow: auto;
+            resize: both;
+            direction: rtl;
+            z-index: 20;
+        }
+
+        .fxdFltContent{
+            direction: ltr;
+        }
+
+        .fixedLabels {
+            position: fixed;
+            right: 50px;
+            top: 150px;
+            background-color: aliceblue;
+            font-size: medium;
+            border-radius: 10px;
+            border-style: solid;
+            padding: 10px;
+            color: black;
+            border-color: black;
+            border-width: thin;
+            box-shadow: 9px 7px 10px -7px rgba(0, 0, 0, 0.56);
+        }
+
+        .table-responsive {
+            overflow: scroll;
+        }
+
+        thead tr:nth-child(1) th {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        input[type=date]+span::after {
+            padding-left: 5px;
+            cursor: pointer;
+        }
+
+        #tBodyOpenTransactionLines tr.selectedRow {
+            background-color: #fff2e1;
+        }
+
+        .fxdFltContent th {
+            border-left: 1px solid #dee2e6;
+            border-right: 1px solid #dee2e6;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+<div id='customPageDivId' style="color:#6f6f6f !important; font-size: 12px;padding: 0;" role='main'>
+    <div id="filtersLabelsDiv" class="fixedFilters">
+        <div class="fxdFltContent" style="text-align: end;">
+            <button class="btn" style="padding: 0;" type="button" data-toggle="button" aria-pressed="false" onclick="onPinFiltersDiv()">
+                <span class="fas fa-thumbtack"></span>
+            </button>
+        </div>
+        <table class="fxdFltContent" id="filterPopup" style="width: 100%;">
+            <tr>
+                <td colspan="2" style="text-align: center; padding-bottom: 30px;">MAPPARE RIGHE PO/IR</td>
+                <td colspan="2" style="text-align: center; padding-bottom: 30px;">
+                    <button type="button" class="btn btn-primary btn-sm" id="estraiRighe">
+                        Filtra risultati
+                    </button><br/>
+                    <button disabled style="margin-top: 10px;" type="button" class="btn btn-primary btn-sm" id="billInbShipBtn" style="margin-top: 8px;">
+                        Fattura interamente <br/> l'inbound shipment
+                    </button><br/>
+                    <button disabled style="margin-top: 10px;" type="button" class="btn btn-primary btn-sm" id="matchRowsBtn" style="margin-top: 8px;">
+                        Match automatico <br/> dei vendor code
+                    </button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <label id="statusLId">Status:</label>
+                    <select name="statusInput" id="statusId">
+                        <option value=""></option>
+                        <option value="PurchOrd:A">Pending Supervisor Approval</option>
+                        <option value="PurchOrd:B">Pending Receipt</option>
+                        <option value="PurchOrd:C">Rejected by Supervisor</option>
+                        <option value="PurchOrd:D">Partially Received</option>
+                        <option value="PurchOrd:E">Pending Billing/Partially Received</option>
+                        <option value="PurchOrd:F">Pending Bill</option>
+                        <option value="PurchOrd:P">Planned</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label id="dateFromLId">Data Da:</label>
+                    <input type="date" id="dateFromId" name="datesInput"/>
+                </td>
+                <td>
+                    <label id="dateToLId">Data A:</label>
+                    <input type="date" id="dateToId" name="datesInput"/>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <label id="poIRLId">Purchase Order/Item Receipt da collegare:</label>
+                    <select onchange="poIrChanged()" disabled style="width:100%" name="poIRInput" id="poIRId">
+                        <option value=""></option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <div class="fxdFltContent" style="margin-top: 10px;">
+            <table id="dataTable" class="table table-striped" style="height: 10px !important; overflow: scroll;">
+                <thead>
+                    <tr>
+                        <th>Map Line</th>
+                        <th>Map All Lines</th>
+                        <th>Line #</th>
+                        <th>Transaction #</th>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="tBodyOpenTransactionLines" style="height: 10px !important; overflow: scroll;" />
+            </table>
+        </div>
+    </div>
+</div>
+<div style="visibility: hidden;" id="hddnPoLines"></div>
+</body>
+
+<script>
+	var userLang = nlapiGetContext().getPreference('language');
+	var inboundShipmentsEnabled = nlapiGetContext().getFeature('INBOUNDSHIPMENT');
+	var company = nlapiGetContext().company;
+
+	var DATEFROMLABEL,
+		DATETOLABEL,
+		CONFIRMPRINTJOB,
+		SEARCHITEMS,
+		NUMBERROWSELECTEDLABEL,
+		MANDATORYFIELDS,
+		EVERYRESULTS,
+		ITEMSPERPAGE,
+		SORTBY,
+		ITEMSTABLELABEL,
+		FILTERS,
+		SELECTION,
+		ITEM,
+		BULKITEM,
+		ITEM_DESC,
+		BULKITEM_LOTNUMBER,
+		ITEM_NETWEIGHT,
+		WO,
+		WO_QTY,
+		WO_STARTDATE,
+		EMPTYTABLE,
+		ITEMSFOUND,
+		NOITEMSFOUND,
+		PAGEOF,
+		RESPONSE,
+		INBSHIPNOTFOUNDMESSAGE,
+		LOADERMESSAGE,
+		DIALOGTITLE,
+		LANGUAGES,
+		LABELS,
+		TRIGGERBUTTONLABEL,
+		CANCELBUTTONLABEL,
+		PRINTINGMESSAGE;
+
+	console.log(userLang);
+	//gestione localizzazione testi
+	if (userLang == 'it_IT') {
+
+		DATEFROMLABEL = 'Data da:';
+		DATETOLABEL = 'Data a:';
+	} else {
+
+		DATEFROMLABEL = 'Date from:';
+		DATETOLABEL = 'Date to:';
+
+	}
+
+	let searchSpan = document.createElement("SPAN");
+	searchSpan.className = "fas fa-search";
+
+	let filterSpan = document.createElement("SPAN");
+	filterSpan.className = "fas fa-filter";
+	var itemsTable = document.getElementById("itemsTableId");
+	var dateFromField = document.getElementById("dateFromId");
+	var dateToField = document.getElementById("dateToId");
+	var netsuiteDateFormat = document.getElementById('dateFormatId').innerHTML;
+
+	if (typeof jQuery !== 'undefined') {
+		console.log('jQuery Loaded');
+	} else {
+		console.log('not loaded yet');
+	}
+
+	resizeCustomPageByZoom();
+
+	function comparer(index) {
+		return function(a, b) {
+			var valA = getCellValue(a, index), valB = getCellValue(b, index);
+			return isNumber(valA) && isNumber(valB) ? valA - valB : valA.localeCompare(valB);
+		}
+	}
+	function getCellValue(row, index){ return $(row).children('td').eq(index).html() };
+	function isNumber(n) {
+		return !isNaN(parseFloat(n)) && isFinite(n);
+	}
+	function get_column_index(element) {
+		var clickedEl = $(element);
+		var myCol = clickedEl.closest("th").index();
+		var myRow = clickedEl.closest("tr").index();
+		var rowspans = $("th[rowspan]");
+		rowspans.each(function () {
+			var rs = $(this);
+			var rsIndex = rs.closest("tr").index();
+			var rsQuantity = parseInt(rs.attr("rowspan"));
+			if (myRow > rsIndex && myRow <= rsIndex + rsQuantity - 1) {
+				myCol++;
+			}
+		});
+		// alert('Row: ' + myRow + ', Column: ' + myCol);
+		return myCol;
+	};
+
+
+	if(inboundShipmentsEnabled){
+		var row = '\n' +
+			'            <tr>\n' +
+			'                <td colspan="2">\n' +
+			'                    <label id="inbShipLId">Inbound Shipments:</label>\n' +
+			'                    <select multiple disabled onchange="inbShipChanged()" style="width:100%" name="inbShipInput" id="inbShipId">\n' +
+			'                    </select>\n' +
+			'                </td>\n' +
+			'            </tr>';
+		$('#filterPopup').append(row);
+	}
+
+	//Select sort
+	$(document).ready(function () {
+		$('table#dataTable th').click(function(){
+			var table = $(this).parents('table').eq(0);
+			var column_index = get_column_index(this);
+			var rows = table.find('tbody tr').toArray().sort(comparer(column_index));
+			this.asc = !this.asc;
+			if (!this.asc){rows = rows.reverse()};
+			for (var i = 0; i < rows.length; i++){table.append(rows[i])};
+		})
+
+		if(inboundShipmentsEnabled) {
+			$('#dataTable').find('tr').each(function () {
+				$(this).find('th').eq(3).after('<th>Inbound Shipment #</th>');
+				$(this).find('th').eq(7).after('<th>Quantity Expected</th>');
+			});
+		}
+		$('#estraiRighe').on('click', null, function(){
+			var selectedInbShips = $("#inbShipId").val();
+			populateTable();
+			var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+			if(typeTxt != 'INBSHIP') {
+				populatePOSelect();
+			}else{
+				populateInbShipSelect();
+			}
+			$("#inbShipId").val(selectedInbShips);
+		});
+
+		$('#billInbShipBtn').on('click', null, function(){
+			var selectedInbShips = $("#inbShipId").val();
+			if(selectedInbShips.length>0) {
+				var continueOrNot = confirm('Are you sure you want to bill all the lines of the inbound shipments: ' + selectedInbShips.join(' - '));
+				if (continueOrNot) {
+					var getOnlyLines = true;
+					var lineRefs = populateTable(getOnlyLines);
+
+					console.log('lineRefs: ' + JSON.stringify(lineRefs));
+
+					nlapiSetFieldValue('custpage_header_hddn_reflines', JSON.stringify(lineRefs));
+					jQuery('#main_form').submit();
+				}
+			}else{
+				alert('Please select Inbound Shipments from the list!')
+            }
+        });
+
+		$('#matchRowsBtn').on('click', null, function(){
+			var poLinesGrpByItem = $("#hddnPoLines").text();
+			if(poLinesGrpByItem != ''){
+				poLinesGrpByItem = JSON.parse(poLinesGrpByItem);
+				var xmlData = nlapiGetFieldValue('custpage_header_hddn_xmldata');
+				if(xmlData != ''){
+					xmlData = JSON.parse(xmlData);
+					var refInserted = false;
+                    for(var i=0; i<xmlData.lines.length; i++){
+                    	var lineNumber = xmlData.lines[i].linenumber;
+                    	var vendorCode = xmlData.lines[i].vendorCode;
+                    	if(typeof xmlData.vendorCodes[vendorCode] != 'undefined'){
+                            var idItem = xmlData.vendorCodes[vendorCode];
+                            var btnsToCreate = poLinesGrpByItem[idItem];
+                            if(btnsToCreate && btnsToCreate.length>0){
+                            	for(var y=0; y<btnsToCreate.length; y++){
+		                            addLineRefBtn(lineNumber, btnsToCreate[y].value, btnsToCreate[y].text);
+		                            refInserted = true;
+                                }
+                            }
+                        }
+                    }
+                    if(refInserted){
+                    	alert('Tutte le righe con vendor code popolato sono state matchate automaticamente!')
+                    }else{
+	                    alert('Nessuna riga è stata matchata automaticamente! Controllare i vendor code.')
+                    }
+                }else{
+					alert('Dati mancanti! Ricaricare la pagina oppure contattare il support se il problema persiste')
+                }
+
+            }else{
+				alert('Estrarre prima le righe delle transazioni selezionate');
+            }
+		});
+
+		$('#dateFromId').on('change', null, function(){
+			var fromDate = $("#dateFromId").val();
+			var toDate = $("#dateToId").val();
+			var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+			if(fromDate && toDate){
+				populatePOSelect();
+				if(inboundShipmentsEnabled) {
+					populateInbShipSelect();
+				}
+				if(typeTxt != 'INBSHIP') {
+					$('#poIRId').prop('disabled', false);
+				}else{
+					$('#inbShipId').prop('disabled', false);
+                }
+			} else {
+				$('#poIRId').prop('disabled', 'disabled');
+				$('#inbShipId').prop('disabled', 'disabled');
+			}
+		});
+
+		$('#dateToId').on('change', null, function(){
+			var fromDate = $("#dateFromId").val();
+			var toDate = $("#dateToId").val();
+			var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+			if(fromDate && toDate){
+				if(typeTxt != 'INBSHIP') {
+					$('#poIRId').prop('disabled', false);
+					populatePOSelect();
+				}else{
+					$('#inbShipId').prop('disabled', false);
+					populateInbShipSelect();
+                }
+			} else {
+				$('#poIRId').prop('disabled', 'disabled');
+				$('#inbShipId').prop('disabled', 'disabled');
+			}
+		});
+		$('#statusId').on('change', null, function(){
+			var fromDate = $("#dateFromId").val();
+			var toDate = $("#dateToId").val();
+			var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+			if(fromDate && toDate){
+				if(typeTxt != 'INBSHIP') {
+					populatePOSelect();
+				}else{
+					populateInbShipSelect();
+                }
+			}
+		});
+
+		window.localStorage.setItem("payloadXmlLinesEvb", "");
+		window.localStorage.setItem("netsuiteEvbLinekey", "");
+		window.localStorage.setItem("hiddenNetsuiteEvbLinekey", "");
+		window.localStorage.setItem("allTranId", "");
+		window.localStorage.setItem("allLinesGrpByTrxId", "");
+		//Handler IMPORTANTE che va a copiare la width della componente Netsuite che cambia valore al Zoom In e Zoom Out
+		$(window).resize(function () {
+			resizeCustomPageByZoom()
+		});
+		var today = moment(new Date()).format("DD/MM/YYYY");
+		dateFromField.value = today;
+		dateToField.value = today;
+		//Abilita tooltip di bootstrap
+		$(function () {
+			$('[data-toggle="tooltip"]').tooltip()
+		})
+	});
+
+	$(function () {
+		$("#tBodyOpenTransactionLines tr").click(function () {
+			$("#tBodyOpenTransactionLines tr").removeClass('selectedRow');
+			$(this).addClass('selectedRow');
+		});
+	});
+
+	function onPinFiltersDiv(event) {
+		if (document.getElementById("filtersLabelsDiv").style.position == "absolute" || document.getElementById("filtersLabelsDiv").style.position == "") {
+			document.getElementById("filtersLabelsDiv").style.position = "fixed";
+		} else {
+			document.getElementById("filtersLabelsDiv").style.position = "absolute";
+		}
+	}
+
+	function populateSelect(sSelector, aOptions, sType) {
+
+		var $select = $(sSelector);
+
+		//Pulisco le opzioni della select
+		$select
+			.find('option')
+			.remove()
+
+		if (sType == "Langs") {
+
+			$.each(aOptions, function () {
+
+				if (userLang == 'it_IT') {
+
+					$select.append($("<option />").val(this.Code).text(this.Italiano));
+				} else {
+					$select.append($("<option />").val(this.Code).text(this.English));
+				}
+			});
+		} else if (sType == "Labels") {
+			$.each(aOptions, function () {
+				$select.append($("<option />").val(this).text(this));
+			});
+
+		} else {
+			$.each(aOptions, function () {
+				if (sSelector != "select.sorter_items_table" || (sSelector == "select.sorter_items_table" && this
+					.key != 'selected'))
+					$select.append($("<option />").val(this.key).text(this.text));
+			});
+		}
+	}
+
+	function _retrieveQparam(name) {
+		var results = new RegExp('[\?&]' + name + '=([^&#]*)')
+			.exec(window.location.search);
+
+		return (results !== null) ? results[1] || 0 : false;
+	}
+
+	function resizeCustomPageByZoom() {
+		let widthToCopy = document.getElementById("main_form").offsetWidth - 20;
+		$("#customPageDivId").width(widthToCopy);
+	}
+
+	function myFunctionCopy(i, j) {
+		window.localStorage.setItem("allTranId", '');
+		window.localStorage.setItem("allLinesGrpByTrxId", '');
+		window.localStorage.setItem("netsuiteEvbLinekey", i);
+		window.localStorage.setItem("hiddenNetsuiteEvbLinekey", j);
+	}
+	function myFunctionCopyAll(tranId, linesGrpByTrxId) {
+		window.localStorage.setItem("netsuiteEvbLinekey", '');
+		window.localStorage.setItem("hiddenNetsuiteEvbLinekey", '');
+		window.localStorage.setItem("allTranId", tranId);
+		window.localStorage.setItem("allLinesGrpByTrxId", linesGrpByTrxId);
+	}
+	function changeCss(className, classValue) {
+		// we need invisible container to store additional css definitions
+		var cssMainContainer = $('#css-modifier-container');
+		if (cssMainContainer.length == 0) {
+			var cssMainContainer = $('<div id="css-modifier-container"></div>');
+			cssMainContainer.hide();
+			cssMainContainer.appendTo($('body'));
+		}
+
+		// and we need one div for each class
+		classContainer = cssMainContainer.find('div[data-class="' + className + '"]');
+		if (classContainer.length == 0) {
+			classContainer = $('<div data-class="' + className + '"></div>');
+			classContainer.appendTo(cssMainContainer);
+		}
+
+		// append additional style
+		classContainer.html('<style>' + className + ' {' + classValue + '}</style>');
+	}
+
+	function removedReference(y, hiddenNetsuiteEvbLinekey, isAllBtn){
+		var lineId = "#line_"+y;
+		var buttons = $(lineId).find("button");
+		isAllBtn = isAllBtn == 'true';
+		var x = parseInt(y.toString()) + 1;
+		var hdnLineKey = '';
+
+		if(buttons.length == 1 && !isAllBtn){
+			var keySplitted = hiddenNetsuiteEvbLinekey.split('_');
+			var quantity = keySplitted[4];
+			var amount = keySplitted[5] || 0;
+			hdnLineKey = keySplitted[3];
+			var currentLineQty = $("#qty_"+y).text();
+			if(currentLineQty){
+				currentLineQty = parseInt(currentLineQty, 10);
+			}
+			currentLineQty -= parseInt(quantity, 10);
+			if(currentLineQty<0){
+				currentLineQty = 0;
+			}
+			$("#qty_"+y).text(currentLineQty.toString());
+
+			var currentLineAmt = $("#amt_"+y).text();
+			if(currentLineAmt){
+				currentLineAmt = parseFloat(currentLineAmt);
+            }
+			currentLineAmt -= parseFloat(amount);
+			if(currentLineAmt<0){
+				currentLineAmt = 0;
+			}
+			$("#amt_"+y).text(currentLineAmt.toString());
+
+			var currentLineItemId = nlapiGetCurrentLineItemValue('custpage_il_evb_items', 'custpage_sublist_column_item');
+			if(currentLineItemId != '') {
+				nlapiSelectLineItem('custpage_il_evb_items', x.toString());
+				nlapiSetCurrentLineItemValue('custpage_il_evb_items', 'custpage_sublist_column_item', '', false, false);
+				nlapiCommitLineItem('custpage_il_evb_items');
+			}
+			$(buttons[0]).remove();
+			var className = '.table-class-linerow-'+hdnLineKey;
+			changeCss(className, "");
+			//$('#'+rowId).removeAttr('style');
+		}else{
+			if(isAllBtn){
+				var thatValue = $('#btnDeleteAll_' + y).val();
+				var allBtnValues = JSON.parse(thatValue);
+				var kValues = allBtnValues.values;
+				var qty = 0;
+				var amt = 0;
+				for(var i=0; i<kValues.length; i++){
+					var val = kValues[i].split('_');
+					var qtyV = val[4];
+					var amtV = val[5] || 0;
+					qty +=  parseInt(qtyV, 10);
+					amt +=  parseFloat(amtV);
+				}
+				var currentLineQty = $('#qty_' + y).text();
+				if(currentLineQty){
+					currentLineQty = parseInt(currentLineQty, 10);
+				}
+				currentLineQty -= qty;
+				currentLineQty = currentLineQty<0?0:currentLineQty;
+				$('#qty_' + y).text(currentLineQty.toString());
+
+				var currentLineAmt = $('#amt_' + y).text();
+				if(currentLineAmt){
+					currentLineAmt = parseFloat(currentLineAmt);
+				}
+				currentLineAmt -= amt;
+				currentLineAmt = currentLineAmt<0?0:currentLineAmt;
+				$('#amt_' + y).text(currentLineAmt.toString());
+
+				var className = '.table-class-porow-'+hiddenNetsuiteEvbLinekey;
+				changeCss(className, "");
+			}else{
+				var keySplitted = hiddenNetsuiteEvbLinekey.split('_');
+				var quantity = keySplitted[4];
+				var amount = keySplitted[5] || 0;
+				hdnLineKey = keySplitted[3];
+				var currentLineQty = $("#qty_"+y).text();
+				if(currentLineQty){
+					currentLineQty = parseInt(currentLineQty, 10);
+				}
+				currentLineQty -= parseInt(quantity, 10);
+				if(currentLineQty<0){
+					currentLineQty = 0;
+				}
+				$("#qty_"+y).text(currentLineQty.toString());
+
+				var currentLineAmt = $("#amt_"+y).text();
+				if(currentLineAmt){
+					currentLineAmt = parseFloat(currentLineAmt);
+				}
+				currentLineAmt -= parseFloat(amount);
+				if(currentLineAmt<0){
+					currentLineAmt = 0;
+				}
+				$("#amt_"+y).text(currentLineAmt.toString());
+			}
+			for(var i=0; i<buttons.length; i++){
+				if($(buttons[i]).val() == hiddenNetsuiteEvbLinekey || $(buttons[i]).text() == hiddenNetsuiteEvbLinekey){
+					$(buttons[i]).remove();
+				}
+			}
+
+			var className = '.table-class-linerow-'+hdnLineKey;
+			changeCss(className, "");
+			//$('#'+rowId).removeAttr('style');
+		}
+	}
+	function addLineRefBtn(j, value, text) {
+		var netsuiteEvbLinekey = window.localStorage.getItem("netsuiteEvbLinekey");
+		var hiddenNetsuiteEvbLinekey = window.localStorage.getItem("hiddenNetsuiteEvbLinekey");
+
+		var allTranId = window.localStorage.getItem("allTranId");
+		var allLinesGrpByTrxId = window.localStorage.getItem("allLinesGrpByTrxId");
+		if(value && text){
+			netsuiteEvbLinekey = text;
+			hiddenNetsuiteEvbLinekey = value;
+        }
+
+		if(netsuiteEvbLinekey != '' && hiddenNetsuiteEvbLinekey != '') {
+			var keySplit = netsuiteEvbLinekey.split('_');
+			var lineId = "#line_" + j;
+			var buttons = $(lineId).find("button");
+			var ids = [];
+			for (var i = 0; i < buttons.length; i++) {
+				var btnText = $(buttons[i]).text();
+				ids.push(btnText);
+			}
+			var r = $('<button type="button" value="' + hiddenNetsuiteEvbLinekey + '" class="btn btn-primary btn-sm refKeyBtn" onclick="removedReference(\'' + j + '\', \'' + hiddenNetsuiteEvbLinekey+ '\', \'false\')">' + netsuiteEvbLinekey + '</button>');
+			var keyEl = hiddenNetsuiteEvbLinekey.split('_');
+			var itemId = keyEl[2];
+			var quantity = keyEl[4];
+			var amount = keyEl[5] || 0;
+			var hdnLineKey = keyEl[3];
+			nlapiSelectLineItem('custpage_il_evb_items', (j + 1));
+			var currentLineItemId = nlapiGetCurrentLineItemValue('custpage_il_evb_items', 'custpage_sublist_column_item');
+			if (ids.length > 0 && ids.indexOf(netsuiteEvbLinekey) == -1 && ids.indexOf(keySplit[0]) == -1) {
+				if(currentLineItemId != '') {
+					nlapiSetCurrentLineItemValue('custpage_il_evb_items', 'custpage_sublist_column_item', '', false, false);
+					nlapiCommitLineItem('custpage_il_evb_items');
+				}
+				if (ids.indexOf(netsuiteEvbLinekey) == -1) {
+					$(lineId).append(r);
+					var className = '.table-class-linerow-'+hdnLineKey;
+					changeCss(className, "background-color: #aed581 !important;");
+					//$('#'+rowId).css("background-color", "#aed581");
+				}
+				var currentLineQty = $('#qty_' + j).text();
+				if(currentLineQty){
+					currentLineQty = parseInt(currentLineQty, 10);
+				}
+				currentLineQty += parseInt(quantity, 10);
+				$('#qty_' + j).text(currentLineQty.toString());
+
+				var currentLineAmt = $('#amt_' + j).text();
+				if(currentLineAmt){
+					currentLineAmt = parseFloat(currentLineAmt);
+				}
+				currentLineAmt += parseFloat(amount);
+				$('#amt_' + j).text(currentLineAmt.toString());
+			} else if(ids.length == 0) {
+				$(lineId).append(r);
+				var className = '.table-class-linerow-'+hdnLineKey;
+				changeCss(className, "background-color: #aed581 !important;");
+
+				//$('#'+rowId).css("background-color", "#aed581");
+				nlapiSetCurrentLineItemValue('custpage_il_evb_items', 'custpage_sublist_column_item', itemId, false, false);
+				nlapiCommitLineItem('custpage_il_evb_items');
+				var currentLineQty = $('#qty_' + j).text();
+				if(currentLineQty){
+					currentLineQty = parseInt(currentLineQty, 10);
+				}
+				currentLineQty += parseInt(quantity, 10);
+				$('#qty_' + j).text(currentLineQty.toString());
+
+				var currentLineAmt = $('#amt_' + j).text();
+				if(currentLineAmt){
+					currentLineAmt = parseFloat(currentLineAmt);
+				}
+				currentLineAmt += parseFloat(amount);
+				$('#amt_' + j).text(currentLineAmt.toString());
+			}
+		}else if(allTranId != '' && allLinesGrpByTrxId != ''){
+			var lineId = "#line_" + j;
+			var buttons = $(lineId).find("button");
+			var transIds = [];
+			for (var i = 0; i < buttons.length; i++) {
+				var btnText = $(buttons[i]).text().split('_')[0];
+				transIds.push(btnText);
+			}
+			if(transIds.indexOf(allTranId) == -1){
+				allLinesGrpByTrxId = JSON.parse(allLinesGrpByTrxId);
+				var kValues = allLinesGrpByTrxId.values;
+				var qty = 0;
+				var amt = 0;
+				for(var i=0; i<kValues.length; i++){
+					var val = kValues[i].split('_');
+					var qtyV = val[4];
+					var amtV = val[5] || 0;
+					qty +=  parseInt(qtyV, 10);
+					amt +=  parseInt(amtV, 10);
+                }
+				var currentLineQty = $('#qty_' + j).text();
+				if(currentLineQty){
+					currentLineQty = parseInt(currentLineQty, 10);
+				}
+				currentLineQty += qty;
+				$('#qty_' + j).text(currentLineQty.toString());
+
+				var currentLineAmt = $('#amt_' + j).text();
+				if(currentLineAmt){
+					currentLineAmt = parseFloat(currentLineAmt);
+				}
+				currentLineAmt += amt;
+				$('#amt_' + j).text(currentLineAmt.toString());
+				var r = $("<button type='button' id='btnDeleteAll_"+j+"' style='background-color: forestgreen;' value='" + JSON.stringify(allLinesGrpByTrxId) + "' class='btn btn-primary btn-sm refKeyBtn' onclick='removedReference(" + j + ", \"" + allTranId + "\", \""+ true +"\")'>" + allTranId + "</button>");
+				//var r = $("<button type='button' style='background-color: forestgreen;' value='" + allLinesGrpByTrxId + "' class='btn btn-primary btn-sm refKeyBtn' onclick='removedReference('\" + j + \"', \"' + allTranId + '\", \"true\")">' + allTranId + "</button>");
+				$(lineId).append(r);
+				var className = '.table-class-porow-'+allTranId;
+				changeCss(className, "background-color: #aed581 !important;");
+			}
+		}
+	}
+
+	function populatePOSelect(){
+		var vendorId = nlapiGetFieldValue('custpage_header_vendor');
+		var status = $('#statusId').val();
+		var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+		var type = 'PurchOrd';
+		if(typeTxt == 'PO'){
+			type = 'PurchOrd';
+		}else if(typeTxt == 'IR'){
+			type = 'ItemRcpt';
+		}else{
+			type = '';
+        }
+
+		var dataDa = $('#dateFromId').val();
+		var dataTo = $('#dateToId').val();
+
+		if(dataDa && dataTo && type != ''){
+			dataDa = moment(dataDa).format("DD/MM/YYYY");
+			dataTo = moment(dataTo).format("DD/MM/YYYY");
+			var filterObj = {};
+			filterObj.action = 'getPoIrs';
+			if(status) {
+				//filters.push(new nlobjSearchFilter('status', null, 'is', status));
+				filterObj.status = status;
+			}
+			filterObj.type = type;
+			filterObj.dateFrom = dataDa;
+			filterObj.dateTo = dataTo;
+			filterObj.vendor = vendorId;
+			var sUrlTriggerSchedulated = nlapiResolveURL('SUITELET', 'customscript_il_evb_suiteltes_req', 'customdeploy_il_evb_suiteltes_req') + '&filters=' + JSON.stringify(filterObj);
+			var headers = {
+				"User-Agent-x": "SuiteScript-Call",
+				"Content-Type": "application/json; utf-8",
+				"Accept": "application/json"
+			};
+			var response = nlapiRequestURL(sUrlTriggerSchedulated, null, headers);
+
+			var body = response.body;
+			body = JSON.parse(body||'{}');
+
+			if(body.poIrList.length>=0) {
+				$('#poIRId').empty();
+				$('#poIRId').append('<option value=""></option>');
+			}
+			for(var i=0; i<body.poIrList.length; i++){
+				var line = body.poIrList[i];
+				var option = '<option value="'+line.txId+'">'+line.tranid+'</option>';
+
+				$('#poIRId').append(option);
+			}
+
+		}
+
+	}
+	function populateInbShipSelect(){
+		var vendorId = nlapiGetFieldValue('custpage_header_vendor');
+		var dataDa = $('#dateFromId').val();
+		var dataTo = $('#dateToId').val();
+		var status = $('#statusId').val();
+
+		if(dataDa && dataTo){
+			dataDa = moment(dataDa).format("DD/MM/YYYY");
+			dataTo = moment(dataTo).format("DD/MM/YYYY");
+			var filterObj = {};
+			filterObj.action = 'getInbShip';
+			filterObj.dateFrom = dataDa;
+			filterObj.dateTo = dataTo;
+			filterObj.vendor = vendorId;
+			filterObj.status = status;
+			var sUrlTriggerSchedulated = nlapiResolveURL('SUITELET', 'customscript_il_evb_suiteltes_req', 'customdeploy_il_evb_suiteltes_req') + '&filters=' + JSON.stringify(filterObj);
+			var headers = {
+				"User-Agent-x": "SuiteScript-Call",
+				"Content-Type": "application/json; utf-8",
+				"Accept": "application/json"
+			};
+			var response = nlapiRequestURL(sUrlTriggerSchedulated, null, headers);
+
+			var body = response.body;
+			body = JSON.parse(body||'{}');
+
+			if(body.inbShipList.length>=0) {
+				$('#inbShipId').empty();
+			}
+			for(var i=0; i<body.inbShipList.length; i++){
+				var line = body.inbShipList[i];
+				var option = '<option value="'+line.txId+'">'+line.tranid+'</option>';
+
+				$('#inbShipId').append(option);
+			}
+		}
+	}
+
+	function inbShipChanged(){
+		var poIrSelectValue = $('#poIRId').val();
+		if(poIrSelectValue != ''){
+			$('#poIRId').val = '';
+		}
+		var inbShipSelectValue = $('#inbShipId').val();
+		if(inbShipSelectValue.length>0){
+			$('#billInbShipBtn').prop('disabled', false);
+			$('#matchRowsBtn').prop('disabled', false);
+        }else{
+			$('#billInbShipBtn').prop('disabled', 'disabled');
+			$('#matchRowsBtn').prop('disabled', 'disabled');
+        }
+	}
+	function poIrChanged(){
+		var poIrSelectValue = $('#inbShipId').val();
+		if(poIrSelectValue.length>0){
+			$('#inbShipId').val("");
+		}
+
+		var poIrValue = $('#poIRId').val();
+		if(poIrValue != ''){
+			$('#matchRowsBtn').prop('disabled', false);
+        }else{
+			$('#matchRowsBtn').prop('disabled', 'disabled');
+        }
+	}
+
+	function populateTable(getOnlyLines) {
+		if(typeof getOnlyLines == 'undefined'){
+			getOnlyLines = false;
+        }
+		var dataDa = $('#dateFromId').val();
+		var dataTo = $('#dateToId').val();
+
+		var status = $('#statusId').val();
+		var poIrId = $('#poIRId').val();
+		var inbShipId = $('#inbShipId').val();
+
+		var vendorId = nlapiGetFieldValue('custpage_header_vendor');
+		var typeTxt = nlapiGetFieldValue('custpage_fattura_per');
+		var type = 'PurchOrd';
+		if(typeTxt == 'PO'){
+			type = 'PurchOrd';
+		}
+		if(typeTxt == 'IR'){
+			type = 'ItemRcpt';
+		}
+		if(typeTxt == 'INBSHIP'){
+			type = 'inboundshipment'
+		}
+		var filterObj = {};
+		filterObj.type = type;
+		filterObj.vendor = vendorId;
+		if(dataDa && dataTo){
+			filterObj.action = 'getPoLines';
+			if(type == 'inboundshipment'){
+				filterObj.action = 'getInbShipLines';
+			}
+			var dataDa = moment(dataDa).format("DD/MM/YYYY");
+			var dataTo = moment(dataTo).format("DD/MM/YYYY");
+			filterObj.dataDa = dataDa;
+			filterObj.dataTo = dataTo;
+			if(status) {
+				filterObj.status = status;
+			}
+			if(poIrId){
+				filterObj.poIrId = poIrId;
+			}
+			if(inbShipId){
+				filterObj.inbShipId = inbShipId;
+				console.log('filterObj.inbShipId: ' + JSON.stringify(filterObj.inbShipId));
+			}else{
+				if(getOnlyLines) {
+					alert('Please select an Inbound Shipment to bill!');
+					return false;
+				}
+            }
+		}else{
+			alert('Popolare i campi per filtrare i risultati');
+			return;
+		}
+
+		log.debug('filterObj', 'filterObj: ' + JSON.stringify(filterObj));
+
+		console.log('filterObj: ' + JSON.stringify(filterObj));
+		//var sUrlTriggerSchedulated = nlapiResolveURL('SUITELET', 'customscript_il_evb_suiteltes_req', 'customdeploy_il_evb_suiteltes_req') + filters;
+		var sUrlTriggerSchedulated = nlapiResolveURL('SUITELET', 'customscript_il_evb_suiteltes_req', 'customdeploy_il_evb_suiteltes_req') + '&filters=' + JSON.stringify(filterObj);
+		var headers = {
+			"User-Agent-x": "SuiteScript-Call",
+			"Content-Type": "application/json; utf-8",
+			"Accept": "application/json"
+		};
+		var response = nlapiRequestURL(sUrlTriggerSchedulated, null, headers);
+		var payloadXmlLinesEvb = [];
+		if (response.code == 200) {
+			try {
+				payloadXmlLinesEvb = JSON.parse(response.body);
+			} catch (exception) {
+
+			}
+		} else {
+			alert('ERROR: ' + response.code.toString()+", "+response.error.toString());
+		}
+		var table = document.getElementById("tBodyOpenTransactionLines");
+		if(getOnlyLines == false) {
+			while (table.rows.length > 0) {
+				table.deleteRow(0);
+			}
+		}
+		console.log('payloadXmlLinesEvb.transactionList: ' + payloadXmlLinesEvb.transactionList.length);
+		if(payloadXmlLinesEvb.transactionList && payloadXmlLinesEvb.transactionList.length>0) {
+			if(getOnlyLines == true){
+				var linesGrpByInbShipId = [];
+				linesGrpByInbShipId = payloadXmlLinesEvb.transactionList;
+				return linesGrpByInbShipId;
+			}
+			var linesGrpByTrxId = {};
+			for(var i=0; i<payloadXmlLinesEvb.transactionList.length; i++){
+				var line = payloadXmlLinesEvb.transactionList[i];
+				if(typeof linesGrpByTrxId[line.txId] == 'undefined'){
+					linesGrpByTrxId[line.txId] = {};
+					// linesGrpByTrxId[line.txId].lineIds = [];
+					// linesGrpByTrxId[line.txId].lineKeys = [];
+					linesGrpByTrxId[line.txId].values = [];
+					linesGrpByTrxId[line.txId].texts = [];
+				}
+				var value = line['txId'] + '_' + line['lineId'] + '_' + line['itemId'] + '_' + line['linekey'] + '_';
+				if(typeof line['qtyExpected'] != 'undefined'){
+					value += line['qtyExpected'] + '_';
+                }else{
+					value += line['quantity'] + '_';
+                }
+                value += line['amount'];
+				var text = line['tranid'] + '_' + line['lineId'];
+				line.value = value;
+				line.text = text;
+				linesGrpByTrxId[line.txId].values.push(value);
+				linesGrpByTrxId[line.txId].texts.push(text);
+				// linesGrpByTrxId[line.txId].lineIds.push(line.lineId);
+				// linesGrpByTrxId[line.txId].lineKeys.push(line.linekey);
+			}
+
+			var poLinesGrpByItemId = {};
+
+			for(var i=0; i<payloadXmlLinesEvb.transactionList.length; i++){
+				var element = payloadXmlLinesEvb.transactionList[i];
+				var row = table.insertRow();
+				row.id = "table-row-" + i;
+				row.className = "table-class-porow-" + element['tranid'];
+				row.className = "table-class-linerow-" + element['linekey'];
+
+				if(typeof poLinesGrpByItemId[element.itemId] == 'undefined'){
+					poLinesGrpByItemId[element.itemId] = [];
+                }
+				poLinesGrpByItemId[element.itemId].push({value: element.value, text: element.text});
+
+				var cell = row.insertCell();
+				var copyBtn = document.createElement('a');
+				copyBtn.innerText = 'Copy';
+				var hddn_copyKey = element.value;
+				var copyKey = element.text;
+				copyBtn.setAttribute('onclick', 'myFunctionCopy("' + copyKey + '", "' + hddn_copyKey + '")');
+				copyBtn.setAttribute('class', 'btn btn-info copyBtn');
+				cell.appendChild(copyBtn);
+
+				var cell = row.insertCell();
+				var copyAllBtn = document.createElement('a');
+				copyAllBtn.innerText = 'Copy all';
+				var currentLinesGrpByTrxId = linesGrpByTrxId[element['txId']];
+				var tranid = element['tranid'];
+				copyAllBtn.setAttribute('onclick', 'myFunctionCopyAll("' + tranid + '", \'' + JSON.stringify(currentLinesGrpByTrxId) + '\')');
+				copyAllBtn.setAttribute('class', 'btn btn-info copyBtn');
+				cell.appendChild(copyAllBtn);
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['lineId'];
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['tranid'];
+
+				if(inboundShipmentsEnabled){
+					var cell = row.insertCell();
+					cell.innerHTML = element['inbShipId']||'';
+                }
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['item'];
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['memo'];
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['quantity'];
+
+				if(inboundShipmentsEnabled){
+					var cell = row.insertCell();
+					cell.innerHTML = element['qtyExpected']||'';
+				}
+
+				var cell = row.insertCell();
+				cell.innerHTML = element['amount'];
+			}
+
+		}else{
+			alert('No results were found!');
+			console.error('No results: ' + JSON.stringify(response));
+		}
+
+		$('#hddnPoLines').text(JSON.stringify(poLinesGrpByItemId));
+		$('#inbShipId').val(inbShipId);
+	}
+
+</script>
+
+</html>

@@ -1,0 +1,464 @@
+{
+  "VatRegister": {
+    "form.buttonSave": {
+      "en_US": "Save official version",
+      "it_IT": "Salva versione ufficiale"
+    },
+    "form.buttonUnofficialSave": {
+      "en_US": "Save draft version",
+      "it_IT": "Salva versione di prova"
+    },
+    "form.buttonMerge": {
+      "en_US": "Show VAT Register",
+      "it_IT": "Visualizza Registro IVA"
+    },
+    "form.buttonLoadDefinitive": {
+      "en_US": "Load VAT Register PDF version",
+      "it_IT": "Carica Registro IVA versione PDF"
+    }
+  },
+  "GeneralLedger": {
+    "form.buttonSave": {
+      "en_US": "Save official version",
+      "it_IT": "Salva versione ufficiale"
+    },
+    "form.buttonUnofficialSave": {
+      "en_US": "Save draft version",
+      "it_IT": "Salva versione di prova"
+    },
+    "form.buttonMerge": {
+      "en_US": "Show General Ledger",
+      "it_IT": "Visualizza Libro Giornale"
+    },
+    "form.buttonLoadDefinitive": {
+      "en_US": "Load definitive General Ledger",
+      "it_IT": "Carica Libro Giornale definitivo"
+    }
+  },
+  "Commons": {
+    "form.UICulturesHandler.change_language": {
+      "en_US": "Change Language",
+      "it_IT": "Cambia Lingua"
+    },   
+    "form.ClientFormHandlerClass.buttonSave": {
+      "en_US": "Save",
+      "it_IT": "Salva"
+    },   
+    "form.ClientFormHandlerClass.buttonUnofficialSave": {
+      "en_US": "Save draft version",
+      "it_IT": "Salva versione di prova"
+    }, 
+    "form.ClientFormHandlerClass.buttonMerge": {
+      "en_US": "Show",
+      "it_IT": "Visualizza"
+    },
+    "form.InitialValues.Year.SelectYear": {
+      "en_US": "Select a year",
+      "it_IT": "Seleziona un anno"
+    },
+    "form.VatRegisterClass.Labels.FromPeriod": {
+      "en_US": "From Period: ",
+      "it_IT": "Dal periodo: "
+    },
+    "form.VatRegisterClass.Labels.ToPeriod": {
+      "en_US": "To Period: ",
+      "it_IT": "Al periodo: "
+    },
+    "form.InitialValues.Year.SubsidiaryNotEnabled": {
+      "en_US": "Subsidiary is not permitted to use IAL",
+      "it_IT": "La Filiale non è abilitata ad utilizzare lo IAL"
+    },    
+    "form.InitialValues.Year.SelectSubsidiaryFirst": {
+      "en_US": "Select a subsidiary first",
+      "it_IT": "Selezionare prima una Filiale"
+    },    
+    "form.InitialValues.Months.SelectYear": {
+      "en_US": "Select a year first",
+      "it_IT": "Selezionare prima un anno"
+    },    
+    "form.InitialValues.Year.SelectStartMonth": {
+      "en_US": "Select start period",
+      "it_IT": "Selezionare il periodo iniziale"
+    },    
+    "form.InitialValues.Year.SelectEndMonth": {
+      "en_US": "Select end period",
+      "it_IT": "Selezionare il periodo finale"
+    },    
+    "form.InitialValues.Year.Yearly": {
+      "en_US": "Full Year",
+      "it_IT": "Annuale"
+    },    
+    "form.InitialValues.Months.SelectStartMonthFirst": {
+      "en_US": "Select start month first",
+      "it_IT": "Selezionare prima il mese iniziale"
+    },
+    "form.InitialValues.Year.anErrorOccurred": {
+      "en_US": "An error occurred (missing subsidiary). Please, contact support",
+      "it_IT": "Si è verificato un errore (Filiale mancante). Per favore, contattare il supporto"
+    },
+    "form.InitialValues.Subsidiary.SelectSubsidiary": {
+      "en_US": "Select a subsidiary",
+      "it_IT": "Selezionare una Filiale"
+    },
+    "blockUI.DomHandlerClass.inserting_page": {
+      "en_US": "Inserting page",
+      "it_IT": "Sto inserendo la pagina"
+    },
+    "blockUI.DomHandlerClass.into_register_browser": {
+      "en_US": "into register browser",
+      "it_IT": "nel browser del registro"
+    },
+    "blockUI.DomHandlerClass.rendering_page": {
+      "en_US": "Rendering page",
+      "it_IT": "Sto renderizzando la pagina"
+    },
+    "blockUI.DomHandlerClass.rendering_paginator_pages_from": {
+      "en_US": "Rendering pager pages from",
+      "it_IT": "Sto renderizzando le pagine del paginatore da"
+    },
+    "blockUI.DomHandlerClass.to": {
+      "en_US": "to",
+      "it_IT": "a"
+    },
+    "blockUI.DomHandlerClass.server": {
+      "en_US": "Server ",
+      "it_IT": "Il server"
+    },    
+    "blockUI.DomHandlerClass.generic_loading": {
+      "en_US": "Loading...",
+      "it_IT": "Caricamento..."
+    },    
+    "blockUI.MoreClasses.loading_filters_values": {
+      "en_US": "Loading filter values...",
+      "it_IT": "Sto caricando i valori dei filtri..."
+    },    
+    "blockUI.MoreClasses.loading_vatRegister_periods_infos": {
+      "en_US": "Loading information for register periods...",
+      "it_IT": "Sto caricando le informazioni dei periodi registro..."
+    },
+    "blockUI.MoreClasses.saving_register": {
+      "en_US": "Saving register",
+      "it_IT": "Salvataggio registro in corso"
+    },
+    "blockUI.ProcessingSubsidiaryClass.loading_subsidiary_informations": {
+      "en_US": "Loading subsidiary information..",
+      "it_IT": "Sto caricando le informazioni per questa Filiale"
+    },
+    "blockUI.TemplatesHandlerClass.creating_page": {
+      "en_US": "Loading page",
+      "it_IT": "Sto caricando la pagina"
+    },
+    "blockUI.TemplatesHandlerClass.loading_page_template": {
+      "en_US": "Loading register page template",
+      "it_IT": "Sto caricando il modello del registro"
+    },
+    "blockUI.TemplatesHandlerClass.loading_paginator_template": {
+      "en_US": "Loading template",
+      "it_IT": "Sto caricando il modello del paginatore"
+    },
+    "blockUI.RecordsHandlerClass.Loading_PDF": {
+      "en_US": "Loading Register PDF Official Versione",
+      "it_IT": "Sto caricando i PDF della versione ufficiale del registro"
+    },
+    "blockUI.RecordsHandlerClass.saving_register_container": {
+      "en_US": "Saving register",
+      "it_IT": "Salvataggio registro in corso"
+    },
+    "blockUI.RecordsHandlerClass.save_of_page": {
+      "en_US": "Saving pages",
+      "it_IT": "Salvataggio delle pagine"
+    },
+    "blockUI.RecordsHandlerClass.done_saved": {
+      "en_US": "done. Saved",
+      "it_IT": "concluso. Pagine salvate"
+    },
+    "blockUI.RecordsHandlerClass.of": {
+      "en_US": "of",
+      "it_IT": "di"
+    },
+    "blockUI.RecordsHandlerClass.total": {
+      "en_US": "total",
+      "it_IT": "totali"
+    },
+    "blockUI.RecordsHandlerClass.going_to_save": {
+      "en_US": "Going to save",
+      "it_IT": "Sto per salvare"
+    },
+    "blockUI.ServerStatusHandlerClass.waiting": {
+      "en_US": "Server is waiting to start creating register pages. <BR />NOTICE: do not close this page otherwise the work currently in progress will be lost",
+      "it_IT": "Il server e' in attesa di iniziare la creazione delle pagine del registro. <BR /> ATTENZIONE: non chiudere questa pagina altrimenti il lavoro attualmente in corso andra' perso"
+    },
+    "blockUI.ServerStatusHandlerClass.running": {
+      "en_US": "Server is extracting transactions and creating register pages, this may take several minutes <BR /> NOTICE: do not close this page otherwise the work currently in progress will be lost",
+      "it_IT": "Il server sta estraendo le transazioni e creando le pagine del registro, questa operazione potrebbe durare molti minuti <BR /> ATTENZIONE: non chiudere questa pagina altrimenti il lavoro attualmente in corso andra' perso"
+    },
+    "blockUI.ServerStatusHandlerClass.done": {
+      "en_US": "Server finished register creation, downloading data...",
+      "it_IT": "Il server ha finito di creare il registro, scaricamento dei dati in corso..."
+    },
+    "blockUI.ServerStatusHandlerClass.error": {
+      "en_US": "an error occurred during register creation",
+      "it_IT": "errore durante la creazione del registro"
+    },
+		"blockUI.ServerStatusHandlerClass.creationDone": {
+      "en_US": "Creation of definitive register PDF files completed",
+      "it_IT": "Creazione dei file PDF del registro IVA definitivo terminata"
+    },
+    "CLU_IL_VATREGSTATUS__CREATING": {
+      "en_US": "saving register pages",
+      "it_IT": "salvataggio delle pagine del registro IVA"
+    },
+    "CLU_IL_VATREGSTATUS__ON_HOLD": {
+      "en_US": "awaiting scheduled creation of register PDF files",
+      "it_IT": "in attesa della creazione schedulata dei file PDF del registro"
+    },
+    "CLU_IL_VATREGSTATUS__PRINTING": {
+      "en_US": "creating register PDF files",
+      "it_IT": "salvataggio dei file PDF del registro"
+    },
+    "CLU_IL_VATREGSTATUS__PRINTED_ERROR": {
+      "en_US": "encountered problems during creation of PDF files",
+      "it_IT": "ho riscontrato problemi durante la creazione dei file PDF"
+    },
+    "blockUI.RecordsHandlerClass.pages": {
+      "en_US": "pages",
+      "it_IT": "pagine"
+    },
+    "messageBoards.ReportPagesHandlerClass.VendorAndCustomerEachNotValued": {
+      "en_US": "Vendor name and Customer name have not been recognized",
+      "it_IT": "Sia il nome del Fornitore che il nome del Cliente non sono valorizzati"
+    },
+    "messageBoards.ReportPagesHandlerClass.ReloadTransactions": {
+      "en_US": "RELOAD TRANSACTIONS",
+      "it_IT": "RICARICA TRANSAZIONI"
+    },    
+		"messageBoards.ReportPagesHandlerClass.TranTypeIsNotSaleOrPurchaseType": {
+      "en_US": "Transaction is not a sale or purchase",
+      "it_IT": "Il tipo di transazione non è di tipo acquisto o vendita"
+    },
+		"messageBoards.ReportPagesHandlerClass.TaxCodeNotRecognized": {
+      "en_US": "Tax code does not indicate whether national, intra-eu or extra-eu",
+      "it_IT": "Il codice IVA non è configurato come tipo nazionale, intra-ue o extra-ue."
+    },
+		"messageBoards.ReportPagesHandlerClass.TaxCodeWithUndedectibleVatInSells": {
+      "en_US": "Tax code has non-deductible VAT but is in the sales register",
+      "it_IT": "Il codice IVA è configurato come IVA indetraibile ma è nella sezione vendite."
+    },
+		"messageBoards.ReportPagesHandlerClass.TaxCodeNonVatMossInVatMossSells": {
+      "en_US": "Tax code has non Vat-Moss but is in the Vat-Moss register",
+      "it_IT": "Il codice IVA non è di tipo Vat-Moss ma è nella sezione vendite Vat-Moss."
+    },
+    "messageBoards.ReportPagesHandlerClass.VendorAndCustomerEachValued": {
+      "en_US": "Vendor name and Customer name do not match",
+      "it_IT": "Sia il nome del Fornitore che il nome del Cliente sono entrambi valorizzati e sono diversi tra loro"
+    },
+    "messageBoards.ReportPagesHandlerClass.UnknownTypeOfTransaction": {
+      "en_US": "Cannot recognize type of transaction",
+      "it_IT": "Impossibile riconoscere il tipo di transazione"
+    },
+    "messageBoards.ReportPagesHandlerClass.TaxCodeNotExistent": {
+      "en_US": "Tax Code does not exist", 
+      "it_IT": "Codice IVA inesistente"
+    },
+    "IMPOSSIBLE_NORMALIZE_MAINLINE_LINES": {
+      "en_US": "This line should not appear in Register (Main Line extracted). Please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (estratta una riga di tipo mainline). Per favore contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "IMPOSSIBLE_NORMALIZE_TAXLINE_LINES": {
+      "en_US": "This line should not appear in Register (Tax Line extracted). Please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (estratta una riga di tipo taxline). Per favore contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "IMPOSSIBLE_NORMALIZE_DEBIT_CREDIT_EACH_NOT_VALUED": {
+      "en_US": "This line should not appear in Register (Debit and credit have not been recognized). Please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (debito e credito non sono valorizzati). Per favore contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "IMPOSSIBLE_NORMALIZE_DEBIT_CREDIT_EACH_NOT_VALUED_UNDEDECT": {
+      "en_US": "This line should not appear in Register (Debit and credit have not been recognized). If you think this line should be included please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (debito e credito non sono valorizzati). Se pensi che dovrebbe essere inclusa nel registro contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "IMPOSSIBLE_NORMALIZE_DEBIT_CREDIT_EACH_VALUED": {
+      "en_US": "This line should not appear in Register (Debit and credit have not been recognized). Please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (debito e credito sono entrambi valorizzati). Per favore contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "IMPOSSIBLE_NORMALIZE_SUBTOTAL_LINES": {
+      "en_US": "This line should not appear in Register (Subtotal line with tax code extracted). Please contact support and provide transaction ID and Line Number",
+      "it_IT": "Questa linea non dovrebbe comparire nel registro IVA (estratta una riga di tipo subtotale con codice IVA). Per favore contatta il supporto e fornisci ID transazione e numero di riga"
+    },
+    "messageBoards.ReportPagesHandlerClass.ImpossibleToUnderstandWhichRegisterSectional": {
+      "en_US": "Impossible to understand in which register or section this transaction should be listed. Please check tax code configuration",
+      "it_IT": "Impossibile determinare a quale registro o sezionale appartiene questa transazione. Controllare la configurazione del codice IVA"
+    },
+    "messageBoards.ReportPagesHandlerClass.LineUseAnExcludeFromVatReportTaxCode": {
+      "en_US": "Line has an Exclude from VAT report tax code type",
+      "it_IT": "La riga ha un codice IVA di tipo Escluso dai Registri IVA"
+    },
+    "blockUI.ReportPagesHandlerClass.processing_transactions_and_loading_register_pages": {
+      "en_US": "processing transactions and creating register pages",
+      "it_IT": "elaborazione delle transazioni e creazione delle pagine del registro"
+    },
+    "blockUI.RecordsHandlerClass.creating_PDF": {
+      "en_US": "creating Definitive Register PDFs",
+      "it_IT": "creazione dei file PDF della versione definitiva del registro."
+    },
+    "messageBoards.ReportPagesHandlerClass.register_total_pages": {
+      "en_US": "Register total pages",
+      "it_IT": "Totale pagine registro"
+    },
+    "messageBoards.ReportPagesHandlerClass.errors": {
+      "en_US": "Correct errors before saving or printing",
+      "it_IT": "Devi correggere i seguenti errori per poter salvare o stampare"
+    },
+    "messageBoards.ReportPagesHandlerClass.warnings": {
+      "en_US": "Warning: Excluded register lines",
+      "it_IT": "Attenzione: Linee del registro escluse"
+    },
+    "messageBoards.ReportPagesHandlerClass.openAllErrorsLink": {
+      "en_US": "OPEN ALL TRANSACTION ERRORS IN EDIT",
+      "it_IT": "APRI IN MODIFICA TUTTE LE TRANSAZIONI ERRATE"
+    },
+    "messageBoards.ReportPagesHandlerClass.showErrors": {
+      "en_US": "SHOW ERROR DETAILS",
+      "it_IT": "VISUALIZZA DETTAGLIO ERRORI"
+    },
+    "messageBoards.ReportPagesHandlerClass.hideErrors": {
+      "en_US": "HIDE ERROR DETAILS",
+      "it_IT": "NASCONDI DETTAGLIO ERRORI"
+    },
+    "messageBoards.ReportPagesHandlerClass.showWarnings": {
+      "en_US": "SHOW EXCLUDED REGISTRATION DETAILS",
+      "it_IT": "VISUALIZZA IL DETTAGLIO DELLE REGISTRAZIONI ESCLUSE"
+    },
+    "messageBoards.ReportPagesHandlerClass.hideWarnings": {
+      "en_US": "HIDE EXCLUDED REGISTRATION DETAILS",
+      "it_IT": "NASCONDI IL DETTAGLIO DELLE REGISTRAZIONI ESCLUSE"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.subsidiary_informations": {
+      "en_US": "SUBSIDIARY INFORMATION",
+      "it_IT": "INFORMAZIONI FILIALI"
+    },
+    "messageBoards.RecordsHandlerClass.OficcialVatRegisterPDFFormat": {
+      "en_US": "REGISTER OFFICIAL DOCUMENT PDF VERSION",
+      "it_IT": "VERSIONE UFFICIALE REGISTRO DOCUMENTO PDF"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.errors": {
+      "en_US": "Complete all required fields before printing or saving register",
+      "it_IT": "Inserire tutte le informazioni richieste per poter salvare o stampare il registro"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.EditSubsidiary": {
+      "en_US": "EDIT SUBSIDIARY DATA",
+      "it_IT": "MODIFICA DATI FILIALI"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.ReloadSubsidiaryInfos": {
+      "en_US": "RELOAD MODIFIED SUBSIDIARY DATA",
+      "it_IT": "RICARICA DATI FILIALI MODIFICATI"
+    },
+		"messageBoards.ProcessingSubsidiaryClass.vatreg_number": {
+      "en_US": "VAT Reg. Number",
+      "it_IT": "Partita IVA"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.fiscal_code": {
+      "en_US": "Fiscal Code",
+      "it_IT": "Codice Fiscale"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.ateco_info": {
+      "en_US": "ATECO code",
+      "it_IT": "Codice Attività ATECO"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.legal_name": {
+      "en_US": "Legal name",
+      "it_IT": "Ragione sociale"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.VatSettlementType": {
+      "en_US": "VAT settlement frequency",
+      "it_IT": "Periodicità IVA"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.SubsidiaryNotEnabled": {
+      "en_US": "Subsidiary is not permitted to use the IAL </BR>Please contact support.",
+      "it_IT": "La Filiale non è abilitata ad utilizzare lo IAL </BR>Per favore, contatta il supporto"
+    },
+    "messageBoards.ReportPagesHandlerClass.SubsidiaryNotEnabled": {
+      "en_US": "Extraction aborted, subsidiary is not valid",
+      "it_IT": "Estrazione annullata, la Filiale non è valida"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.vatSettlementMensile": {
+      "en_US": "Monthly",
+      "it_IT": "Mensile"
+    },
+    "messageBoards.ProcessingSubsidiaryClass.vatSettlementTrimestrale": {
+      "en_US": "Quarterly",
+      "it_IT": "Trimestrale"
+    },
+    "messageBoards.ReportPagesHandlerClass.register_informations": {
+      "en_US": "REGISTER INFORMATION",
+      "it_IT": "INFORMAZIONI REGISTRO"
+    },
+    "messageBoards.ReportPagesHandlerClass.total_pages": {
+      "en_US": "total pages",
+      "it_IT": "totale pagine"
+    },
+    "messageBoards.ReportPagesHandlerClass.register_total_transactions_lines": {
+      "en_US": "Total transactions lines",
+      "it_IT": "Totale linee transazioni del registro"
+    },
+    "messageBoards.ReportPagesHandlerClass.register_total_transactions": {
+      "en_US": "Total transactions",
+      "it_IT": "Totale transazioni registro"
+    },
+		"messageBoards.ReportPagesHandlerClass.register_transactions_errors": {
+      "en_US": "Register Errors",
+      "it_IT": "Errori nel registro"
+    },
+		"messageBoards.ReportPagesHandlerClass.register_transactions_warnings": {
+      "en_US": "Register Warnings",
+      "it_IT": "Nota bene"
+    },
+		"general.transactions": {
+      "en_US": "transactions",
+      "it_IT": "transazioni"
+    },	
+		"general.lines": {
+      "en_US": "lines",
+      "it_IT": "linee"
+    },	
+    "serverStatuses.creating_registers_structure": {
+      "en_US": "creating register structure from extracted transactions",
+      "it_IT": "sto creando la struttura del registro da"
+    },
+    "serverStatuses.extractingRenderingPeriodsVatSettlements": {
+      "en_US": "extracting and redirecting Annual Vat Settlements",
+      "it_IT": "sto estraendo e reindirizzando le liquidazioni IVA annuali"
+    },
+    "serverStatuses.adding_transactions_register": {
+      "en_US": "adding transactions to register",
+      "it_IT": "sto aggiungendo le transazioni al registro"
+    },
+    "serverStatuses.creating_page": {
+      "en_US": "creating page",
+      "it_IT": "sto creando la pagina"
+    },
+    "serverStatuses.extracting_transactions": {
+      "en_US": "extracting transactions",
+      "it_IT": "estrazione transazioni in corso"
+    },
+    "serverStatuses.sending_data": {
+      "en_US": "sending data to client",
+      "it_IT": "sto inviando i dati al client"
+    },
+    "serverStatuses.extracting_taxCode": {
+      "en_US": "extracting fiscal configuration for tax code id",
+      "it_IT": "sto estraendo la configurazione fiscale per il tax code id"
+    },
+    "serverStatuses.workingOnTransaction": {
+      "en_US": "working on register/period transactions",
+      "it_IT": "sto lavorando alle transazioni del registro/periodo"
+    },
+    "serverStatuses.workingOnResultPages": {
+      "en_US": "extracting page / total transactions",
+      "it_IT": "sto estraendo pagina / totale transazioni"
+    },
+    "serverStatuses.extractingRegisterStructure": {
+      "en_US": "extracting register structure",
+      "it_IT": "sto estraendo la struttura del registro"
+    }
+  }
+}

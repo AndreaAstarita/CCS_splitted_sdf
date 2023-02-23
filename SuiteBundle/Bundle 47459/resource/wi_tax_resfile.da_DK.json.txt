@@ -1,0 +1,588 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"Global Try Catch Fejl",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"Fejl udløst af Bruger:" 
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"Globale værdier",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"Kontakt din NetSuite-administrator for at få yderligere oplysninger.",
+				"id":"WARNING", "message":"Advarsel"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"Opsætning af moms/skattetilbageholdelse",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"Anvendes Til",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"Individuelle linjevarer"},
+					{"id":"TOTAL_AMT", "label":"Total beløb"}
+				],
+				"help":"Vælg basis for beregning af moms-/skattetilbageholdelse."
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"Anvend moms-/skattetilbageholdelse automatisk",
+				
+				"help":"Marker dette afkrydsningsfelt, hvis du vil anvende moms-/skattetilbageholdelse automatisk i transaktioner."
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"Tilgængelig ved køb",
+				"help":"Marker dette afkrydsningsfelt, hvis du vil gøre moms-/skattetilbageholdelse tilgængelig i købstransaktioner."
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"Deaktiver WTax i salgsordre",
+                "help":"Afkryds dette felt for at deaktivere kildeskat i indkøbsordrer."
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"Deaktiver WTax i salgsordre",
+                "help":"Afkryds dette felt for at deaktivere kildeskat i salgsordrer."
+            },{
+				"id":"AVAILABLE_SALES", 
+				"label":"Tilgængelig på salg",
+				"help":"Marker dette afkrydsningsfelt, hvis du vil gøre moms-/skattetilbageholdelse tilgængelig i salgstransaktioner."
+			},{
+				"id":"ENABLE_LOOKUP", 
+				"label":"Aktiver moms-/skatteopslag på transaktioner",
+				"help":"Marker dette afkrydsningsfelt for slå standardkoden, der er defineret i entiteten eller vareposter i en transaktion, op automatisk."
+			},{
+				"id":"NEXUS", 
+				"label":"Skattemyndighed",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Der blev oprettet en post for opsætning af moms/skattetilbageholdelse for den valgte skatteperson."
+					}
+				],
+				"help":"Vælg den relevante skatteperson for denne post."
+			},{
+				"id":"TAX_POINT", 
+				"label":"Moms/skattepunkt",
+				"select": [
+					{"id":"ACCRUAL", "label":"På påløben"},
+					{"id":"PAYMENT", "label":"På betaling"}
+				],
+				"help":"Punktet, hvor forpligtelse, kredit eller udgift for moms-/skattetilbageholdelse er registreret."
+			}
+		]
+	},{
+		"id":"WTAX_TYPE",
+		"title":"Type moms-/skattetilbageholdelse",
+		"title_plural":"Typer for moms/skattetilbageholdelse",
+		"fields":[
+			{
+				"id":"DESCRIPTION", 
+				"label":"Beskrivelse",
+				"help":"Indtast en beskrivelse for denne type, kode eller gruppe for moms-/skattetilbageholdelse."
+			},{
+				"id":"NAME", 
+				"label":"Navn",
+				"help":"Indtast et navn for denne type eller gruppe for moms-/skattetilbageholdelse."
+			},{
+				"id":"NEXUS", 
+				"label":"Skattemyndighed",
+				"help":"Vælg den relevante skatteperson for denne post.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "En type for moms/skattetilbageholdelse med det samme navn eksisterer allerede i den valgte skatteperson."
+					}
+				]
+			},{
+				"id":"PURC_ACCOUNT", 
+				"label":"Forpligtelse/købsskattekonto",
+				"help":"Vælg kontrolkonto for moms-/skattetilbageholdelse for købstransaktioner.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Forpligtelse/købsskattekonto og aktiv/salgsskattekonto skal postere til forskellige konti."
+					}
+				]
+			},{
+				"id":"SALES_ACCOUNT", 
+				"label":"Aktiv/momskonto",
+				"help":"Vælg kontrolkonto for moms-/skattetilbageholdelse for salgstransaktioner."
+			},{
+				"id":"TAX_BASE", 
+				"label":"Basis for moms-/skattetilbageholdelse",
+				"select": [
+					{"id":"GROSS_AMT", "label":"Bruttobeløb"},
+					{"id":"NET_AMT", "label":"Nettobeløb"},
+					{"id":"TAX_AMT", "label":"Skat/moms beløb"}
+				],
+				"help":"Vælg basis for beregning af moms-/skattetilbageholdelse.",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"Redigering af kildeskat base er ikke tilladt, da der er transaktioner forbundet med denne kildeskat type."
+					}
+				]
+			}
+		]
+	},{
+		"id":"WTAX_CODE",
+		"title":"Kode for moms-/skattetilbageholdelse",
+		"title_plural":"Koder for moms-/skattetilbageholdelse",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"Tilgængelig d.",
+				"select": [
+					{"id":"BOTH", "label":"Begge"},
+					{"id":"PURCHASES", "label":"Køb"},
+					{"id":"SALES", "label":"Salg"}
+				],
+				"help":"Vælg typen af transaktioner, som denne kode eller gruppe for moms-/skattetilbageholdelse kan anvendes for."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"Beskrivelse",
+				"help":"Indtast en beskrivelse for denne type, kode eller gruppe for moms-/skattetilbageholdelse."
+			},{
+				"id":"EFFECTIVE_FROM", 
+				"label":"Gælder fra",
+				"help":" Indtast ikrafttrædelsesdato for denne kode for moms-/skattetilbageholdelse."
+			},{
+				"id":"INACTIVE", 
+				"label":"Inaktiv",
+				"help":"Market dette afkrydsningsfelt, hvis du vil deaktivere denne kode for moms-/skattetilbageholdelse."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"Inkludér datterselskaber",
+				"help":"Medtag datterselskaber."
+			},{
+				"id":"NAME", 
+				"label":"Navn",
+				"help":"Indtast et navn for denne moms/skattekode.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "En &1 med det samme navn eksisterer allerede i den valgte skatteperson for typen for moms/skattetilbageholdelse."
+					}
+				]
+			},{
+				"id":"PERCENTAGE_BASE", 
+				"label":"Procentdel af basis",
+				"help":"Indtast procentdelen af basisbeløbet, som skal anvendes ved beregning af moms-/skattetilbageholdelse.<br><br>Dette er som standard: 100 %"
+			},{
+				"id":"RATE", 
+				"label":"Sats",
+				"help":"Indtast den relevante sats for moms-/skattetilbageholdelse som en procentdel.<br><br>Eksempel: 8%<br><br>Denne procentdel beregnes, når du vælger denne kode for moms-/skattetilbageholdelse i transaktioner."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"Skattemyndighed",
+				"help":"Dette bestemmer, hvilke datterselskaber, der skal have denne kode eller gruppe for moms-/skattetilbageholdelse til rådighed. Hvis du bruger OneWorld, viser NetSuite dette felt. Rullemenuen viser en liste med de tilgængelige datterselskaber. I feltet Datterselskaber adskiller kolon overordnede (til venstre) fra deres underordnede (til højre)."
+			},{
+				"id":"TAX_AGENCY", 
+				"label":"Skattemyndighed",
+				"help":"Skattemyndighed"
+			},{
+				"id":"VALID_UNTIL", 
+				"label":"Gyldig indtil",
+				"help":"Indtast udløbsdatoen for koden for moms-/skattetilbageholdelse.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "Gælder til-datoen skal ligge senere end ikrafttrædelsesdatoen."
+					}
+				]
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"Opsætning af moms/skattetilbageholdelse",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"Type moms-/skattetilbageholdelse",
+				"help":"Vælg typen af kode eller gruppe for moms-/skattetilbageholdelse, du opretter.<br><br>Kontrolkontoen for moms/skat for denne type af moms-/skattetilbageholdelse er valgt som standard.<br><br>Du kan oprette en ny type for moms-/skattetilbageholdelse i Opsætning > Moms-/skattetilbageholdelse > Moms-/skattetyper."
+			},{
+				"id":"WTAX_BASE", 
+				"label":"Basis for moms/skattetilbageholdelse",
+				"help":"Vælg basis for beregning af moms-/skattetilbageholdelse."
+			},{
+				"id":"STATE", 
+				"label":"Stat"
+			},{
+				"id":"COUNTRY", 
+				"label":"Land"
+			},{
+				"id":"NEW", 
+				"label":"Ny &1"
+			},{
+				"id":"NEXUS", 
+				"label":"Skattemyndighed"
+			}
+		],
+		"notif_msg": [
+			{
+				"id":"NOTIFMSG1", 
+				"message": "Hvis denne post redigeres, opdateres følgende grupper for moms/skattetilbageholdelse, der er medlem af"
+			}
+		]
+	},{
+		"id":"WTAX_GROUP",
+		"title":"Gruppe for moms/skattetilbageholdelse",
+		"title_plural":"Grupper for moms/skattetilbageholdelse",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"Tilgængelig d.",
+				"select": [
+					{"id":"PURCHASES", "label":"Køb"},
+					{"id":"SALES", "label":"Salg"}
+				],
+				"help":"Vælg typen af transaktioner, som denne kode eller gruppe for moms-/skattetilbageholdelse kan anvendes for."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"Beskrivelse",
+				"help":"Indtast en beskrivelse for denne type, kode eller gruppe for moms-/skattetilbageholdelse."
+			},{
+				"id":"INACTIVE", 
+				"label":"Inaktiv",
+				"help":"Market dette afkrydsningsfelt, hvis du vil deaktivere denne kode for moms-/skattetilbageholdelse."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"Inkludér datterselskaber",
+				"help":"Inkludér datterselskaber."
+			},{
+				"id":"NAME", 
+				"label":"Navn",
+				"help":"Indtast et navn for denne type eller gruppe for moms-/skattetilbageholdelse."
+			},{
+				"id":"RATE", 
+				"label":"Sats",
+				"help":"Indtast den relevante sats for moms-/skattetilbageholdelse som en procentdel.<br><br>Eksempel: 8%<br><br>Denne procentdel beregnes, når du vælger denne kode for moms-/skattetilbageholdelse i transaktioner."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"Dattervirksomheder",
+				"help":"Dette bestemmer, hvilke datterselskaber, der skal have denne kode eller gruppe for moms-/skattetilbageholdelse til rådighed. Hvis du bruger OneWorld, viser NetSuite dette felt. Rullemenuen viser en liste med de tilgængelige datterselskaber. I feltet Datterselskaber adskiller kolon overordnede (til venstre) fra deres underordnede (til højre)."
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"Opsætning af moms/skattetilbageholdelse",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"Type moms-/skattetilbageholdelse",
+				"help":"Vælg typen af kode eller gruppe for moms-/skattetilbageholdelse, du opretter.<br><br>Kontrolkontoen for moms/skat for denne type af moms-/skattetilbageholdelse er valgt som standard.<br><br>Du kan oprette en ny type for moms-/skattetilbageholdelse i Opsætning > Moms-/skattetilbageholdelse > Moms-/skattetyper."
+			},{
+                "id":"WTAX_BASE", 
+                "label": "Basis for moms-/skattetilbageholdelse",
+				"help": "Viser den skattemæssige værdi af den valgte kildeskatteloven Type."
+            },{
+				"id":"NEW", 
+				"label":"Ny &1"
+			},{
+				"id":"NEXUS", 
+				"label":"Skattemyndighed"
+			}
+		],
+		"subtab": [
+			{
+				"id":"WTAX_CODES", 
+				"label":"Koder for moms-/skattetilbageholdelse",
+				"fields": [
+					{
+						"id":"BASIS", 
+						"label":"Basis"
+					},{
+						"id":"TYPE", 
+						"label":"Type for moms/skattetilbageholdelse"
+					},{
+						"id":"TAX_BASE", 
+						"label":"Basis for moms/skattetilbageholdelse"
+					},{
+						"id":"WTAX_CODE", 
+						"label":"Kode for moms-/skattetilbageholdelse"
+					},{
+						"id":"RATE", 
+						"label":"Sats"
+					}
+				]
+			}
+		],
+		"error_msg": [
+			{
+				"id":"ERRMSG1", 
+				"message": "En &1 med det samme navn eksisterer allerede i den valgte skatteperson for typen for moms/skattetilbageholdelse."
+			},{
+				"id":"ERRMSG2", 
+				"message": "Koder for moms/skattetilbageholdelse bør have samme basis for moms/skattetilbageholdelse. Kontroller indstillingen for type for moms/skattetilbageholdelse."
+			}
+		]
+	},{
+		"id":"RECORD",
+		"field": [
+			{ "id":"NEW", "label":"Ny &1" },
+			{ "id":"YES", "label":"Ja" },
+			{ "id":"NO", "label":"Nej" }
+		],
+		"button": [
+			{ "id":"NEW", "label":"Ny" },
+			{ "id":"CANCEL", "label":"Annuller" },
+			{ "id":"DELETE", "label":"Slet" },
+			{ "id":"SAVE", "label":"Gem" }
+		],
+		"validation_msg":[
+			{ "id":"DELETE_RECORD", "message":"Er du sikker på, at du vil slette denne post?" }
+		],
+		"error_msg":[
+			{ "id":"PROB_FOUND", "message":"Der blev fundet problemer." }
+		]
+	},{
+		"id":"TRANS_CS",
+		"form_reload": [
+			{
+				"id":"RELOADMSG1", 
+				"message": "Formularer skal indlæses igen for at moms/skattetilbageholdelse kan anvendes. Udførte ændringer gemmes ikke."
+			},{
+				"id":"RELOADMSG2", 
+				"message": "Formularen skal indlæses igen. Udførte ændringer gemmes ikke."
+			}
+		],
+		"form_details": [
+			{
+				"id":"WTAX_CODE", 
+				"message": "Vælg en kode for moms/skattetilbageholdelse."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "For at vise betaling beløb eksklusive kildeskat, i Anvend underfanen re-check 'Apply' feltet ud for den faktura, du ønsker at betale."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "For at vise betaling beløb eksklusive kildeskat, i Anvend underfanen re-check 'Apply' boksen ved siden af ​​regningen, du vil betale."
+			}
+		],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "Den samlede kildeskat Beløb for alle Leverandørafgiftskoder typer kan ikke være nul eller mindre. Dette omfatter fordelingen af ​​beløbene for alle gældende Leverandørafgiftskoder Grupper anvendes på transaktionen."
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "Anvendelse af en transaktion rabat understøttes ikke, når kildeskatten point er indstillet til \"På påløben\"."
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "Anvendelse af en transaktion rabat understøttes ikke, når kildeskatten point er indstillet til \"På påløben\"."
+			}
+		]
+	},{
+		"id":"TRANS_UE",
+		"field": [
+			{ "id":"AMOUNT", "label":"Beløb" },
+			{
+				"id":"APPLIES_TO", 
+				"label":"Anvendes for",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"Individuelle linjevarer"},
+					{"id":"TOTAL_AMT", "label":"Total beløb"}
+				],
+				"help":"Vælg basis for beregning af moms-/skattetilbageholdelse."
+			},
+			{ "id":"APPLY_WH_TAX", "label":"Anvend moms-/skattetilbageholdelse?" },
+			{
+				"id":"BASE_AMT", 
+				"label":"Grundbeløb",
+				"help":"Grundbeløb for beregning af moms-/skattetilbageholdelse."
+			},
+			{ "id":"DATE", "label":"Dato" },
+			{ "id":"REF_NO", "label":"Referencenr." },
+			{ 
+				"id":"TAX_AMOUNT", 
+				"label":"Skat/momsbeløb",
+				"help":"Beløb til moms-/skattetilbageholdelse."
+			},
+			{ 
+				"id":"TAX_CODE", 
+				"label":"Skat/momskode",
+				"help":"Relevant skat/momskode eller skatte-/momsgruppe." 
+			},
+			{ 
+				"id":"TAX_RATE", 
+				"label":"Skat/momssats",
+				"help": "Relevant sats for moms/skattetilbageholdelse." 
+			},
+			{ "id":"TOTAL", "label":"Total" },
+			{ "id":"TYPE", "label":"Type" },
+			{ "id":"WITHHELD", "label":"Tilbageholdt" },
+			{ "id":"WTAX_AMT", "label":"Beløb til moms/skattetilbageholdelse" },
+			{ "id":"WTAX_BASE_AMT", "label":"Grundbeløb for moms/skattetilbageholdelse" },
+			{ "id":"WTAX_CODE", "label":"Kode for moms/skattetilbageholdelse" },
+			{ "id":"WTAX_RATE", "label":"Sats for moms/skattetilbageholdelse" },
+			{ "id":"BILL_PAYMENT", "label":"Bill betaling" },
+			{ "id":"INVOICE_PAYMENT", "label":"Faktura betaling" },
+			{ "id":"BILL_CREDIT", "label":"Regningskredit" },
+			{ "id":"CREDIT_MEMO", "label":"Kreditnota" }
+		],
+		"subtab":[
+			{ "id":"WTAX", "label":"Kildeskat" }
+		],
+		"button": [
+			{ "id":"GO_BACK", "label":"Gå tilbage" }
+		],
+		"field_msg": [
+			{
+				"id":"CANCEL_WTAX_BILL_CREDIT",
+				"message":"Annulleret regningskredit for moms/skattetilbageholdelse fra annulleret regningsbetaling"
+			},{
+				"id":"CANCEL_WTAX_CREDIT_MEMO",
+				"message":"Annulleret kreditmemo for moms/skattetilbageholdelse fra annulleret fakturabetaling"
+			},{
+				"id":"AMOUNT", "message":"Beløb"
+			},{
+				"id":"WTAX_AMT",
+				"message":"Withholding Tax Amount for &1" 
+			},{
+				"id":"REF_NO", "message":"referencenr."
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"Denne regningskredit afspejler beløbet for moms/skattetilbageholdelse for den tilknyttede regning."
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"Regningen har allerede en anvendt betaling, som er fratrukket relevant moms/skattetilbageholdelse."
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"Dette kreditmemo afspejler beløbet for moms/skattetilbageholdelse for den tilknyttede faktura."
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"Denne faktura har allerede en anvendt betaling, som er fratrukket relevant moms/skattetilbageholdelse."
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"Redigering er ikke tilladt for denne transaktion. Kontakt din NetSuite-administrator for at få yderligere oplysninger."
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"NetSuite-oplysninger"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"Advarsel"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"På Sales Order når Multi-Location Inventory er tændt, er en værdi for Placering påkrævet."
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"På Faktura når Multi-Location Inventory er tændt, er en værdi for Placering påkrævet."
+			}, {
+				"id":"ERROR",
+				"message":"Fejl"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"Sørg for, at der er mindst 1 momskode med følgende indstillinger for det aktuelle land / datterselskab: <br> Rate = 0,00% <br> Tax Name =-ikke er skattepligtig-<br> Inaktiv = falsk"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"Sørg for, at der er mindst en afgift koncern med GST / PST eller HST momskoder med følgende indstillinger for det aktuelle land / datterselskab:<br><br>Sats = 0.00%<br>Udeluk fra moms Reports = sand (flueben skal mærkes)<br>Inaktiv = falsk (afkrydsningsfeltet bør ikke være præget)"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"Sørg for, at der er mindst 1 momskode med følgende indstillinger for det aktuelle land / datterselskab: <br> Rate = 0,00% <br> Udelad fra moms Reports = mærket (afkrydsningsfelt skal være markeret) <br> aktiv = umarkeret"
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"Tilbageholdt moms/skat for leverandører (Detaljer)" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"Kvartalsvis tilbageholdte skat til Vendor - Periode" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"Månedlig tilbageholdte skat til Vendor - Periode" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"Liste over leverandører med tilbageholdt moms/skat" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"Tilbageholdt moms/skat efter kunde (Detaljeret)" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"Tilbageholdt moms/skat efter kunde" },
+			{ "id":"FROM", "title":"Fra" },
+			{ "id":"TO", "title":"Til" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"Liste med kunder med tilbageholdt moms/skat" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"Oversigt for moms-/skattetilbageholdelse for leverandører" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"Oversigt for moms-/skattetilbageholdelse for kunder" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"Detaljer for indkøb efter kode for moms-/skattetilbageholdelse" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"Liste over indkøb, som skatter blev tilbageholdt (Detaljer)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"Oversigt for indkøb efter kode for moms-/skattetilbageholdelse" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"Liste over indkøb, som skatter blev tilbageholdt (Resumé)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"Detaljer for salg efter kode for detaljer for moms-/skattetilbageholdelse" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"Liste af salget, som skatter blev tilbageholdt (Detaljer)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"Oversigt for salg efter kode for moms-/skattetilbageholdelse" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"Liste af salget, som skatter blev tilbageholdt (Resumé)" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"Navn på entitet, der tilbageholdte moms/skat" },
+			{ "id":"AMT_INCOME_PMNT", "label":"Beløb for indtægtsbetaling" },
+			{ "id":"AMT_TAX_WHELD", "label":"Tilbageholdt moms-/skattebeløb" },
+			{ "id":"CLASSIFICATION", "label":"Klassifikation" },
+			{ "id":"COMPANY", "label":"Selskab" },
+			{ "id":"CORPORATION", "label":"Virksomhed (Registreret navn)" },
+			{ "id":"DESCRIPTION", "label":"Beskrivelse" },
+			{ "id":"END_OF_REPORT", "label":"Slut på rapport" },
+			{ "id":"FIRST_NAME", "label":"Fornavn" },
+			{ "id":"GRAND_TOTAL", "label":"Sluttotal" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"Individuel",
+				"long_label":"Individuel (efternavn, fornavn, mellemnavn)" 
+			},
+			{ "id":"LAST_NAME", "label":"Efternavn" },
+			{ "id":"MEMO", "label":"Memo" },
+			{ "id":"MIDDLE_NAME", "label":"Mellemnavn" },
+			{ "id":"NEXUS", "label":"Skattemyndighed" },
+			{ "id":"PAYEE_NAME", "label":"Navn på betalingsmodtager" },
+			{ "id":"PERIOD_FROM", "label":"for perioden" },
+			{ "id":"PERIOD_TO", "label":"til" },
+			{ "id":"REFERENCE_NO", "label":"Transaktionsnummer" },
+			{ "id":"SEQ_NO", "label":"Sekvensnr." },
+			{ "id":"SUBSIDIARY", "label":"Dattterselskab" },
+			{ "id":"TAX_CODE", "label":"Skatte-/momskode" },
+			{ "id":"TAX_PERIOD", "label":"Skatte-/momsperiode" },
+			{ "id":"TAX_RATE", "label":"Skat/momssats" },
+			{ "id":"TAX_REG_NO", "label":"Moms-/skattenummer" },
+			{ "id":"TAX_TYPE", "label":"Skatte-/momstype" },
+			{ "id":"TIN", "label":"Skat-id" },
+			{ "id":"TRANSACTION_TYPE", "label":"Transaktionstype" },
+			{ "id":"WTAX_RATE", "label":"Sats for moms-/skattetilbageholdelse" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"Ingen" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"Send" },
+			{ "id":"PRINT_PDF", "label":"Udskriv PDF" },
+			{ "id":"SAVE_CSV", "label":"Eksporter - CSV" },
+			{ "id":"EXPORT_DAT", "label":"Eksporter - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"Vend tilbage til kriterier" }
+		]
+	}
+]

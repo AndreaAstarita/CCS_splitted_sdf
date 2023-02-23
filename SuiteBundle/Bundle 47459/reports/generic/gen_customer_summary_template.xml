@@ -1,0 +1,122 @@
+<pdf>
+	<head>
+		<link name='arabic' type='font' subtype='opentype' src='{arabicfont}' src-bold='{arabicfont}' src-italic='{arabicfont}' src-bolditalic='{arabicfont}' bytes='1'></link>
+		<style>
+            #header p {
+	            font-family:Arial, Helvetica, sans-serif, arabic;
+	            text-align: center;
+	            font-size:12px;
+	            width: 100%;
+            }
+            #footer p {
+	            font-family:Arial, Helvetica, sans-serif, arabic;
+	            font-size:9px;
+	            width: 100%;
+            }
+            
+            body {
+            	font-family:Arial, Helvetica, sans-serif, arabic;
+            	font-size:9px;
+            }
+
+            table {
+	            border-collapse:collapse;
+	            margin:0;
+	            padding:0;
+	            border:1;
+	            cellborder-top:0.5;
+	            cellborder-right:0.5;
+	            cellmargin:0;
+	            cellpadding:0pt;
+	            font-family:Arial, Helvetica, sans-serif, arabic;
+	            font-size:9px;
+            }
+
+            table th, table td, table tr{
+            valign:top;
+            margin:0;
+            padding:0;
+            }
+
+            #sawt_report_body table tbody tr td p.sequenceNumber {
+            text-align: center;
+            }
+
+            #sawt_report_body table tbody tr td p.tin {
+            text-align:center;
+            }
+
+            #sawt_report_body table tbody tr td p.registeredName {
+            text-align:left;
+            }
+
+            #sawt_report_body table tbody tr td p.returnPeriodFromDate {
+            text-align:center;
+            }
+
+            #sawt_report_body table tbody tr td p.returnPeriodToDate {
+            text-align:center;
+            }
+
+            #sawt_report_body table tbody tr td p.ATC {
+            text-align:center;
+            }
+            #sawt_report_body table tbody tr td p.natureOfIncomePayment {
+            text-align:left;
+            }
+
+            #sawt_report_body table tbody tr td p.amountTaxBase {
+            text-align:right;
+            }
+
+            #sawt_report_body table tbody tr td p.taxRate {
+            text-align:center;
+            }
+
+            #sawt_report_body table tbody tr td p.taxWithheld {
+            text-align:right;
+            }
+        </style>
+		
+	</head>
+	<body size="a4">
+          <p align="left">
+              <b>{reportTitle}</b><br/>
+              {label_periodFrom}: <b>{PeriodStartDate}</b> {label_periodTo} <b>{PeriodEndDate}</b><br/>
+              <br/>
+              {label_TIN}: <b>{payeeTin}</b><br/>
+              {label_payeeName}: <b>{payeeRegisteredName}</b><br/>
+              <br/>
+          </p>
+          <table>
+			<thead>
+				<tr>
+                    <th><p align="left">{label_SeqNo}</p></th>
+                    <th>
+                    	<p align="left">{label_Corporation} &#47; <br />{label_IndividualLong}
+						</p>
+					</th>
+                    <th><p align="left">{label_TaxRegNo}</p></th>
+                    <th><p align="left">{label_Classification}</p></th>
+                    <th><p align="left">{label_AmtIncomePmnt}</p></th>
+                    <th><p align="left">{label_AmtTaxWheld}</p></th>
+				</tr>
+			</thead>
+
+            <tbody>
+                {lineItems}
+            </tbody>
+
+			<tfoot>
+				<tr>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td></td>
+                   <td align="right"><b>{sumTaxBase}</b></td>
+                   <td align="right"><b>{sumTaxWithheld}</b></td>
+				</tr>
+			</tfoot>
+		</table>
+	</body>
+</pdf>

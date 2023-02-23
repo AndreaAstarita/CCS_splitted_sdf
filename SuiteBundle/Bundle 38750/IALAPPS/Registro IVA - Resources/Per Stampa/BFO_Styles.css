@@ -1,0 +1,100 @@
+body { 
+	size:A4; 
+	padding:10mm; 
+	font-family:"Courier New", Courier, monospace;	
+	font-size:10px;  
+}
+
+#regTitle{
+	font-family:"Courier New", Courier, monospace;
+	font-size:14px;
+	align:center;
+	font-weight:bold;
+}
+
+.page_header{
+		align:center;
+	}
+
+.sectionTitle{
+  border-top:1px solid #333;
+  border-bottom:1px solid #333;
+	font-family:"Courier New", Courier, monospace;
+	font-size:14px;
+	align:center;
+	font-weight:bold;
+}
+
+.notFirstPageHeader{
+  border-bottom:1px solid #333;
+	font-family:"Courier New", Courier, monospace;
+  text-align:right;
+  justification-ratio:0;
+}
+
+.sectionTitle_screen{
+	display:none;
+}
+
+#pageInfoContainer{
+	align:right;
+}
+
+table
+{
+	width: 670px;
+}
+td .numbers{
+	align:right;
+}
+
+td {
+	vertical-align:top;
+}
+.borderRigth
+{
+	border-right:1px solid #333;
+}
+
+.borderTop
+{
+	border-top:1px solid #333;
+}
+
+.transactions_container
+{
+
+}
+
+.transactions_container tr
+{	
+  font-size:8px;
+  line-height:8px;
+  text-align:left;
+}
+.nowrapVertical
+{
+ overflow:visible; 
+ height: 5mm;
+}
+
+label {
+    display: inline-block;
+}
+.pageSpacers 
+{
+	page-break-after:always;
+}
+#BlockUiMessageDiv
+{
+	font-family:"Courier New", Courier, monospace;
+	font-size:24px;
+	color:#0099FF;
+	align:center;
+	font-weight:bold;
+	background-color:#CCC;
+}
+.dataRow td
+{
+	white-space: forced;
+}

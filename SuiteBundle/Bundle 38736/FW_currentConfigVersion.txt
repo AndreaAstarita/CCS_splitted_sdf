@@ -1,0 +1,2523 @@
+{
+  "CLU_IL_BASE": [
+    {
+      "id": "fldgrp_parametri_tecnici",
+      "type": "_tab",
+      "label": "Technical Parameters"
+    },
+    {
+      "id": "fldgrp_partec_licence",
+      "type": "_fieldgroup",
+      "label": "Check status",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_vat_settlement",
+      "type": "_fieldgroup",
+      "label": "Vat Settlement",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_vat_register",
+      "type": "_fieldgroup",
+      "label": "Vat Register",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_genledg",
+      "type": "_fieldgroup",
+      "label": "General Ledger",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_generali",
+      "type": "_fieldgroup",
+      "label": "General",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_entity",
+      "type": "_fieldgroup",
+      "label": "Entities",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_numerazione",
+      "type": "_fieldgroup",
+      "label": "Numbering",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_blacklist",
+      "type": "_fieldgroup",
+      "label": "Black List",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_informazioni_transaction",
+      "type": "_tab",
+      "label": "Generali"
+    },
+    {
+      "id": "LicenceRequireConfig",
+      "type": "longtext",
+      "label": "Licencing",
+      "defaultValue": "{\"CLU_LicenseClient\":{\"localLicDurationInMilliseconds\":14400000,\"baseUrl\":\"https://forms.eu2.netsuite.com/app/site/hosting/scriptlet.nl?script=1274&deploy=1&compid=3294777&h=fdcafca2365587cf7d1b\",\"licFileName\":\"IALLic.json\"}}",
+      "container": "fldgrp_partec_licence",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "BigDataHandling_ForProtocolCalculation",
+      "type": "checkbox",
+      "label": "Utilizza algoritmi Big Data per controlli di sequenzialita' e calcolo numeri di protocollo",
+      "defaultValue": "F",
+      "container": "fldgrp_partec_generali",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "deactiveOldNumbering",
+      "type": "checkbox",
+      "label": "Disattiva vecchia numerazione",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_transaction"
+    },
+    {
+      "id": "activeIntraControlsOnTransactions",
+      "type": "checkbox",
+      "label": "Attiva controlli per dichiarazione INTRA sulle transazioni",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_transaction"
+    },
+    {
+      "id": "Ent_FiscalCodeFieldId",
+      "type": "text",
+      "label": "ID campo utilizzato per reperire il codice fiscale dalle entita', durante le verifiche sulle transazioni",
+      "defaultValue": "custentity_clu_il1",
+      "container": "fldgrp_informazioni_transaction",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Tran_FiscalCodeFieldId",
+      "type": "text",
+      "label": "ID campo utilizzato per gestire il codice fiscale sulle transazioni",
+      "defaultValue": "custbody_clu_il1",
+      "container": "fldgrp_partec_generali",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Tran_VATFisCodeMandatory",
+      "type": "checkbox",
+      "label": "Il C.F. e la P.IVA sono obbligatori sulle entita', per poter emettere una transazione collegata",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_transaction"
+    },
+    {
+      "id": "Tran_DefaultTerm",
+      "type": "select",
+      "label": "Termine di pagamento di default sulle transazioni",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_transaction",
+      "recType": "term"
+    },
+    {
+      "id": "Tran_InvcCreditMemoSameProgressive",
+      "type": "checkbox",
+      "label": "Fatture di vendita e note di credito utilizzano lo stesso protocollo",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_transaction"
+    },
+    {
+      "id": "UseNonDeductibleAlgorithms",
+      "type": "checkbox",
+      "label": "Utilizza gli algoritmi per la gestione dell'IVA indeducibile",
+      "defaultValue": "F",
+      "container": "fldgrp_partec_generali",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Entity_VisibleFiscalCodeFieldID",
+      "type": "text",
+      "label": "ID campo visualizzato per la gestione del codice fiscale",
+      "defaultValue": "custentity_clu_il1",
+      "container": "fldgrp_partec_entity",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Entity_VisibleGenderFieldID",
+      "type": "text",
+      "label": "ID campo visualizzato per la gestione del sesso",
+      "defaultValue": "custentity_clu_il4",
+      "container": "fldgrp_partec_entity",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Entity_VisibleDateOfBirthFieldID",
+      "type": "text",
+      "label": "ID campo visualizzato per la gestione della data di nascita",
+      "defaultValue": "custentity_clu_il5",
+      "container": "fldgrp_partec_entity",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "Entity_VisiblePlaceOfBirthFieldID",
+      "type": "text",
+      "label": "ID campo visualizzato per la gestione del luogo di nascita",
+      "defaultValue": "custentity_clu_il6",
+      "container": "fldgrp_partec_entity",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "fldgrp_installments",
+      "type": "_tab",
+      "label": "Scadenziario Pagamenti"
+    },
+    {
+      "id": "DueDate_Estimate_EnableInstallments",
+      "type": "checkbox",
+      "label": "Abilita la gestione delle scadenze pagamenti sulle Estimate",
+      "defaultValue": "T",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "DueDate_Estimate_EnableStdDueDate",
+      "type": "checkbox",
+      "label": "Sulle Estimate, allinea del campo standard Due Date alla prima delle scadenze",
+      "defaultValue": "F",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "DueDate_SalesOrder_EnableInstallments",
+      "type": "checkbox",
+      "label": "Abilita la gestione delle scadenze pagamenti sui Sales Order",
+      "defaultValue": "F",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "DueDate_SalesOrder_EnableStdDueDate",
+      "type": "checkbox",
+      "label": "Sui Sales Order, allinea del campo standard Due Date alla prima delle scadenze",
+      "defaultValue": "F",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "DueDate_PurchaseOrder_EnableInstallments",
+      "type": "checkbox",
+      "label": "Abilita la gestione delle scadenze pagamenti sui Purchase Order",
+      "defaultValue": "F",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "DueDate_PurchaseOrder_EnableStdDueDate",
+      "type": "checkbox",
+      "label": "Sui Purchase Order, allinea del campo standard Due Date alla prima delle scadenze",
+      "defaultValue": "F",
+      "container": "fldgrp_installments"
+    },
+    {
+      "id": "fldgrp_numeratori_transazioni",
+      "type": "_tab",
+      "label": "Numeratori transazioni"
+    },
+    {
+      "id": "fldgrp_protocol_list",
+      "type": "_fieldgroup",
+      "label": "Lista Protocolli",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_vendite",
+      "type": "_fieldgroup",
+      "label": "Documenti di vendita",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_acquisti",
+      "type": "_fieldgroup",
+      "label": "Documenti di acquisto",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_trasporto",
+      "type": "_fieldgroup",
+      "label": "Documenti di trasporto",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "safeSave",
+      "type": "checkbox",
+      "label": "SAFE SAVE MODE",
+      "defaultValue": "F",
+      "container": "fldgrp_protocol_list",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "html_assistantprotmask",
+      "type": "inlinehtml",
+      "label": "Table Masks",
+      "defaultValue": "",
+      "container": "fldgrp_protocol_list"
+    },
+    {
+      "id": "mask_table_data",
+      "type": "longtext",
+      "label": "hidden table data",
+      "defaultValue": "{\"TranIDMask_Invoice\":{\"label\":\"Fattura Vendita\",\"refLenField\":\"TranProgLen_Invoice\",\"prefix\":\"\",\"suffix\":\"VE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_CreditMemo\":{\"label\":\"Note Credito Vendita\",\"refLenField\":\"TranProgLen_CreditMemo\",\"prefix\":\"\",\"suffix\":\"VE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_eInvoice\":{\"label\":\"Fattura Vendita Elettronica\",\"refLenField\":\"TranProgLen_eInvoice\",\"prefix\":\"\",\"suffix\":\"E\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_eCreditMemo\":{\"label\":\"Nota Credito Vendita Elettronica\",\"refLenField\":\"TranProgLen_eCreditMemo\",\"prefix\":\"\",\"suffix\":\"E\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossInvoice\":{\"label\":\"Fattura Vendite MOSS\",\"refLenField\":\"TranProgLen_vatMossInvoice\",\"prefix\":\"\",\"suffix\":\"MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCreditMemo\":{\"label\":\"Note Credito Vendite MOSS\",\"refLenField\":\"TranProgLen_vatMossCreditMemo\",\"prefix\":\"\",\"suffix\":\"MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCashSales\":{\"label\":\"Corrispettvi MOSS\",\"refLenField\":\"TranProgLen_vatMossCashSales\",\"prefix\":\"\",\"suffix\":\"CS_MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCashRefund\":{\"label\":\"Reso Corrispettvi MOSS\",\"refLenField\":\"TranProgLen_vatMossCashRefund\",\"prefix\":\"\",\"suffix\":\"CR_MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"RevCh_Invoice_TranIDMask_NazBill\":{\"label\":\"Autofatture Acquisto RevCh Nazionale\",\"refLenField\":\"RevCh_Invoice_TranProgLen_NazBill\",\"prefix\":\"\",\"suffix\":\"AU_NAZ\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_Bill\":{\"label\":\"Fattura e Note Credito Acquisto\",\"refLenField\":\"TranProgLen_Bill\",\"prefix\":\"\",\"suffix\":\"A\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"RevCh_TranIDMask_NazBill\":{\"label\":\"Fattura Acquisto e Note Credito RevCh Nazionale\",\"refLenField\":\"RevCh_TranProgLen_NazBill\",\"prefix\":\"\",\"suffix\":\"RC_NAZ\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_ECBill\":{\"label\":\"Fatture Acquisto e Note Credito RevCh UE\",\"refLenField\":\"tranproglen_ecbill\",\"prefix\":\"\",\"suffix\":\"RC_UE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_NonECBill\":{\"label\":\"Fatture Acquisto e Note Credito RevCh EXUE\",\"refLenField\":\"TranProgLen_NonECBill\",\"prefix\":\"\",\"suffix\":\"RC_EXUE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_DDT\":{\"label\":\"Bolla DTT\",\"refLenField\":\"TranProgLen_DDT\",\"prefix\":\"\",\"suffix\":\"DDT\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"}}",
+      "displayType": "hidden",
+      "container": "fldgrp_protocol_list"
+    },
+    {
+      "id": "TranIDMask_Invoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture di vendita",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_Invoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture di vendita",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_CreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito di vendita",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_CreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito di vendita",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_eInvoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture di vendita elettroniche",
+      "defaultValue": "$Y$/$N$/E",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_eInvoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture di vendita elettroniche",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_eCreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito di vendita elettroniche",
+      "defaultValue": "$Y$/$N$/E",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_eCreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito di vendita elettroniche",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossInvoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossInvoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCashSales",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le cash sales vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCashSales",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle cash sales vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCashRefund",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le cash refund vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCashRefund",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle cash refund vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_Invoice_TranIDMask_NazBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo Autofatture Reverse Charge Nazionale",
+      "defaultValue": "$Y$/$N$/AUTO_REVCH",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_Invoice_TranProgLen_NazBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo Autofatture Reverse Charge Nazionale",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_Bill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto nazionali",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_Bill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto nazionali",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_TranIDMask_NazBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto nazionali Reverse Charge",
+      "defaultValue": "$Y$/$N$/RC",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_TranProgLen_NazBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto nazionali Reverse Charge",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_DDT",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per i DDT",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_trasporto",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_DDT",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo dei DDT",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_trasporto",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_ECBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto UE",
+      "defaultValue": "$Y$/$N$/UE",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_ECBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto UE",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_NonECBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto Extra-UE",
+      "defaultValue": "$Y$/$N$/AU",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_NonECBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto Extra-UE",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "fldgrp_informazioni_one_world",
+      "type": "_tab",
+      "label": "Subsidiaries non IAL"
+    },
+    {
+      "id": "UseOneWorld",
+      "type": "checkbox",
+      "label": "Utilizza modulo OneWorld (sovrascrive parametri non OneWorld)",
+      "defaultValue": "F",
+      "container": "fldgrp_partec_numerazione",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "SubsidiariesConfigList",
+      "type": "multiselect",
+      "label": "Elenco record di configurazione Subsidiary (solo se Utilizza Subsidiary e' selezionato)",
+      "defaultValue": "",
+      "container": "fldgrp_partec_numerazione",
+      "recType": "customrecord_clu_fw6",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "DisableTranid_NonIAL_Invoices",
+      "type": "checkbox",
+      "label": "Per le Invoice, disabilita il campo Number sulle subsidiary non IAL",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_one_world"
+    },
+    {
+      "id": "DisableTranid_NonIAL_CreditMemos",
+      "type": "checkbox",
+      "label": "Per le Credit Memo, disabilita il campo Number sulle subsidiary non IAL",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_one_world"
+    },
+    {
+      "id": "DisableTranid_NonIAL_ItemFulfillments",
+      "type": "checkbox",
+      "label": "Per gli Item Fulfillment, disabilita il campo Number sulle subsidiary non IAL",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_one_world"
+    },
+    {
+      "id": "DisableTranid_NonIAL_CashSales",
+      "type": "checkbox",
+      "label": "Per le Cash Sales, disabilita il campo Number sulle subsidiary non IAL",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_one_world"
+    },
+    {
+      "id": "DisableTranid_NonIAL_CashRefund",
+      "type": "checkbox",
+      "label": "Per le Cash Refund, disabilita il campo Number sulle subsidiary non IAL",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_one_world"
+    },
+    {
+      "id": "fldgrp_informazioni_reverse_charge",
+      "type": "_tab",
+      "label": "Reverse Charge"
+    },
+    {
+      "id": "RevCh_InvoiceCustomer",
+      "type": "select",
+      "label": "Cliente fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "mandatory": true,
+      "recType": "customer"
+    },
+    {
+      "id": "RevCh_InvoiceItem",
+      "type": "select",
+      "label": "Articolo fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "mandatory": true,
+      "recType": "noninventoryitem"
+    },
+    {
+      "id": "RevCh_InvoiceLocation",
+      "type": "select",
+      "label": "Location fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "location"
+    },
+    {
+      "id": "RevCh_InvoiceDepartment",
+      "type": "select",
+      "label": "Department fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "department"
+    },
+    {
+      "id": "RevCh_InvoiceClass",
+      "type": "select",
+      "label": "Class fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "classification"
+    },
+    {
+      "id": "RevCh_Invoice_UseForNonECBillSameNotationOfNazBill",
+      "type": "checkbox",
+      "label": "Usa configurazione delle fatture di vendita per acquisti nazionali anche per acquisti Extra UE",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_InterCompJEBalanceAccount",
+      "type": "select",
+      "label": "Conto di compensazione journal entry intercompany",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "account"
+    },
+    {
+      "id": "RevCh_AutoCloseContraEntryVendorBill",
+      "type": "checkbox",
+      "label": "Chiusura automatica partite vendor bill con la journal entry di giroconto",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_AutoCloseContraEntryVendorCredit",
+      "type": "checkbox",
+      "label": "Chiusura automatica partite vendor credit con la journal entry di giroconto",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_Bill_UseForNazBillSameNotationOfBill",
+      "type": "checkbox",
+      "label": "Usa protocollo differente per fatture di acquisto nazionali reverse charge",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "fldgrp_informazioni_registri",
+      "type": "_tab",
+      "label": "Libri obbligatori"
+    },
+    {
+      "id": "fldgrp_vat_settlement",
+      "type": "_fieldgroup",
+      "label": "Parametri Liquidazione Iva",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "VatStm_Monthly",
+      "type": "checkbox",
+      "label": "Liquidazione iva mensile (unchecked = trimestrale)",
+      "defaultValue": "F",
+      "container": "fldgrp_vat_settlement"
+    },
+    {
+      "id": "VatStm_notApplyInterests",
+      "type": "checkbox",
+      "label": "Non applicare inteseressi se trimestrale",
+      "defaultValue": "F",
+      "container": "fldgrp_vat_settlement"
+    },
+    {
+      "id": "VatStm_TemplateHtml",
+      "type": "select",
+      "label": "Template liquidazione iva Html",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_TemplateExcel",
+      "type": "select",
+      "label": "Template liquidazione iva Excel",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_TemplatePdf",
+      "type": "select",
+      "label": "Template liquidazione iva Pdf",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i file excel e pdf generati",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatStm_VatLiabilityAccount",
+      "type": "select",
+      "label": "Conto Erario conto iva",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_AdvanceVatAccount",
+      "type": "select",
+      "label": "Conto Acconto iva",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_AnnualVatCreditAccount",
+      "type": "select",
+      "label": "Conto Credito iva annuale",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_InterestVatSettlementQuarterlyAccount",
+      "type": "select",
+      "label": "Conto Interessi iva trimestrale",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_VatCredit",
+      "type": "select",
+      "label": "Conto Iva a credito",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_VatDebit",
+      "type": "select",
+      "label": "Conto Iva a debito",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_Search_AllTransactions_AccrualBasis",
+      "type": "text",
+      "label": "Ricerca per l'estrazione delle transazioni (per competenza)",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": false,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "fldgrp_informazioni_vat_register",
+      "type": "_fieldgroup",
+      "label": "Parametri Registro IVA",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "VatReg_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i registri iva generati (pdf)",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_vat_register",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_MaxNumPages",
+      "type": "integer",
+      "label": "Nunero massimo di pagine per file pdf",
+      "defaultValue": 300,
+      "container": "fldgrp_partec_vat_register",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatReg_RootFolder_ClientApp",
+      "type": "text",
+      "label": "Root folder per client app",
+      "defaultValue": "SuiteBundles/Bundle 38750/IALAPPS/Report Browser/",
+      "container": "fldgrp_partec_vat_register",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatRegisterNumberOfLinesPerPage",
+      "type": "integer",
+      "label": "Numero massimo di linee in ogni pagina",
+      "defaultValue": 68,
+      "container": "fldgrp_partec_vat_register",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatReg_Search_AllTransactions",
+      "type": "text",
+      "label": "Ricerca per l'estrazione delle transazioni",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_register",
+      "mandatory": false,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatReg_Search_RegisterStructure",
+      "type": "text",
+      "label": "Ricerca per l'estrazione della struttura del registro",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_register",
+      "mandatory": false,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatReg_AllowFutureYear",
+      "type": "checkbox",
+      "label": "Abilita stampa anni futuri",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_vat_register"
+    },
+    {
+      "id": "VatReg_AllowCurrentYear",
+      "type": "checkbox",
+      "label": "Abilita stampa anno corrente",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_vat_register"
+    },
+    {
+      "id": "VatReg_MaxNumLines",
+      "type": "integer",
+      "label": "Numero massimo di line caricabile in modo sincrono",
+      "defaultValue": 500,
+      "container": "fldgrp_partec_vat_register",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatReg_StartPagePurchases",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Acquisti",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageSales",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Vendite",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageEInvoice",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Vendite Documenti Elettronici",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageVatMoss",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per VAT MOSS",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageCashSales",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Corrispettivi",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "fldgrp_informazioni_general_ledger",
+      "type": "_fieldgroup",
+      "label": "Parametri Libro Giornale",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "GenLedg_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i general ledger generati (pdf)",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_general_ledger",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "GenLedg_MaxNumPages",
+      "type": "integer",
+      "label": "Nunero massimo di pagine per file pdf",
+      "defaultValue": 300,
+      "container": "fldgrp_partec_genledg",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_RootFolder_ClientApp",
+      "type": "text",
+      "label": "Root folder per client app",
+      "defaultValue": "SuiteBundles/Bundle 38750/IALAPPS/Report Browser/",
+      "container": "fldgrp_partec_genledg",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_NumberOfLinesPerPage",
+      "type": "integer",
+      "label": "Numero massimo di linee in ogni pagina",
+      "defaultValue": 68,
+      "container": "fldgrp_partec_genledg",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_Search_AllTransactions",
+      "type": "text",
+      "label": "Ricerca per l'estrazione delle transazioni",
+      "defaultValue": "",
+      "container": "fldgrp_partec_genledg",
+      "mandatory": false,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_Search_RegisterStructure",
+      "type": "text",
+      "label": "Ricerca per l'estrazione della struttura del registro",
+      "defaultValue": "",
+      "container": "fldgrp_partec_genledg",
+      "mandatory": false,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_AllowFutureYear",
+      "type": "checkbox",
+      "label": "Abilita stampa anni futuri",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_AllowCurrentYear",
+      "type": "checkbox",
+      "label": "Abilita stampa anno corrente",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_MaxNumLines",
+      "type": "integer",
+      "label": "Numero massimo di line caricabile in modo sincrono",
+      "defaultValue": 500,
+      "container": "fldgrp_partec_genledg",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "GenLedg_IncrementNumerationPerTransaction",
+      "type": "checkbox",
+      "label": "Incrementa progressivo per ogni transazione (unchecked = per ogni linea)",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_ExcludeZeroAmountTransactions",
+      "type": "checkbox",
+      "label": "Escludi transazioni con Amount = 0",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_StartFromPageNumber",
+      "type": "integer",
+      "label": "Comincia numerazione pagine da",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_StartNumerationFromLineNumber",
+      "type": "integer",
+      "label": "Comincia numerazione registro da",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_StartTotalPageAmountFromAmount",
+      "type": "float",
+      "label": "Comincia totale riporto pagina da",
+      "defaultValue": 0,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "fldgrp_informazioni_Electronic_Declarations",
+      "type": "_tab",
+      "label": "Comunicazioni Telematiche"
+    },
+    {
+      "id": "fldgrp_informazioni_BlackList",
+      "type": "_fieldgroup",
+      "label": "Black List",
+      "container": "fldgrp_informazioni_Electronic_Declarations"
+    },
+    {
+      "id": "fldgrp_sales_invoice",
+      "type": "_fieldgroup",
+      "label": "Black List",
+      "container": "fldgrp_informazioni_Electronic_Declarations"
+    },
+    {
+      "id": "BL_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i File Black List",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_BlackList",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "BL_MaxNumRowFile",
+      "type": "integer",
+      "label": "Numero massimo di linee per ogni File Black List",
+      "defaultValue": 40000,
+      "container": "fldgrp_partec_blacklist",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "BL_MaxFileSize",
+      "type": "integer",
+      "label": "Dimensione massima File Black List (Bytes)",
+      "defaultValue": 5000000,
+      "container": "fldgrp_partec_blacklist",
+      "mandatory": true,
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "useStampOnItem",
+      "type": "checkbox",
+      "label": "Usa bollo sugli Articoli",
+      "defaultValue": "T",
+      "container": "fldgrp_sales_invoice"
+    }
+  ],
+  "CLU_IL_FORMS": [
+    {
+      "id": "UseCustomForm",
+      "type": "checkbox",
+      "label": "Utilizza algoritmo di redirect sui form",
+      "defaultValue": "F"
+    },
+    {
+      "id": "ExcludedTransactionForms",
+      "type": "multiselect",
+      "label": "Non eseguire redirect su questi transaction form",
+      "defaultValue": "",
+      "displaySize": {
+        "width": 60,
+        "height": 10
+      },
+      "recType": "-171"
+    },
+    {
+      "id": "ExcludedEntryForms",
+      "type": "multiselect",
+      "label": "Non eseguire redirect su questi entity form",
+      "defaultValue": "",
+      "displaySize": {
+        "width": 60,
+        "height": 10
+      },
+      "recType": "-167"
+    },
+    {
+      "id": "fldgrp_form_transaction",
+      "type": "_tab",
+      "label": "Form per le transazioni"
+    },
+    {
+      "id": "VendorBill_Standard",
+      "type": "select",
+      "label": "Standard Vendor Bill Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "VendorBill_Italian",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Aquisto Italiano",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "VendorBill_Italian_Prest_Occ",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Aquisto Prest. Occ.",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "selfinvoice",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Auto Fattura",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "VendorCredit_Standard",
+      "type": "select",
+      "label": "Standard Vendor Credit Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "VendorCredit_Italian",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Nota di Credito Aquisto Italiano",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "BillPayment_Standard",
+      "type": "select",
+      "label": "Standard Bill Payment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CashRefund_Standard",
+      "type": "select",
+      "label": "Standard Cash Refund Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CashSale_Standard",
+      "type": "select",
+      "label": "Standard Cash Sale Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Cheque_Standard",
+      "type": "select",
+      "label": "Standard Cheque Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CreditCard_Standard_Charge",
+      "type": "select",
+      "label": "Standard Credit Card Charge Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CreditMemo_Standard",
+      "type": "select",
+      "label": "Standard Credit Memo Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CreditMemo_Italian",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Nota di Credito Vendita (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CustomerDeposit_Standard",
+      "type": "select",
+      "label": "Standard Customer Deposit Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CustomerRefund_Standard",
+      "type": "select",
+      "label": "Standard Customer Refund Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Deposit_Standard",
+      "type": "select",
+      "label": "Standard Deposit Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Estimate_Standard",
+      "type": "select",
+      "label": "Standard Estimate Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Estimate_Italian",
+      "type": "select",
+      "label": "Modulo Offerta Italiano",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "EstimateExternal_Standard",
+      "type": "select",
+      "label": "Standard Online Estimate Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ExpenseReport_Standard",
+      "type": "select",
+      "label": "Standard Expense Report Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Inventory_Adjustment",
+      "type": "select",
+      "label": "Standard Inventory Adjustment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "InventoryCostRevaluation_Standard",
+      "type": "select",
+      "label": "Standard Inventory Cost Revaluation Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "InventoryWorksheet_Standard",
+      "type": "select",
+      "label": "Standard Inventory Worksheet Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Standard_Product",
+      "type": "select",
+      "label": "Standard Product Invoice Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_Product",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Vendita Prodotto (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_Service",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Vendita Servizio (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_FinanceCharge",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Oneri Finanziari (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_Professional",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Servizi Professionali (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_Progress",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Progressiva (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Invoice_Italian_ProductShipping",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Accompagnatoria (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ItemFullfillment_Standard",
+      "type": "select",
+      "label": "Standard Item Fullfillment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ItemFullfillment_Italian",
+      "type": "select",
+      "label": "Italian Item Fullfillment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ItemFullfillment_Italian_DeliveryNote",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) DDT (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ItemReceipt_Standard",
+      "type": "select",
+      "label": "Standard Item Receipt Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "JournalEntry_Standard",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Prima Nota (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "JournalEntry_Italian_VendorBill_InUe",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Acquisto - Intra UE (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "JournalEntry_Italian_VendorCredit_InUe",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Nota di Credito Acquisto - Intra UE (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "JournalEntry_Italian_VendorBill_ExUe",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Fattura Acquisto - Extra UE (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "JournalEntry_Italian_VendorCredit_ExUe",
+      "type": "select",
+      "label": "Causale contabile (modulo di compilazione) Nota di Credito Acquisto - Extra UE (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Opportunity_Standard",
+      "type": "select",
+      "label": "Standard Opportunity Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "CustomerPayment_Standard",
+      "type": "select",
+      "label": "Standard Customer Payment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "PaymentExternal_Standard",
+      "type": "select",
+      "label": "Standard Online Payment Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "PurchaseOrder_Standard",
+      "type": "select",
+      "label": "Standard Purchase Order Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ReturnAuthorisation_Standard_Cash",
+      "type": "select",
+      "label": "Standard Return Authorization Cash Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "ReturnAuthorisationExternal_Standard_Cash",
+      "type": "select",
+      "label": "Standard Return Request Cash Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "SalesOrder_Standard",
+      "type": "select",
+      "label": "Standard Sales Order Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "SalesOrder_Italian",
+      "type": "select",
+      "label": "Modulo Ordine di Vendita (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "SalesOrder_Italian_ProgrBilling",
+      "type": "select",
+      "label": "Modulo Ordine di Vendita - Fatturazione Progressiva (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "SalesOrder_Italian_Invoice",
+      "type": "select",
+      "label": "Modulo Ordine di Vendita - Fattura (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "SalesOrder_Italian_CashSale",
+      "type": "select",
+      "label": "Modulo Ordine di Vendita - Corrispettivi (italiano)",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Assembly_Standard_Build",
+      "type": "select",
+      "label": "Standard Assembly build Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "Assembly_Standard_Unbuild",
+      "type": "select",
+      "label": "Standard Assembly unbuild Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "TransferOrder_Standard",
+      "type": "select",
+      "label": "Standard Transfer Order Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "WorkOrder_Standard",
+      "type": "select",
+      "label": "Standard Work Order Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "VendorReturnAuthorisation_Standard",
+      "type": "select",
+      "label": "Standard Vendor Return Authorization Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_transaction",
+      "mandatory": true,
+      "recType": "-171"
+    },
+    {
+      "id": "fldgrp_form_entity",
+      "type": "_tab",
+      "label": "Form per le anagrafiche (entity)"
+    },
+    {
+      "id": "Entity_Standard_Vendor",
+      "type": "select",
+      "label": "Standard Vendor Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Italian_Vendor_Company",
+      "type": "select",
+      "label": "Modulo Fornitore Società Italiana",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Italian_Vendor_Individual",
+      "type": "select",
+      "label": "Modulo Fornitore Individuale Italiano",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Standard_Customer",
+      "type": "select",
+      "label": "Standard Customer Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Italian_Customer_Company",
+      "type": "select",
+      "label": "Modulo Cliente Società Italiana",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Italian_Customer_Individual",
+      "type": "select",
+      "label": "Modulo Cliente Individulale Italiana",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Standard_Partner",
+      "type": "select",
+      "label": "Standard Partner Form",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    },
+    {
+      "id": "Entity_Italian_Partner",
+      "type": "select",
+      "label": "Modulo Agente Commerciale",
+      "defaultValue": "",
+      "container": "fldgrp_form_entity",
+      "mandatory": true,
+      "recType": "-167"
+    }
+  ],
+  "CLU_IL_BANKFLOWS": [
+    {
+      "id": "fldgrp_bankflow_parameter",
+      "type": "_tab",
+      "label": "Parametri Bank Flow"
+    },
+    {
+      "id": "fldgrp_bankflow_general_parameter",
+      "type": "_fieldgroup",
+      "label": "Parametri generali",
+      "container": "fldgrp_bankflow_parameter"
+    },
+    {
+      "id": "RiBa_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i file",
+      "defaultValue": "",
+      "container": "fldgrp_bankflow_general_parameter",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "fldgrp_bankflow_sepadd_parameter",
+      "type": "_fieldgroup",
+      "label": "Parametri SEPA Direct Debit",
+      "container": "fldgrp_bankflow_parameter"
+    },
+    {
+      "id": "BankFlow_SDDSenderNotificationEmployeeId",
+      "type": "select",
+      "label": "Mittente notifiche email SEPA DD",
+      "defaultValue": "",
+      "container": "fldgrp_bankflow_sepadd_parameter",
+      "mandatory": true,
+      "recType": "employee"
+    },
+    {
+      "id": "fldgrp_bankflow_ct_parameter",
+      "type": "_fieldgroup",
+      "label": "Parametri SEPA Credit Transfer",
+      "container": "fldgrp_bankflow_parameter"
+    },
+    {
+      "id": "BankFlow_sctdetailedremettanceinformations",
+      "type": "checkbox",
+      "label": "Informazioni sul pagamento",
+      "defaultValue": "F",
+      "container": "fldgrp_bankflow_ct_parameter"
+    },
+    {
+      "id": "BankFlow_approval_routing",
+      "type": "checkbox",
+      "label": "Gestire flussi di approvazione",
+      "defaultValue": "F",
+      "container": "fldgrp_bankflow_general_parameter"
+    }
+  ],
+  "CLU_IL_SUBSIDIARY": [
+    {
+      "id": "SubsidiaryId",
+      "type": "select",
+      "label": "Subsidiary",
+      "defaultValue": "",
+      "mandatory": true,
+      "recType": "subsidiary"
+    },
+    {
+      "id": "fldgrp_parametri_tecnici",
+      "type": "_tab",
+      "label": "Technical Parameters"
+    },
+    {
+      "id": "fldgrp_partec_vat_settlement",
+      "type": "_fieldgroup",
+      "label": "Vat Settlement",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_genledg",
+      "type": "_fieldgroup",
+      "label": "General Ledger",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_generali",
+      "type": "_fieldgroup",
+      "label": "General",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_entity",
+      "type": "_fieldgroup",
+      "label": "Entities",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_numerazione",
+      "type": "_fieldgroup",
+      "label": "Numbering",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_partec_blacklist",
+      "type": "_fieldgroup",
+      "label": "Black List",
+      "container": "fldgrp_parametri_tecnici"
+    },
+    {
+      "id": "fldgrp_numeratori_transazioni",
+      "type": "_tab",
+      "label": "Numeratori transazioni"
+    },
+    {
+      "id": "fldgrp_protocol_list",
+      "type": "_fieldgroup",
+      "label": "Lista Protocolli",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_vendite",
+      "type": "_fieldgroup",
+      "label": "Documenti di vendita",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_acquisti",
+      "type": "_fieldgroup",
+      "label": "Documenti di acquisto",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "fldgrp_nuemratori_doc_trasporto",
+      "type": "_fieldgroup",
+      "label": "Documenti di trasporto",
+      "container": "fldgrp_numeratori_transazioni"
+    },
+    {
+      "id": "safeSave",
+      "type": "checkbox",
+      "label": "SAFE SAVE MODE",
+      "defaultValue": "T",
+      "container": "fldgrp_protocol_list",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "html_assistantprotmask",
+      "type": "inlinehtml",
+      "label": "Table Masks",
+      "defaultValue": "",
+      "container": "fldgrp_protocol_list"
+    },
+    {
+      "id": "mask_table_data",
+      "type": "longtext",
+      "label": "hidden table data",
+      "defaultValue": "{\"TranIDMask_Invoice\":{\"label\":\"Fattura Vendita\",\"refLenField\":\"TranProgLen_Invoice\",\"prefix\":\"\",\"suffix\":\"VE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_CreditMemo\":{\"label\":\"Note Credito Vendita\",\"refLenField\":\"TranProgLen_CreditMemo\",\"prefix\":\"\",\"suffix\":\"VE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_eInvoice\":{\"label\":\"Fattura Vendita Elettronica\",\"refLenField\":\"TranProgLen_eInvoice\",\"prefix\":\"\",\"suffix\":\"E\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_eCreditMemo\":{\"label\":\"Nota Credito Vendita Elettronica\",\"refLenField\":\"TranProgLen_eCreditMemo\",\"prefix\":\"\",\"suffix\":\"E\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossInvoice\":{\"label\":\"Fattura Vendite MOSS\",\"refLenField\":\"TranProgLen_vatMossInvoice\",\"prefix\":\"\",\"suffix\":\"MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCreditMemo\":{\"label\":\"Note Credito Vendite MOSS\",\"refLenField\":\"TranProgLen_vatMossCreditMemo\",\"prefix\":\"\",\"suffix\":\"MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCashSales\":{\"label\":\"Corrispettvi MOSS\",\"refLenField\":\"TranProgLen_vatMossCashSales\",\"prefix\":\"\",\"suffix\":\"CS_MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_vatMossCashRefund\":{\"label\":\"Reso Corrispettvi MOSS\",\"refLenField\":\"TranProgLen_vatMossCashRefund\",\"prefix\":\"\",\"suffix\":\"CR_MOSS\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"RevCh_Invoice_TranIDMask_NazBill\":{\"label\":\"Autofatture Acquisto RevCh Nazionale\",\"refLenField\":\"RevCh_Invoice_TranProgLen_NazBill\",\"prefix\":\"\",\"suffix\":\"AU_NAZ\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_Bill\":{\"label\":\"Fattura e Note Credito Acquisto\",\"refLenField\":\"TranProgLen_Bill\",\"prefix\":\"\",\"suffix\":\"A\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"RevCh_TranIDMask_NazBill\":{\"label\":\"Fattura Acquisto e Note Credito RevCh Nazionale\",\"refLenField\":\"RevCh_TranProgLen_NazBill\",\"prefix\":\"\",\"suffix\":\"RC_NAZ\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_ECBill\":{\"label\":\"Fatture Acquisto e Note Credito RevCh UE\",\"refLenField\":\"tranproglen_ecbill\",\"prefix\":\"\",\"suffix\":\"RC_UE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_NonECBill\":{\"label\":\"Fatture Acquisto e Note Credito RevCh EXUE\",\"refLenField\":\"TranProgLen_NonECBill\",\"prefix\":\"\",\"suffix\":\"RC_EXUE\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"},\"TranIDMask_DDT\":{\"label\":\"Bolla DTT\",\"refLenField\":\"TranProgLen_DDT\",\"prefix\":\"\",\"suffix\":\"DDT\",\"layout\":\"0\",\"numOfDigit\":\"\",\"separator\":\"\",\"preview\":\"\",\"techpreview\":\"\",\"current\":\"\",\"currentLen\":\"\"}}",
+      "displayType": "hidden",
+      "container": "fldgrp_protocol_list"
+    },
+    {
+      "id": "TranIDMask_Invoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture di vendita",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_Invoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture di vendita",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_CreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito di vendita",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_CreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito di vendita",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_eInvoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture di vendita elettroniche",
+      "defaultValue": "$Y$/$N$/E",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_eInvoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture di vendita elettroniche",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_eCreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito di vendita elettroniche",
+      "defaultValue": "$Y$/$N$/E",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_eCreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito di vendita elettroniche",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossInvoice",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossInvoice",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCreditMemo",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le note di credito vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCreditMemo",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle note di credito vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCashSales",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le cash sales vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCashSales",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle cash sales vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_vatMossCashRefund",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le cash refund vat moss",
+      "defaultValue": "$Y$/$N$/MOSS",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_vatMossCashRefund",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle cash refund vat moss",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_Invoice_TranIDMask_NazBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo Autofatture Reverse Charge Nazionale",
+      "defaultValue": "$Y$/$N$/AUTO_REVCH",
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_Invoice_TranProgLen_NazBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo Autofatture Reverse Charge Nazionale",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_vendite",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_Bill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto nazionali",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_Bill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto nazionali",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_TranIDMask_NazBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto nazionali Reverse Charge",
+      "defaultValue": "$Y$/$N$/RC",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "RevCh_TranProgLen_NazBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto nazionali Reverse Charge",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_DDT",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per i DDT",
+      "defaultValue": "$Y$/$N$",
+      "container": "fldgrp_nuemratori_doc_trasporto",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_DDT",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo dei DDT",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_trasporto",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_ECBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto UE",
+      "defaultValue": "$Y$/$N$/UE",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_ECBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto UE",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranIDMask_NonECBill",
+      "type": "text",
+      "label": "Maschera per il numero di protocollo per le fatture / note di credito di acquisto Extra-UE",
+      "defaultValue": "$Y$/$N$/AU",
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "TranProgLen_NonECBill",
+      "type": "integer",
+      "label": "Lunghezza del progressivo nel numero di protocollo delle fatture / note di credito di acquisto Extra-UE",
+      "defaultValue": 4,
+      "container": "fldgrp_nuemratori_doc_acquisti",
+      "displayType": "hidden",
+      "onlyForAdmin": true,
+      "mandatory": true
+    },
+    {
+      "id": "fldgrp_informazioni_reverse_charge",
+      "type": "_tab",
+      "label": "Reverse Charge"
+    },
+    {
+      "id": "RevCh_InvoiceCustomer",
+      "type": "select",
+      "label": "Cliente fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "mandatory": true,
+      "recType": "customer"
+    },
+    {
+      "id": "RevCh_InvoiceItem",
+      "type": "select",
+      "label": "Articolo fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "mandatory": true,
+      "recType": "noninventoryitem"
+    },
+    {
+      "id": "RevCh_InvoiceLocation",
+      "type": "select",
+      "label": "Location fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "location"
+    },
+    {
+      "id": "RevCh_InvoiceDepartment",
+      "type": "select",
+      "label": "Department fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "department"
+    },
+    {
+      "id": "RevCh_InvoiceClass",
+      "type": "select",
+      "label": "Class fatture di vendita",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "classification"
+    },
+    {
+      "id": "RevCh_Invoice_UseForNonECBillSameNotationOfNazBill",
+      "type": "checkbox",
+      "label": "Usa configurazione delle fatture di vendita per acquisti nazionali anche per acquisti Extra UE",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_InterCompJEBalanceAccount",
+      "type": "select",
+      "label": "Conto di compensazione journal entry intercompany",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_reverse_charge",
+      "recType": "account"
+    },
+    {
+      "id": "RevCh_AutoCloseContraEntryVendorBill",
+      "type": "checkbox",
+      "label": "Chiusura automatica partite vendor bill con la journal entry di giroconto",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_AutoCloseContraEntryVendorCredit",
+      "type": "checkbox",
+      "label": "Chiusura automatica partite vendor credit con la journal entry di giroconto",
+      "defaultValue": "T",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "RevCh_Bill_UseForNazBillSameNotationOfBill",
+      "type": "checkbox",
+      "label": "Usa protocollo differente per fatture di acquisto nazionali reverse charge",
+      "defaultValue": "F",
+      "container": "fldgrp_informazioni_reverse_charge"
+    },
+    {
+      "id": "fldgrp_informazioni_registri",
+      "type": "_tab",
+      "label": "Libri obbligatori"
+    },
+    {
+      "id": "fldgrp_vat_settlement",
+      "type": "_fieldgroup",
+      "label": "Parametri Liquidazione Iva",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "VatStm_Monthly",
+      "type": "checkbox",
+      "label": "Liquidazione iva mensile (unchecked = trimestrale)",
+      "defaultValue": "F",
+      "container": "fldgrp_vat_settlement"
+    },
+    {
+      "id": "VatStm_notApplyInterests",
+      "type": "checkbox",
+      "label": "Non applicare inteseressi se trimestrale",
+      "defaultValue": "F",
+      "container": "fldgrp_vat_settlement"
+    },
+    {
+      "id": "VatStm_TemplateHtml",
+      "type": "select",
+      "label": "Template liquidazione iva Html",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_TemplateExcel",
+      "type": "select",
+      "label": "Template liquidazione iva Excel",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_TemplatePdf",
+      "type": "select",
+      "label": "Template liquidazione iva Pdf",
+      "defaultValue": "",
+      "container": "fldgrp_partec_vat_settlement",
+      "mandatory": true,
+      "recType": "customrecord_clu_fw7",
+      "displayType": "hidden",
+      "onlyForAdmin": true
+    },
+    {
+      "id": "VatStm_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i file excel e pdf generati",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatStm_VatLiabilityAccount",
+      "type": "select",
+      "label": "Conto Erario conto iva",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_AdvanceVatAccount",
+      "type": "select",
+      "label": "Conto Acconto iva",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_AnnualVatCreditAccount",
+      "type": "select",
+      "label": "Conto Credito iva annuale",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_InterestVatSettlementQuarterlyAccount",
+      "type": "select",
+      "label": "Conto Interessi iva trimestrale",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_VatCredit",
+      "type": "select",
+      "label": "Conto Iva a credito",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "VatStm_VatDebit",
+      "type": "select",
+      "label": "Conto Iva a debito",
+      "defaultValue": "",
+      "container": "fldgrp_vat_settlement",
+      "mandatory": true,
+      "recType": "account"
+    },
+    {
+      "id": "fldgrp_informazioni_vat_register",
+      "type": "_fieldgroup",
+      "label": "Parametri Registro IVA",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "VatReg_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i registri iva generati (pdf)",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_vat_register",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPagePurchases",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Acquisti",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageSales",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Vendite",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageEInvoice",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Vendite Documenti Elettronici",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageVatMoss",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per VAT MOSS",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "VatReg_StartPageCashSales",
+      "type": "integer",
+      "label": "Comincia Numerazione Pagine Da per Corrispettivi",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_vat_register",
+      "displayType": "normal"
+    },
+    {
+      "id": "fldgrp_informazioni_general_ledger",
+      "type": "_fieldgroup",
+      "label": "Parametri Libro Giornale",
+      "container": "fldgrp_informazioni_registri"
+    },
+    {
+      "id": "GenLedg_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i general ledger generati (pdf)",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_general_ledger",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    },
+    {
+      "id": "GenLedg_StartFromPageNumber",
+      "type": "integer",
+      "label": "Comincia numerazione pagine da",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_StartNumerationFromLineNumber",
+      "type": "integer",
+      "label": "Comincia numerazione registro da",
+      "defaultValue": 1,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "GenLedg_StartTotalPageAmountFromAmount",
+      "type": "float",
+      "label": "Comincia totale riporto pagina da",
+      "defaultValue": 0,
+      "container": "fldgrp_informazioni_general_ledger"
+    },
+    {
+      "id": "fldgrp_informazioni_Electronic_Declarations",
+      "type": "_tab",
+      "label": "Comunicazioni Telematiche"
+    },
+    {
+      "id": "fldgrp_informazioni_BlackList",
+      "type": "_fieldgroup",
+      "label": "Black List",
+      "container": "fldgrp_informazioni_Electronic_Declarations"
+    },
+    {
+      "id": "BL_FolderId",
+      "type": "select",
+      "label": "Cartella in cui salvare i File Black List",
+      "defaultValue": "",
+      "container": "fldgrp_informazioni_BlackList",
+      "mandatory": true,
+      "recType": "savedsearch",
+      "ssId": "customsearch_clu_fw_configfolders",
+      "displayType": "normal"
+    }
+  ]
+}

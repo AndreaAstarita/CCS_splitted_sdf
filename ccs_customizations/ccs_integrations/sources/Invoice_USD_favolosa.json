@@ -1,0 +1,60 @@
+{
+    "entity": {
+        "customer__externalid": "FA4725988"
+    },
+    "subsidiary": {
+        "internalId": 3
+    },
+    "externalid": "FA7151",
+    "trandate": "19/12/2022",
+    "currency": {
+        "internalId": 4
+    },
+    "terms": {
+        "internalId": 8
+    },
+    "custbody_clu_il59": {
+        "internalId": 101
+    },
+    "location": {
+        "location__externalid": 80
+    },
+    "department": {
+        "department__externalid": 5220
+    },
+    "class": {
+        "classification__externalid": "433416"
+    },
+    "memo": "COSTA FAVOLOSA",
+    "item": [
+        {
+            "line": 0,
+            "item": {
+                "internalId": 35
+            },
+            "rate": 282.21,
+            "quantity": 1,
+            "taxcode": {
+                "internalId": 34
+            },
+            "department": {
+                "department__externalid": 5220
+            },
+            "class": {
+                "classification__externalid": "433416"
+            },
+            "location": {
+                "location__externalid": 80
+            },
+            "cseg_dlt_ccs_v_sapi": {
+                "customrecord_cseg_dlt_ccs_v_sapi__externalid": 80243
+            },
+            "custcol_ccs_booking": "28273106",
+            "custcol_ccs_data_commissioni": "19/12/2022",
+            "custcol_ccs_importo_comm": 0.0,
+            "custcol_ccs_curr_amount": 0.0,
+            "custcol_ccs_exch_rate": 0.990197,
+            "custcol_ccs_orig_currency": "USD"
+        }
+    ]
+}

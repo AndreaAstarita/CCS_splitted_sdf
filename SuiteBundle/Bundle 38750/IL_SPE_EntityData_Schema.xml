@@ -1,0 +1,52 @@
+<IdentificativiFiscali>
+    <% if (declarationType == 'DTR') { %>
+        <IdFiscaleIVA>
+        <IdPaese><%=entityData.countryCode%></IdPaese>
+        <IdCodice><%=entityData.vatRegNumber%></IdCodice>
+        </IdFiscaleIVA>
+    <% } else { %>
+        <%if(entityData.vatRegNumber){%>
+            <%if(typeof (entityData.vatRegNumber[0]) != 'undefined'){%>
+                <%if((entityData.vatRegNumber[0] != '8' && entityData.vatRegNumber[0] != '9') || entityData.countryCode != 'IT'){%>
+                    <IdFiscaleIVA>
+                    <IdPaese><%=entityData.countryCode%></IdPaese>
+                    <IdCodice><%=entityData.vatRegNumber%></IdCodice>
+                    </IdFiscaleIVA>
+                <%}%>
+            <%}%>
+        <%}%>
+    <% } %>
+    <%if(entityData.countryCode == 'IT' || (entityData.isPerson && !entityData.isIndividualCompany)){%>
+        <%if(entityData.fiscalCode){%>
+            <CodiceFiscale><%=entityData.fiscalCode%></CodiceFiscale>
+        <%}%>
+    <%}%>
+</IdentificativiFiscali>
+<AltriDatiIdentificativi>
+    <%if(typeof (entityData.companyName) != 'undefined'){%><Denominazione><%=CluNlapiEscapeXML(entityData.companyName)%></Denominazione><%}%>
+    <%if(typeof (entityData.firstName) != 'undefined'){%><Nome><%=CluNlapiEscapeXML(entityData.firstName)%></Nome><%}%>
+    <%if(typeof (entityData.lastName) != 'undefined'){%><Cognome><%=CluNlapiEscapeXML(entityData.lastName)%></Cognome><%}%>
+    <Sede>
+    <Indirizzo><%=CluNlapiEscapeXML(entityData.headquarters.address)%></Indirizzo>
+    <%if(typeof (entityData.headquarters.city) != 'undefined'){%><Comune><%=CluNlapiEscapeXML(entityData.headquarters.city)%></Comune><%}%>
+    <Nazione><%=CluNlapiEscapeXML(entityData.headquarters.countryCode)%></Nazione>
+    </Sede>
+    <%if(typeof (entityData.stableOrganization) != 'undefined'){%>
+    <StabileOrganizzazione>
+        <Indirizzo><%=CluNlapiEscapeXML(entityData.stableOrganization.address)%></Indirizzo>
+        <%if(typeof (entityData.stableOrganization.city) != 'undefined'){%><Comune><%=CluNlapiEscapeXML(entityData.stableOrganization.city)%></Comune><%}%>
+        <Nazione><%=CluNlapiEscapeXML(entityData.stableOrganization.countryCode)%></Nazione>
+    </StabileOrganizzazione>
+    <%}%>
+    <%if(typeof (entityData.fiscalRepresentative) != 'undefined'){%>
+    <RappresentanteFiscale>
+        <IdFiscaleIVA>
+            <IdPaese><%=entityData.fiscalRepresentative.countryCode%></IdPaese>
+            <IdCodice><%=entityData.fiscalRepresentative.vatRegNumber%></IdCodice>
+        </IdFiscaleIVA>
+        <%if(typeof (entityData.fiscalRepresentative.companyName) != 'undefined'){%><Denominazione><%=CluNlapiEscapeXML(entityData.fiscalRepresentative.companyName)%></Denominazione><%}%>
+        <%if(typeof (entityData.fiscalRepresentative.firstName) != 'undefined'){%><Nome><%=CluNlapiEscapeXML(entityData.fiscalRepresentative.firstName)%></Nome><%}%>
+        <%if(typeof (entityData.fiscalRepresentative.lastName) != 'undefined'){%><Cognome><%=CluNlapiEscapeXML(entityData.fiscalRepresentative.lastName)%></Cognome><%}%>
+    </RappresentanteFiscale>
+    <%}%>
+</AltriDatiIdentificativi>

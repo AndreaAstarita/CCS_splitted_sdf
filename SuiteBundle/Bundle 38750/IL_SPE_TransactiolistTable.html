@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js">
+<style>
+    .table-header {
+        font-weight:bold;
+        background-color:#F5F5F5;
+    }
+    .active-line {
+        background-color: #d9edf7;
+    }
+</style>
+<table width="100%" style="margin-top:20px"  border="0" cellpadding="2" cellspacing="1">
+    <%if(operation == 'a' || operation == 'r'){%>
+    <tr>
+        <td>
+            <div class="alert alert-danger">
+                <strong>Attenzione!</strong> <br/> Per generare <%if(operation == 'a'){%> l'annullamento <%} else{%> la rettifica <%}%>per l'intera dichiarazione, non selezionare alcuna transazione
+            </div>
+        </td>
+    </tr>
+    <%}%>
+    <tr>
+        <td>
+            <table id="transList" width="100%" style="margin-top:20px;" class="table table-bordered">
+                <tr>
+                </tr><tr>
+                    <% if (operation != 'v') { %>
+                <th class="table-header" style="text-align: center; width:50px;"><input id="chkAllChkBoxes" type="checkbox" name="chkAllChkBoxes" onchange="checkAll(this)"></th>
+                <% } %>
+                    <th class="table-header" style="width:50px"> # </th>
+                    <th class="table-header">Transaction Number</th>
+                <% if (operation == 'v') { %>
+                <th class="table-header">Entity</th>
+                <% } %>
+                    <th class="table-header">Transaction InternalId</th>
+                </tr>
+                <% for(var i = 0; i < transaction.length; i++){ %>
+                <tr id="line_<%=transaction[i].positionNumber %>">
+                    <% if (operation != 'v') { %>
+                    <td class="table-cell" style="text-align: center;"><input type="checkbox" id="chk_<%=transaction[i].positionNumber %>" onchange="selectLine(<%=transaction[i].positionNumber %>)"></td>
+                    <%}%>
+                    <td class="table-cell" id="positionNumber_<%=transaction[i].positionNumber %>"><%=transaction[i].positionNumber%></td>
+                    <td class="table-cell" id="documentNumber_<%=transaction[i].positionNumber %>"><%=transaction[i].documentNumber%></td>
+                    <% if (operation == 'v') { %>
+                    <td class="table-cell"><%=transaction[i].entityName%></td>
+                    <% } %>
+                    <td class="table-cell" id="internalId_<%=transaction[i].positionNumber %>"><%=transaction[i].internalId%></td>
+                </tr>
+                <% }; %>
+            </table>
+        </td>
+    </tr>
+</table>

@@ -1,0 +1,2 @@
+<IdFile><%=cancellation.transmissionId%></IdFile>
+<%if(typeof (cancellation.positionId) != 'undefined'){%><Posizione><%=cancellation.positionId%></Posizione> <%}%>

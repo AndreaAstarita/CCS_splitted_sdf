@@ -1,0 +1,1006 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script>
+	var FilterTCodes = function (value) {
+
+		if (value) {
+			HideNonErrorTCodesOnPageInit()
+		} else {
+			ShowNonErrorTCodesOnPageInit()
+		}
+
+	};
+
+
+	var HideNonErrorTCodesOnPageInit = function () {
+
+		var elements = document.getElementsByClassName("TCodesNoErrors")
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = 'none';
+		}
+
+		var elements = document.getElementsByClassName("TCodesErrors")
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+	}
+
+	var ShowNonErrorTCodesOnPageInit = function () {
+
+		var elements = document.getElementsByClassName("TCodesNoErrors")
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+
+		var elements = document.getElementsByClassName("TCodesErrors")
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+	}
+
+	var FilterSub = function (value) {
+
+		if (value) {
+			HideNonErrorSubOnPageInit()
+		} else {
+			ShowNonErrorSubOnPageInit()
+		}
+
+	};
+
+	var HideNonErrorSubOnPageInit = function () {
+
+		var elements = document.getElementsByClassName("SubNoErrors");
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = 'none';
+		}
+
+		var elements = document.getElementsByClassName("SubErrors");
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+	}
+
+	var ShowNonErrorSubOnPageInit = function () {
+
+		var elements = document.getElementsByClassName("SubNoErrors");
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+
+		var elements = document.getElementsByClassName("SubErrors");
+
+		for (var i = 0; i < elements.length; i++) {
+			elements[i].style.display = '';
+		}
+	}
+</script>
+<%
+var vtdUrl = nlapiResolveURL('SUITELET', 'customscript_il_vtd_view', 'customdeploy_il_vtd_view');
+
+function gup(name,url) {
+    name = name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");
+    var regexS = "[\\?&]"+name+"=([^&#]*)";
+    var regex = new RegExp( regexS );
+    var results = regex.exec( url );
+    return results == null ? null : results[1];
+}
+
+var getStatus = function () {
+var scheduledscriptinstanceSearch = nlapiSearchRecord("scheduledscriptinstance", null,
+[
+[
+["script.scriptid", "is", "customscript_il_bigd_report_gener"], "OR", ["script.scriptid",
+"is", "customscript_il_bigd_generate_async_task"
+]
+],
+"AND",
+["status", "anyof", "PENDING", "PROCESSING"]
+],
+[
+new nlobjSearchColumn("datecreated").setSort(false),
+new nlobjSearchColumn("startdate"),
+new nlobjSearchColumn("enddate"),
+new nlobjSearchColumn("queue"),
+new nlobjSearchColumn("status"),
+new nlobjSearchColumn("mapreducestage")
+]
+);
+return scheduledscriptinstanceSearch;
+}
+var STATUS_TASK = getStatus();%>
+<%var manageSecionalsURL = nlapiResolveURL('SUITELET', 'customscript_clu_il_vat_managesectionals', 'customdeploy_clu_il_vat_managesectionals', false) + '&recId=' + nlapiGetRecordId();%>
+<%var ConfigVATURL = nlapiResolveURL('SUITELET', 'customscript_clu_il_manage_vat_config', 'customdeploy_clu_il_manage_vat_config', false);%>
+<%var vatGroupSummaryUrl = nlapiResolveURL('SUITELET', 'customscript_il_vat_group_excel_suitelet', 'customdeploy_il_vat_group_excel_suitelet', false);%>
+<%
+    var isController = false; 
+    var parentVatGroupId; 
+    var isOW = (nlapiGetContext().getSetting('FEATURE', 'SUBSIDIARIES') == 'T');
+    if(isOW){
+        var subsidiariesInfo = nlapiLookupField('subsidiary', SubId, ['custrecord_il_is_group_vat_parent','custrecord_il_group_vat_parent']);
+        if(subsidiariesInfo.custrecord_il_is_group_vat_parent && subsidiariesInfo.custrecord_il_is_group_vat_parent == 'T'){
+            isController = true 
+        }
+    }
+%>
+<%
+var TaxSummaryViewerURL = nlapiResolveURL('SUITELET', 'customscript_clu_il_drawvatsummary', 'customdeploy_clu_il_drawvatsummary', false);
+%><table width="100%" border="0" cellspacing="0" cellpadding="1">
+    <tr>
+        <td>
+
+            <% if (isVat) { %>
+            <% var isDefaultRegister = true; %>
+            <% _.each(registers, function DrawRegisters(register, indexRegister){%>
+            <% if (register.name == 'Default') {
+            isDefaultRegister = true;
+            } else {
+            isDefaultRegister = false;
+            }%>
+            <%
+            var colspan = 14;
+            %>
+            <table id="sortedTable" class="table table-bordered table-striped" style="margin-top:20px" width="100%"
+                   border="0" cellpadding="2" cellspacing="1">
+                <% if (isDefaultRegister) { %><tr>
+                <% colspan += 3 %>
+                <% if (isCluUser) { colspan++; } %>
+
+                <th colspan="<%=colspan%>" nowrap style="font-size:16px;">
+                    <a href="<%=ConfigVATURL%>&subsidiaryId=<%=SubId%>&solarYearId=<%=solarYearId%>"> <button
+                            id="configVat" type="button"
+                            class="btn btn-primary"><%=Dictionary.configVAT%></button></a>
+                    <% if(!STATUS_TASK) { %>
+                    <a data-toggle="modal" data-target="#modalNewTask" data-registerid="<%=register.id%>"> <button
+                            type="button" class="btn btn-primary">Generate VAT Outputs</button>
+                    </a>&nbsp;&nbsp;&nbsp;&nbsp; <% } %>
+                </th>
+
+            </tr><% }%>
+                <% if (isDefaultRegister == false) { %>
+                <tr>
+                    <th colspan="<%=colspan%>" nowrap style="font-size:16px;">
+                        <% if(!STATUS_TASK) { %>
+                        <a data-toggle="modal" data-target="#modalNewTask" data-registerid="<%=register.id%>"> <button
+                                type="button" class="btn btn-primary">Generate VAT Outputs</button>
+                        </a>&nbsp;&nbsp;&nbsp;&nbsp; <% } %>
+                    </th>
+                </tr>
+                <%}%>
+                <tr>
+                    <th colspan="<%=colspan%>" nowrap style="font-size:16px;">
+                        <%=Dictionary.Register%>: <%=register.name%>
+                    </th>
+                </tr>
+                <tr>
+                    <th width="100%" nowrap><strong><%=Dictionary.Period%></strong></th>
+                    <% if (isDefaultRegister) { %>
+                    <th width="100%" nowrap><strong><%=Dictionary.Definitive%></strong></th>
+                    <% if (isCluUser) { %>
+                    <th width="100%" nowrap><strong><%=Dictionary.OldVatSettlement%></strong></th>
+                    <% } %>
+                    <th colspan="2" width="100%" nowrap><b><%=Dictionary.ElectronicVatSettlement%></b></th>
+                    <%};%>
+                    <th width="100%" nowrap><strong><%=Dictionary.From%></strong></th>
+                    <th width="100%" nowrap><strong><%=Dictionary.To%></strong></th>
+                    <% if (isDefaultRegister) { %>
+                        <th colspan="3" width="100%" nowrap><strong><%=Dictionary.VatSettlement%> V1</strong></th>
+                        <th colspan="3" width="100%" nowrap><strong><%=Dictionary.VatSettlement%> V2</strong></th>
+                    <%};%>
+                    <th colspan="1" nowrap><strong><%=Dictionary.VatRegister%></strong></th>
+                    <th colspan="1" width="100%" nowrap><strong>V1</strong></th>
+                    <th colspan="1" width="100%" nowrap><strong>V2</strong></th>
+                    <th colspan="1" width="100%" nowrap><strong>V1</strong></th>
+                    <th colspan="1" width="100%" nowrap><strong>V2</strong></th>
+                </tr>
+                <%var periodIndex = 0;%>
+                <% _.each(SpesometroRecords, function DrawVTDPeriods(SpesometroRecord, indexSpesometri){%>
+                <% _.each(SpesometroRecord.VTDRecords, function DrawVTDPeriods(VTDRecord, indexVTD){%>
+                <% var viewVTDRec = VTDRecord.QuarterCanBeSettledElectronically; %>
+                <% _.each(VTDRecord.taxPeriods, function DrawTaxPeriods(VatSolarPeriod, indexperiodo){%>
+                <% var thereAreErrorsOnCurrentPeriod = false%>
+                <tr>
+                    <%if((VatSolarPeriod.genericCacheErrors || VatSolarPeriod.cacheErrorsByRegister[register.id]|| VatSolarPeriod.genericTranErrors || VatSolarPeriod.tranErrorsByRegister[register.id]) && isCluUser){ %>
+                    <%thereAreErrorsOnCurrentPeriod = true%>
+                    <td width="100%" nowrap class="danger">
+                        <%=VatSolarPeriod.custrecord_clu_il_taxperiodname%>
+                        <br />
+                        <a href="#" data-toggle="collapse" data-target="#errors_<%=VatSolarPeriod.id + '_' + register.id%>"
+                           class="text-danger">Show errors</a>
+                        <div id="errors_<%=VatSolarPeriod.id + '_' + register.id %>" class="collapse">
+                            <%if(VatSolarPeriod.genericTranErrors){%>
+                            <br />
+                            <h5> <b>TRANSACTION GENERIC ERRORS: </b> </h5>
+                            <%=VatSolarPeriod.genericTranErrors%><br />
+                            <%}%>
+                            <%if(VatSolarPeriod.tranErrorsByRegister[register.id]){%>
+                            <br />
+                            <h5> <b>TRANSACTION ERRORS BY SECTIONAL: </b></h5>
+                            <%=VatSolarPeriod.tranErrorsByRegister[register.id]%><br />
+                            <%}%>
+                            <%if(VatSolarPeriod.genericCacheErrors){%>
+                            <br />
+                            <h5> <b>CACHE GENERIC ERRORS: </b></h5><br />
+                            <%=VatSolarPeriod.genericCacheErrors%><br />
+                            <%}%>
+                            <%if(VatSolarPeriod.cacheErrorsByRegister[register.id]){%>
+                            <br />
+                            <h5> <b>CACHE ERRORS BY SECTIONAL: </b></h5>
+                            <%=VatSolarPeriod.cacheErrorsByRegister[register.id]%><br />
+                            <%}%>
+                        </div>
+                    </td>
+                    <%}else{%>
+                    <td width="100%" nowrap>
+                        <%=VatSolarPeriod.custrecord_clu_il_taxperiodname%><% if(STATUS_TASK) { %>    &nbsp;&nbsp;&nbsp;&nbsp;
+                        <%if(scriptStatus[register.id]){%>
+                        <%if(scriptStatus[register.id].periods){%>
+                        <%if(scriptStatus[register.id].periods[VatSolarPeriod.id]){%>
+                        <%=scriptStatus[register.id].periods[VatSolarPeriod.id].status%>
+                        <%}%>
+                        <%}%>
+                        <%}%>
+                        <%}%>
+                    </td>
+                    <%}%>
+                    <% if (isDefaultRegister) { %>
+                    <td width="100%" nowrap>
+                        <input type="checkbox"
+                        <%if(VatSolarPeriod.custrecord_clu_il_definitive == 'T'){%>checked<%}%> id="chk_isdef_<%=periodIndex%>"
+                        name="chk_isdef_<%=periodIndex%>"
+                        onChange="CLU_test(<%=periodIndex%>, this.checked, <%=VTDRecord.taxPeriods.length%>)" />
+                        <input name="hiddenField" type="hidden" id="txt_period_<%=periodIndex%>" value="<%=VatSolarPeriod.id%>">
+                        <%periodIndex++;%>
+                    </td>
+                    <% if (isCluUser) { %>
+                    <td width="100%" nowrap><%if (VatSolarPeriod.VatSettlement.containsVatSet) {%><%=Dictionary.DEFINITIVA%> - <a
+                            target="_blank"
+                            href="<%=VatSolarPeriod.VatSettlement.xlsFileURL%>">EXCEL</a><% } else {%><%=Dictionary.NONDEFINITIVA%><%};%>
+                    </td>
+                    <% } %>
+                    <% if (indexperiodo == 0){%>
+                    <td width="100%" rowspan="<%=VTDRecord.taxPeriods.length%>"><% if (viewVTDRec) { %><a
+                            href="<%=SubsidiariesSolarPeriodUrl%>&id=<%=VTDRecord.id%>"><button type="button"
+                                                                                                class="btn btn-primary btn-xs"><%=Dictionary.GENERATE_VTD%></button></a><% } else { %><%=Dictionary.VTDCantBeDone%><%}%></td>
+                    <td width="100%" rowspan="<%=VTDRecord.taxPeriods.length%>" nowrap>
+                        <%if(typeof VTDRecord.xmlFileUrl != 'undefined'){%>
+                        <a href="<%=VTDRecord.xmlFileUrl%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0"
+                                                                                 class="fileImg" src="<%=xmlIcon%>" /></a>
+                        <br/><br/>              
+                        <a href="<%=(vtdUrl+'&xml_id='+ gup('id',VTDRecord.xmlFileUrl))%>" target="_blank"><button type="button"
+                            class="btn btn-primary btn-xs"><%=Dictionary.VIEW%></button></a>
+                        <%}%>
+                    </td>
+                    <%};%>
+                    <%};%>
+                    <td width="100%" nowrap><%=VatSolarPeriod.custrecord_clu_il_solarperiod_startdate%></td>
+                    <td width="100%" nowrap><%=VatSolarPeriod.custrecord_clu_il_solarperiod_enddate%></td>
+                    <% if (isDefaultRegister) { %>
+                    <td width="100%" nowrap><% if (isDefaultRegister) { %><%=VatSolarPeriod.settlementStatus%><% } else { %> -
+                        <% } %></td>
+                    <td width="100%" nowrap><a
+                            href="<%=TaxSummaryViewerURL%>&periodId=<%=VatSolarPeriod.id%>&solarYearId=<%=VatSolarPeriod.custrecord_clu_il_par_sub_solaryear%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=v"><button
+                            type="button"
+                            class="btn btn-primary btn-xs"><%=Dictionary.VIEW%></button></a><% if (isDefaultRegister) { %><a
+                            href="<%=TaxSummaryViewerURL%>&periodId=<%=VatSolarPeriod.id%>&solarYearId=<%=VatSolarPeriod.custrecord_clu_il_par_sub_solaryear%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=m"><button
+                            style="margin-left: 5px" type="button"
+                            class="btn btn-primary btn-xs"><%=Dictionary.MANAGESETTLEMENT%></button></a><% } %></td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.vatSettlementFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=pdfIcon%>" /></a>
+                        <%});%> </td>
+                    <td width="100%" nowrap><% if (isDefaultRegister) { %><%=VatSolarPeriod.settlementStatus%><% } else { %> -
+                        <% } %></td>
+                    <td width="100%" nowrap><a
+                            href="<%=TaxSummaryViewerURL%>&periodId=<%=VatSolarPeriod.id%>&solarYearId=<%=VatSolarPeriod.custrecord_clu_il_par_sub_solaryear%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=v&getJSON=T"><button
+                            type="button"
+                            class="btn btn-primary btn-xs"><%=Dictionary.VIEW%></button></a>
+                            <!-- Salvo -->
+                            <% if (isController) { %>
+                                <a href="<%=vatGroupSummaryUrl%>&subsidiaryId=<%=SubId%>&solarYearId=<%=solarYearId%>&periodId=<%=VatSolarPeriod.id%>"><button
+                                    type="button" class="btn btn-primary btn-xs">VAT GROUP SUMMARY</button></a>
+                            <% } %>
+                            <% if (isDefaultRegister) { %><a
+                            href="<%=TaxSummaryViewerURL%>&periodId=<%=VatSolarPeriod.id%>&solarYearId=<%=VatSolarPeriod.custrecord_clu_il_par_sub_solaryear%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=m&getJSON=T"><button
+                            style="margin-left: 5px" type="button"
+                            class="btn btn-primary btn-xs"><%=Dictionary.MANAGESETTLEMENT%></button></a><% } %></td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.bigDataVatSettlementFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=pdfIcon%>" /></a>
+                        <%});%> </td>
+                    <%};%>
+                    <td width="100%" nowrap><a
+                            href="<%=manageSecionalsURL + '&register='+register.id + '&solarYear=' + VatSolarPeriod.custrecord_clu_il_par_sub_solaryear + '&taxPeriod=' + VatSolarPeriod.custrecord_clu_il_taxperiod%>"><button
+                            type="button" class="btn btn-primary btn-xs"><%=Dictionary.DETAILEDBYSECTIONAL%></button></a></td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.pdfFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=pdfIcon%>" /></a>
+                        <%});%> </td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.bigDataPdfFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=pdfIcon%>" /></a>
+                        <%});%> </td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.xlsFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=xlsIcon%>" /></a>
+                        <%});%> </td>
+                    <td width="100%" nowrap>
+                        <%_.each(VatSolarPeriod.bigDataXlsFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg"
+                                                                src="<%=xlsIcon%>" /></a>
+                        <%});%> </td>
+                </tr>
+                <%});%>
+                <%});%>
+                <%});%>
+                <%if(!generateAnnualAggregate){%>
+                <tr>
+                    <td width="100%" nowrap><strong><%=fiscalYear%> V2</strong> </td>
+                    <% if (isDefaultRegister) { %>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <% if (isCluUser) { %>
+                    <td width="100%" nowrap></td>
+                    <%};%>
+                    <td width="100%" nowrap></td>
+                    <%};%>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>                    
+                    <% if (isDefaultRegister) { %>
+                        <td width="100%" nowrap></td>
+                        <td width="100%" nowrap></td>
+                        <td width="100%" nowrap></td>
+                        <td width="100%" nowrap></td>
+                        <td width="100%" nowrap>
+                            <a href="<%=TaxSummaryViewerURL%>&solarYearId=<%=solarYearId%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=v&getJSON=T"><button type="button" class="btn btn-primary btn-xs">VIEW</button></a>
+                        </td>
+                        <td width="100%" nowrap>
+                            <%_.each(bigDataAnnualVatSettlementFileURLs[register.id], function(url){%>
+                            <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                            <%});%>
+                        </td>
+                    <%};%>
+                    <td width="100%" nowrap><a href="<%=manageSecionalsURL%>&register=<%=register.id%>&solarYear=<%=solarYearId%>&taxPeriod=<%=taxPeriodsIds.join(',')%>"><button type="button" class="btn btn-primary btn-xs">DETAILED BY SECTIONAL</button></a></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap>
+                        <%_.each(bigDataFiscalYearPdfFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap>
+                        <%_.each(bigDataFiscalYearXlsFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>                    </td>
+                <%}%>
+                <%if(generateAnnualAggregate){%>
+                <tr>
+                    <td width="100%" nowrap><strong><%=fiscalYear%></strong></td>
+                    <% if (isDefaultRegister) { %>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <% if (isCluUser) { %>
+                    <td width="100%" nowrap></td>
+                    <%};%>
+                    <td width="100%" nowrap></td>
+                    <%};%>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap><a
+                            href="<%=TaxSummaryViewerURL%>&solarYearId=<%=solarYearId%>&subsidiaryId=<%=SubId%>&registerId=<%=register.id%>&app=v"><button
+                            type="button" class="btn btn-primary btn-xs">VIEW</button></a></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap></td>
+                    <td width="100%" nowrap>
+                        <%_.each(bigDataAnnualVatSettlementFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%> </td>
+                    <td width="100%" nowrap><a
+                            href="<%=manageSecionalsURL%>&register=<%=register.id%>&solarYear=<%=solarYearId%>&taxPeriod=<%=taxPeriodsIds.join(',')%>"><button
+                            type="button" class="btn btn-primary btn-xs">DETAILED BY SECTIONAL</button></a></td>
+                    <td width="100%" nowrap>
+                        <%_.each(fiscalYearPdfFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%>                    </td>
+                    <td width="100%" nowrap>
+                        <%_.each(bigDataFiscalYearPdfFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%></td>
+                    <td width="100%" nowrap>
+                        <%_.each(fiscalYearXlsFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=xlsIcon%>"/></a>
+                        <%});%>                    </td>
+                    <td width="100%" nowrap>
+                        <%_.each(bigDataFiscalYearXlsFileURLs[register.id], function(url){%>
+                        <a href="<%=url%>" target="_blank"><img width="30" height="30" hspace="0" vspace="0" class="fileImg" src="<%=pdfIcon%>"/></a>
+                        <%});%> </td>
+                </tr>
+                <%}%>
+            </table>
+            <input type="hidden" id="txt_periodslength" value="<%=periodIndex%>">
+            <%});%>
+
+            <%};%>
+
+            <%if(isSpesometro){%>
+            <% if (!SpesometroRecordsArePresent) { %>
+            <button id="EnableSpesometer" style="margin-top: 10px" type="button" class="btn btn-primary">Abilita
+                Spesometro</button>
+            <%}else { %>
+            <table id="sortedTable" class="table table-bordered table-striped" style="margin-top:20px" width="100%" border="0"
+                   cellpadding="2" cellspacing="1">
+                <tr>
+                    <th width="100%" nowrap><b>Periodo</b></th>
+
+                    <th width="100%" nowrap><strong>Inizio</strong></th>
+                    <th width="100%" nowrap><b>Fine</b></th>
+                    <% if (isSpesometro) { %>
+                    <% if (nlapiGetRecordType() != 'customrecord_clu_il_vat_telematic_declar' && nlapiGetRecordType() != 'customrecord_clu_il_spe_period_declarati' && SpesometroRecordsArePresent) { %>
+                    <th width="100%" nowrap><b>Comunicazione dati fatture</b></th>
+                    <%};%>
+                    <%};%>
+                </tr>
+                <% _.each(SpesometroRecords, function DrawVTDPeriods(SpesometroRecord, indexSpesometri){%>
+                <% _.each(SpesometroRecord.VTDRecords, function DrawVTDPeriods(VTDRecord, indexVTD){%>
+                <%var viewVTDRec = true; %>
+                <%for(var i = 0 ; i < VTDRecord.taxPeriods.length; i++){ %>
+                <%if(!VTDRecord.taxPeriods[i].VatSettlement.containsVatSet){viewVTDRec = false;} %>
+                <%}%>
+                <% _.each(VTDRecord.taxPeriods, function DrawTaxPeriods(VatSolarPeriod, indexperiodo){%>
+                <% var currentTaxPeriodId = VatSolarPeriod.custrecord_clu_il_taxperiod;%>
+                <tr>
+                    <td width="100%" nowrap><%=VatSolarPeriod.custrecord_clu_il_taxperiodname%></td>
+                    <td width="100%" nowrap><%=VatSolarPeriod.custrecord_clu_il_solarperiod_startdate%></td>
+                    <td width="100%" nowrap><%=VatSolarPeriod.custrecord_clu_il_solarperiod_enddate%></td>
+                    <% if (nlapiGetRecordType() != 'customrecord_clu_il_vat_telematic_declar' && nlapiGetRecordType() != 'customrecord_clu_il_spe_period_declarati') { %>
+
+                    <% if (isSpesometro) { %>
+                    <% if (indexVTD == 0 && indexperiodo == 0 && SpesometroRecordsArePresent){%>
+                    <td width="100%" rowspan="<%=SpesometroRecord.taxPeriodsIds.length%>" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="1">
+                            <tr>
+                                <td nowrap style="padding: 2px"><strong>Documenti emessi (DTE)</strong></td>
+                            </tr>
+                            <%var currentType = 'DTE';%>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <select name="select_<%=currentTaxPeriodId+currentType%>"
+                                            style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;"
+                                            class="form-control normal">
+                                        <option value=""></option>
+                                        <% if (typeof SpesometroRecord.Files_GrpByType[currentType] != 'undefined') { %>
+                                        <% _.each(SpesometroRecord.Files_GrpByType[currentType], function DrawSpesFilesList(SpesometroTypeFile, indexspestypefiles){%>
+                                        <%if((SpesometroRecord.Files_GrpByType[currentType].length - 1) == indexspestypefiles){%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>' selected="selected">
+                                            <%=SpesometroTypeFile.name%></option>
+                                        <%}else{%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>'><%=SpesometroTypeFile.name%>
+                                        </option>
+                                        <%}%>
+                                        <%});%>
+                                        <%}%>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>" value=""
+                                            class="btn btn-primary btn-xs">SCARICA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=ViewSpesometroUrl%>" class="btn btn-info btn-xs">VISUALIZZA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=AnnullaSpesometroUrl%>" class="btn btn-danger btn-xs">ANNULLA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=RettificaSpesometroUrl%>"
+                                            class="btn btn-warning btn-xs">RETTIFICA</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <% if (overAllTaxCodesError || overSubsidiaryError) { %>
+                                    <a class="btn btn-success btn-xs" disabled>GENERA DICHIARAZIONE</a><br />
+                                    <span style="color:#FF3300"><strong>Sono presenti errori nella configurazione dei codici IVA
+                                    o nei dati della subsidiary</strong></span>
+                                    <% } else {%>
+                                    <a href="<%=GeneraSpesometroUrlDTE%>&id=<%=SpesometroRecord.id%>"
+                                       class="btn btn-success btn-xs">GENERA DICHIARAZIONE</a>
+                                    <% } %>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td height="5" nowrap></td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px"><strong>Documenti ricevuti (DTR)</strong></td>
+                            </tr>
+                            <% var currentType = 'DTR'; %>
+
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <select name="select_<%=currentTaxPeriodId+currentType%>"
+                                            style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;"
+                                            class="form-control normal">
+                                        <option value=""></option>
+                                        <% if (typeof SpesometroRecord.Files_GrpByType[currentType] != 'undefined') { %>
+                                        <% _.each(SpesometroRecord.Files_GrpByType[currentType], function DrawSpesFilesList(SpesometroTypeFile, indexspestypefiles){%>
+                                        <%if((SpesometroRecord.Files_GrpByType[currentType].length - 1) == indexspestypefiles){%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>' selected="selected">
+                                            <%=SpesometroTypeFile.name%></option>
+                                        <%}else{%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>'><%=SpesometroTypeFile.name%>
+                                        </option>
+                                        <%}%>
+                                        <%});%>
+                                        <%}%>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>" value=""
+                                            class="btn btn-primary btn-xs">SCARICA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=ViewSpesometroUrl%>" class="btn btn-info btn-xs">VISUALIZZA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=AnnullaSpesometroUrl%>" class="btn btn-danger btn-xs">ANNULLA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=RettificaSpesometroUrl%>"
+                                            class="btn btn-warning btn-xs">RETTIFICA</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <% if (overAllTaxCodesError || overSubsidiaryError) { %>
+                                    <a class="btn btn-success btn-xs" disabled>GENERA DICHIARAZIONE</a><br />
+                                    <span style="color:#FF3300"><strong>Sono presenti errori nella configurazione dei codici IVA
+                                    o nei dati della subsidiary</strong></span>
+                                    <% } else {%>
+                                    <a href="<%=GeneraSpesometroUrlDTR%>&id=<%=SpesometroRecord.id%>"
+                                       class="btn btn-success btn-xs">GENERA DICHIARAZIONE</a>
+                                    <% } %>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td height="5" nowrap></td>
+                            </tr>
+                            <tr>
+                                <td nowrap><strong>Annullamenti dichiarazioni (ANN)</strong></td>
+                            </tr>
+                            <% var currentType = 'ANN'; %>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <select name="select_<%=currentTaxPeriodId+currentType%>"
+                                            style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;"
+                                            class="form-control normal">
+                                        <option value=""></option>
+                                        <% if (typeof SpesometroRecord.Files_GrpByType[currentType] != 'undefined') { %>
+                                        <% _.each(SpesometroRecord.Files_GrpByType[currentType], function DrawSpesFilesList(SpesometroTypeFile, indexspestypefiles){%>
+                                        <%if((SpesometroRecord.Files_GrpByType[currentType].length - 1) == indexspestypefiles){%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>' selected="selected">
+                                            <%=SpesometroTypeFile.name%>, form:
+                                            <%=SpesometroTypeFile.custrecord_clu_il_spe_amended_file_text%></option>
+                                        <%}else{%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>'><%=SpesometroTypeFile.name%>,
+                                            form: <%=SpesometroTypeFile.custrecord_clu_il_spe_amended_file_text%></option>
+                                        <%}%>
+                                        <%});%>
+                                        <%}%>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>" value=""
+                                            class="btn btn-primary btn-xs">SCARICA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=spesometroFileRecordUrl%>" class="btn btn-info btn-xs">VISUALIZZA</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td height="5" nowrap></td>
+                            </tr>
+                            <tr>
+                                <td nowrap><strong>Rettifiche dichiarazioni</strong></td>
+                            </tr>
+                            <% var currentType = 'RET'; %>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <select name="select_<%=currentTaxPeriodId+currentType%>"
+                                            style="font-size: 10px; padding: 2px; height: auto; line-height: 14px;"
+                                            class="form-control normal">
+                                        <option value=""></option>
+                                        <% if (typeof SpesometroRecord.Files_GrpByType[currentType] != 'undefined') { %>
+                                        <% _.each(SpesometroRecord.Files_GrpByType[currentType], function DrawSpesFilesList(SpesometroTypeFile, indexspestypefiles){%>
+                                        <%if((SpesometroRecord.Files_GrpByType[currentType].length - 1) == indexspestypefiles){%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>' selected="selected">
+                                            <%=SpesometroTypeFile.name%>, form:
+                                            <%=SpesometroTypeFile.custrecord_clu_il_spe_amended_file_text%></option>
+                                        <%}else{%>
+                                        <option value='<%=JSON.stringify(SpesometroTypeFile)%>'><%=SpesometroTypeFile.name%>,
+                                            form: <%=SpesometroTypeFile.custrecord_clu_il_spe_amended_file_text%></option>
+                                        <%}%>
+                                        <%});%>
+                                        <%}%>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td nowrap style="padding: 2px">
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>" value=""
+                                            class="btn btn-primary btn-xs">SCARICA</button>
+                                    <button type="button" name="btn_<%=currentTaxPeriodId+currentType%>"
+                                            value="<%=spesometroFileRecordUrl%>" class="btn btn-info btn-xs">VISUALIZZA</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <%}%>
+                    <%};%>
+                    <%};%>
+                </tr>
+                <%});%>
+                <%});%>
+                <%});%>
+            </table>
+            <%}%>
+            <%}%>
+        </td>
+    </tr>
+
+    <%if(isSpesometro){%>
+
+    <tr>
+        <td>
+            <table class="table table-bordered table-striped" style="margin-top:10px" width="100%" border="0"
+                   cellspacing="1" cellpadding="1">
+                <tr>
+                    <td colspan="9"><strong>VALIDAZIONE TAX CODES</strong></td>
+                </tr>
+                <tr>
+                    <td colspan="9"><b>
+                        <label>
+                            <input name="checkbox" type="checkbox" id="checkboxMostraError" checked
+                                   onClick="FilterTCodes(this.checked)">
+                        </label>
+                        Mostra solo tax codes con errori</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td><strong>Nome</strong></td>
+                    <td><strong>Descrizione</strong></td>
+                    <td><strong>Disponibilità</strong></td>
+                    <td><strong>Tipo</strong></td>
+                    <td><strong>Info aggiuntive</strong></td>
+                    <td><strong>Rate</strong></td>
+                    <td><strong>Natura</strong></td>
+                    <td><strong>Errore</strong></td>
+                </tr>
+                <%
+                lastAvailability = '';
+                lastType = '';
+                %>
+                <% _.each(TaxCodesTypeIndexer, function DrawVTDPeriods(TaxCodesType, IndexTaxCodesType){%>
+                <% var TaxCodesOfThisType = SubsidiaryTaxCodes_grpByAvailability[TaxCodesType]; %>
+                <% _.each(TaxCodesOfThisType, function DrawVTDPeriods(TaxCodeOfThisType, TaxCodeType){%>
+                <%
+                var currentAvailability = TaxCodeOfThisType.availableon;
+                var currentType = TaxCodeOfThisType.il_category;
+                %>
+                <%
+                if (currentAvailability != lastAvailability) {
+                lastType = '';
+                }
+                %>
+                <%
+                if (TaxCodeOfThisType.taxCodeIsError) {
+                dynamicErrorPart = 'bgcolor="#FF0000"';
+                dynamicClass = 'TCodesErrors';
+                } else {
+                dynamicErrorPart = '';
+                dynamicClass = 'TCodesNoErrors';
+                }
+                %>
+                <%
+                var taxCodeName = TaxCodeOfThisType.itemid;
+                if (!taxCodeName){
+                taxCodeName = TaxCodeOfThisType.name;
+                }
+                %>
+                <tr class="<%=dynamicClass%>">
+                    <td <%=dynamicErrorPart%>>&nbsp;</td>
+                    <td><a href="<%=TaxCodeLink%>&id=<%=TaxCodeOfThisType.id%>" target="_blank"><%=taxCodeName%></a>
+                    </td>
+                    <td><%=TaxCodeOfThisType.description%></td>
+                    <td><%=currentAvailability%></td>
+                    <td><%=currentType%></td>
+                    <td><%=TaxCodeOfThisType.additionalInfo%></td>
+                    <td><%=TaxCodeOfThisType.rate%></td>
+                    <td><%=TaxCodeOfThisType.custrecord_clu_il_natura_text%></td>
+                    <td><%=TaxCodeOfThisType.errorReason%></td>
+                </tr>
+                <%
+                lastAvailability = TaxCodeOfThisType.availableon;
+                lastType = TaxCodeOfThisType.il_category;
+                %>
+                <%});%>
+                <%});%>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <table class="table table-bordered table-striped" style="margin-top:10px" width="100%" border="0"
+                   cellspacing="1" cellpadding="1">
+                <tr>
+                    <td colspan="3"><strong>VALIDAZIONE DATI SUBSIDIARY</strong></td>
+                </tr>
+                <tr>
+                    <td colspan="3"><b>
+                        <label>
+                            <input name="checkboxMostraErrorSub" type="checkbox" id="checkboxMostraErrorSub" checked
+                                   onClick="FilterSub(this.checked)">
+                        </label>
+                        Mostra solo dati con errori</b></td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>DATI</strong><strong> PRINCIPALI </strong>
+                        <% if (SubsidiaryLink) { %>
+                        - <a href="<%=SubsidiaryLink%>" target="_blank">MODIFICA DATI SUBSIDIARY</a>
+                        <% } else { %>
+                        (Per correggere gli errori modifica i dati dal menù Setup -> Company -> Company Information)
+                        <% } %>
+                    </td>
+                    <td>&nbsp;</td>
+                    <td><strong>Errore</strong></td>
+                </tr>
+                <%
+                if (SubsidiaryInformations.companyType.isError) {
+                dynamicClass = 'SubErrors';
+                } else {
+                dynamicClass = 'SubNoErrors';
+                }
+                %>
+                <tr class="<%=dynamicClass%>">
+                    <td>Ditta individuale</td>
+                    <td><%=SubsidiaryInformations.isDittaIndividuale?'SI':'NO'%></td>
+                    <td rowspan="3">
+                        <span style="color:#FF3300">
+                            <strong>
+                                <% if (SubsidiaryInformations.companyType.isError) { %>
+                                <%=SubsidiaryInformations.companyType.errorText%>
+                                <%};%>
+                            </strong>
+                        </span>
+                    </td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Stabile organizzazione</td>
+                    <td><%=SubsidiaryInformations.isStabileOrganizzazione?'SI':'NO'%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Rappresentanza fiscale</td>
+                    <td><%=SubsidiaryInformations.isRappresentanzaFiscale?'SI':'NO'%></td>
+                </tr>
+                <%
+                if (SubsidiaryInformations.who.isError) {
+                dynamicClass = 'SubErrors';
+                } else {
+                dynamicClass = 'SubNoErrors';
+                }
+                %>
+                <tr class="<%=dynamicClass%>">
+                    <td>Nome (se ditta individuale)</td>
+                    <td><%=SubsidiaryInformations.nome%></td>
+                    <td rowspan="3">
+                        <span style="color:#FF3300">
+                            <strong>
+                                <% if (SubsidiaryInformations.who.isError) { %>
+                                <%=SubsidiaryInformations.who.errorText%>
+                                <%};%>
+                            </strong>
+                        </span>
+                    </td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Cognome (se ditta individuale)</td>
+                    <td><%=SubsidiaryInformations.cognome%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Ragione / Denominazione Sociale</td>
+                    <td><%=SubsidiaryInformations.ragione_sociale%></td>
+                </tr>
+                <%
+                if (SubsidiaryInformations.piva.isError) {
+                dynamicClass = 'SubErrors';
+                } else {
+                dynamicClass = 'SubNoErrors';
+                }
+                %>
+                <tr class="<%=dynamicClass%>">
+                    <td>Codice fiscale</td>
+                    <td><%=SubsidiaryInformations.codice_fiscale%></td>
+                    <td rowspan="2">
+                        <span style="color:#FF3300">
+                            <strong>
+                                <% if (SubsidiaryInformations.piva.isError) { %>
+                                <%=SubsidiaryInformations.piva.errorText%>
+                                <%};%>
+                            </strong>
+                        </span>
+                    </td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Partita IVA</td>
+                    <td><%=SubsidiaryInformations.partitaIVA%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td colspan="3"><strong>INDIRIZZO </strong></td>
+                </tr>
+                <%
+                if (SubsidiaryInformations.adrress.isError) {
+                dynamicClass = 'SubErrors';
+                } else {
+                dynamicClass = 'SubNoErrors';
+                }
+                %>
+                <tr class="<%=dynamicClass%>">
+                    <td>Indirizzo</td>
+                    <td><%=SubsidiaryInformations.indirizzo%></td>
+                    <td rowspan="5">
+                        <span style="color:#FF3300">
+                            <strong>
+                                <%  if (SubsidiaryInformations.adrress.isError) { %>
+                                <%=SubsidiaryInformations.adrress.errorText%>
+                                <%};%>
+                            </strong>
+                        </span>
+                    </td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Nazione</td>
+                    <td><%=SubsidiaryInformations.nazione%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Città</td>
+                    <td><%=SubsidiaryInformations.citta%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Provincia</td>
+                    <td><%=SubsidiaryInformations.provincia%></td>
+                </tr>
+                <tr class="<%=dynamicClass%>">
+                    <td>Cap</td>
+                    <td><%=SubsidiaryInformations.cap%></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <%}%>
+
+</table>
+
+<span id="SolarPeriods_GrpByTaxPeriodId" hidden><%=JSON.stringify(SolarPeriods_GrpByTaxPeriodId)%></span>
+<div class="modal fade" id="modalNewTask" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="width:750px;">
+        <div class="modal-content">
+            <div class="modal-header primary">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Select the VAT Periods to be generated <span hidden id="registerid"></span>
+                </h4>
+            </div>
+            <div class="modal-body">
+
+                <div class="has-error">
+                    <label class="disabled mdb-main-label">From Period</label>
+                    <select id="fromperiod" class="mdb-select md-form">
+                        <option value=""></option>
+                        <%_.each(SolarPeriods_GrpByTaxPeriodId, function(solarPeriod, taxPeriod){%>
+                        <option
+                        <%if(solarPeriod[0].custrecord_clu_il_definitive == 'T' && solarPeriod[0].custrecord_clu_il_solarper_definfile == 'T'){%><%}%> value="<%=solarPeriod[0].custrecord_clu_il_taxperiod%>">
+                        <%=solarPeriod[0].custrecord_clu_il_taxperiodname%></option>
+                        <%})%>
+                    </select>
+
+                    <!--Disabled option-->
+                    <label class="mdb-main-label">To Period</label>
+                    <select id="toperiod" class="mdb-select md-form">
+                        <option value=""></option>
+                        <%_.each(SolarPeriods_GrpByTaxPeriodId, function(solarPeriod, taxPeriod){%>
+                        <option
+                        <%if(solarPeriod[0].custrecord_clu_il_definitive == 'T' && solarPeriod[0].custrecord_clu_il_solarper_definfile == 'T'){%><%}%> value="<%=solarPeriod[0].custrecord_clu_il_taxperiod%>">
+                        <%=solarPeriod[0].custrecord_clu_il_taxperiodname%></option>
+                        <%})%>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="generateAnnual">Generate Annual VAT Docs</button>
+                <button type="button" class="btn btn-primary" id="saveModal">Generate selected periods VAT
+                    Docs</button>
+            </div>
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<style>
+    .modal-header.primary {
+        color: #fff;
+        background-color: #337ab7;
+        border-color: #337ab7;
+    }
+</style>
+<script>
+	var CLU_goToUrl = function (locationHref, openInNewTab) {
+		if (window) {
+			window.onbeforeunload = null;
+			if (window.location) {
+				if (openInNewTab) {
+					window.open(locationHref);
+				} else {
+					window.location.href = locationHref;
+				}
+			} else {
+				alert('Your browser is not supported, please contact support.')
+			}
+		} else {
+			alert('Your browser is not supported, please contact support.')
+		}
+	};
+	jQuery("[name^=btn]").click(function () {
+		var urlType = jQuery(this).val();
+		var buttonName = jQuery(this).attr('name');
+		var buttonIdentifier = buttonName.split('_')[1];
+		var selectValue = jQuery('select[name=select_' + buttonIdentifier + ']').val();
+		if (selectValue) {
+			var declarationFileInfo = JSON.parse(selectValue);
+			var url = '';
+			if (urlType) {
+				url = urlType + '&id=' + declarationFileInfo.id;
+			} else {
+				if (declarationFileInfo.fileUrl) {
+					url = declarationFileInfo.fileUrl;
+				} else {
+					alert(
+						'<PLACEHOLDER messiaggio avviso file non disponibile per il download diretto, ricercarlo sul file cabinet>');
+					return;
+				}
+			}
+			CLU_goToUrl(url, true);
+		} else {
+			alert('Please select a file and try again');
+		}
+	});
+
+	jQuery('#modalNewTask').on('show.bs.modal', function(e) {
+		var esseyId = jQuery(e.relatedTarget).data('registerid');
+		console.log('esseyId: ' + esseyId);
+		jQuery('#modalNewTask').find('#registerid').text(esseyId.toString());
+	});
+</script>
+<script>
+	HideNonErrorSubOnPageInit();
+	HideNonErrorTCodesOnPageInit();
+</script>

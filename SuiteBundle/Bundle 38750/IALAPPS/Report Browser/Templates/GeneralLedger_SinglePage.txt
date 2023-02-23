@@ -1,0 +1,64 @@
+<% var pageIndex = parseInt(this.nOverallIndex); %>
+<table id="page_header_<%=pageIndex%>" class="page_header" align="left" width="673px">
+  <tr>
+    <td colspan="3" id="regTitle"><%=this.sRegisterMainTitle%></td>
+  </tr>
+  <tr>
+    <td>Ditta <%=this.sCompanyLegalName%></td>
+    <td></td>
+    <td id="pageInfoContainer">Pagina <%=this.nYear%>/<%=this.nCustomPageNumber%><br />
+      Da <%=this.sStartDateString%> a <%=this.sEndDateString%></td>
+  </tr>
+  <tr>
+    <td>Partita Iva: <%=this.sVatRegNumber%></td>
+    <td>Codice fiscale: <%=this.sFiscalCode%></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td colspan="3"><%=this.sAtecoActivityDescription%> <%=this.sAtecoActivityCode%></td>
+  </tr>
+  <tr>
+    <td colspan="3" class="sectionTitle"><%=this.sSectionalTitle%></td>
+  </tr>
+</table>
+<table id="transactions_container_<%=pageIndex%>" class="transactions_container" align="left">
+  <tr>
+    <td colspan="9" class="sectionTitle_screen"><%=this.sSectionalTitle%> - Pagina <%=this.nYear%>/<%=this.nCustomPageNumber%></td>
+  </tr>
+  <tr <% if (pageIndex == 0) { %>class="headerFirstPage"<% } else { %>class="notFirstPageHeader"<% }%>>
+  <td width="50px" class="borderRigth borderTop"><strong>#</strong></td>
+  <td width="100px" class="borderRigth borderTop"><strong>DATA<br />
+    NUMERO</strong></td>
+  <td width="204px" class="borderRigth borderTop"><strong>CAUSALE</strong></td>
+  <td width="160px" class="borderRigth borderTop"><strong>CONTO / PARTITARIO</strong></td>
+  <td width="78px" class="borderTop"><strong>Dare</strong></td>
+  <td width="78px" class="borderTop"><strong>Avere</strong></td>
+  </tr>
+  <tr id="Total_previousPage_<%=pageIndex%>" class="dataTotalsStartPage" >
+    <td colspan="4" class="borderRigth borderTop"><strong>TOTALE RIPORTO </strong></td>
+    <td  align="right" class="numbers borderTop"><strong><%=this.sPreviousPageTotalDebitAmount %> &euro;</strong></td>
+    <td  align="right" class="numbers borderTop"><strong><%=this.sPreviousPageTotalCreditAmount %> &euro;</strong></td>
+  </tr>
+  <% var nIdLastTransaction = 0; var bIsNewPage = true; %>
+  <% for ( var iCountPageTransactions = 0; iCountPageTransactions < this.oaPageTransactions.length; iCountPageTransactions++ ) { %>
+  <% if (iCountPageTransactions+1 < this.oaPageTransactions.length) { nIdNextTransaction = this.oaPageTransactions[iCountPageTransactions+1].nIdTransazione } else { nIdNextTransaction = 0}%>
+  <% var bIsNewTransaction = false; if (nIdLastTransaction != this.oaPageTransactions[iCountPageTransactions].nIdTransazione) { bIsNewTransaction = true; } %>
+  <% var bIsLasTransactionLine = false; if (nIdNextTransaction != this.oaPageTransactions[iCountPageTransactions].nIdTransazione) { bIsLasTransactionLine = true; } %>
+  <% nIdLastTransaction = this.oaPageTransactions[iCountPageTransactions].nIdTransazione; %>
+  <tr  id="<%=this.oaPageTransactions[iCountPageTransactions].nIdTransazione%>" class="dataRow" >
+    <td width="50px" class="borderRigth<% if (bIsNewTransaction) { %> borderTop<% } %>"><% if (!this.bGenLedg_IncrementNumerationPerTransaction) { %><%=this.oaPageTransactions[iCountPageTransactions].nGeneralLedgerLineNumber%><% } else { %><% if (bIsNewTransaction) { %><%=this.oaPageTransactions[iCountPageTransactions].nGeneralLedgerLineNumber%><% } %><% } %></td>
+    <td width="100px" class="borderRigth<% if (bIsNewTransaction) { %> borderTop<% } %>"><%=this.oaPageTransactions[iCountPageTransactions].sDate%><br /><span><%=this.oaPageTransactions[iCountPageTransactions].sNumber%></span></td>
+    <td width="200px"  class="borderRigth<% if (bIsNewTransaction) { %> borderTop<% } %>"><%=this.oaPageTransactions[iCountPageTransactions].sTypeOfTransaction%></td>
+    <td width="160px"  class="borderRigth<% if (bIsNewTransaction) { %> borderTop<% } %>"><span class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].sAccountNumber%></span><br />        <span class="numbers"><%=this.oaPageTransactions[iCountPageTransactions].sAccountName%></span></td>
+    <td width="80px"  align="right" class="numbers<% if (bIsNewTransaction) { %> borderTop<% } %>"><%=this.oaPageTransactions[iCountPageTransactions].nDebitAmount %> &euro;</td>
+    <td width="80px"  align="right" class="numbers<% if (bIsNewTransaction) { %> borderTop<% } %>"><%=this.oaPageTransactions[iCountPageTransactions].nCreditAmount %> &euro;</td>
+  </tr>
+  <% bIsNewPage = false; %>
+  <% } %>
+  <tr  id="Total_<%=pageIndex%>" class="dataTotalsEndPage" >
+    <td colspan="4" class="borderRigth borderTop"><strong>TOTALE RIPORTO </strong></td>
+    <td  align="right" class="numbers borderTop"><strong><%=this.sTotalDebitAmount %> &euro;</strong></td>
+    <td  align="right" class="numbers borderTop"><strong><%=this.sTotalCreditAmount %> &euro;</strong></td>
+  </tr>
+</table>
+<span class="pageSpacers"></span>

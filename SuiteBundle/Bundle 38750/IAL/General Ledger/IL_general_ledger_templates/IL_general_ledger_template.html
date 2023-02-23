@@ -1,0 +1,225 @@
+<pdf>
+    <head>
+        <style type="text/css">
+            table {
+                font-size: 7px;
+                table-layout: fixed;
+            }
+            html, body {
+                width: 100%;
+                margin: 0;
+                display: table;
+            }
+            th {
+                font-weight: bold;
+                font-size: 8pt;
+                vertical-align: middle;
+                padding: 5px 6px 3px;
+                background-color: #e3e3e3;
+                color: #333333;
+            }
+            td {
+                padding: 2px 3px;
+            }
+            * {
+                font-family:"Arial Narrow", sans-serif;
+            }
+            .title {
+                width:100%;
+                font-weight:bold;
+                text-align: center;
+                font-size:14px;
+                padding-top:4px;
+            }
+            .legalname {
+                font-weight: bold;
+                font-size: 14px;
+            }
+            .rowstable {
+                width:100%;
+            }
+            .row0 {
+                background-color: rgb(247,247,247);
+            }
+            .row1 {
+                background-color: rgb(260,260,260);
+            }
+            .bold{
+                font-weight:bold;
+                font-size:9px;
+            }
+            .values {
+                font-size:7px;
+            }
+            .subsidiaryInfo {
+                font-size:11px;
+                font-weight: bold;
+            }
+            .subsidiaryInfo span {
+                margin-left:20px;
+            }
+            .header-table {
+                border: 1px solid black;
+                margin:0 auto;
+                width:100%;
+                padding:5px;
+            }
+            img{
+                z-index:-1;
+            }
+        </style>
+    </head>
+    <body padding="0.3in 0.4in 0.3in 0.4in" size="A4">
+    <%_.each(obj.pages, function(page, index){%>
+
+    <table cellpadding="0" cellspacing="0" class="header-table">
+        <tr>
+            <td colspan="3"><p align="center" class="title">Libro Giornale - Versione <%if(obj.header.isDefinitive){%>Definitiva<%} else {%>Provvisoria<%}%></p></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="legalname"><%=obj.header.subsidiaryInfo.companyLegalName%> </td>
+            <td align="right"> Pagina <%=obj.header.year.split("/")[0]%> / <%=page.pageNumber%> <br/>Dal <%=obj.header.startDate%> al <%=obj.header.endDate%> <%if(!obj.header.isDefinitive){%><br/>Aggiornato al: <%=page.lastRefreshDateTime%><%}%></td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> <%=obj.header.subsidiaryInfo.vatRegNumberLabel%> <%=obj.header.subsidiaryInfo.vatRegNumber%> - Codice Fiscale: <%=obj.header.subsidiaryInfo.fiscalCode%> </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Codice Attività: <%=obj.header.subsidiaryInfo.atecoActivityCode%> - <%=obj.header.subsidiaryInfo.atecoActivityDescription%> </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Indirizzo: <%=obj.header.subsidiaryInfo.companyAddress%></td>
+        </tr>
+    </table>
+    <table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+
+        <tr>
+            <td rowspan="2"><img src="<%=obj.spacerImgURL%>"/></td>
+
+            <td width="7%" valign="top" align="center" class="bold" style="border-bottom:1px solid black;">#</td>
+            <td width="20%" valign="top" align="right" class="bold" style="border-bottom:1px solid black;">Data<br/>Numero</td>
+            <td width="73%" valign="middle" style="border-bottom:1px solid black;">
+                <table width="100%" style="margin:0; padding:0;">
+                    <tr>
+                        <td valign="middle" width="60%" class="bold">
+                            <table width="100%">
+                                <tr>
+                                    <td valign="middle" width="65%" class="bold">Causale</td>
+                                    <td valign="middle" width="35%" class="bold">Conto Partitario</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td valign="middle" style="padding: 0;" align="right" class="bold" width="20%">Dare</td>
+                        <td valign="middle" style="padding: 0;" align="right" class="bold" width="20%">Avere</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="border-bottom:1px solid black;"><img src="<%=obj.spacerImgURL%>"/></td>
+            <td valign="middle" class="bold" style="border-bottom:1px solid black;"></td>
+            <td width="73%" valign="middle" style="border-bottom:1px solid black;">
+                <table width="100%" style="margin:0; padding:0;">
+                    <tr>
+                        <td valign="middle" width="60%" class="bold" align="right">Saldo progressivo precedente </td>
+                        <td valign="middle" align="right" width="21%" style="margin-right:3px;" class="values"> € <%=page.previousProgressivePageDebitAmount%> </td>
+                        <td valign="middle" align="right" width="19%" style="padding:0;" class="values"> € <%=page.previousProgressivePageCreditAmount%> </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <%
+        var lastTranId = 0;
+        var borderBottom = "";
+        var emptylinetocreate = 0;
+        var linesinthispage = page.lines.length;
+        if(linesinthispage < 33){
+            emptylinetocreate = 33 - linesinthispage;
+        }
+        _.each(page.lines, function(line, lineIndex){
+            var rowclass = "row"+lineIndex%2;
+            if(lastTranId == 0){
+                lastTranId = line.id;
+            }else{
+                if(lastTranId != line.id){
+                    borderBottom = "border-top:1px solid black;";
+                    lastTranId = line.id;
+                }else{
+                    borderBottom = "";
+                }
+            }%>
+            <tr class="<%=rowclass%>">
+                <td rowspan="2"><img src="<%=obj.spacerImgURL%>"/></td>
+
+                <td width="7%" valign="middle" align="center" rowspan="2" style="<%=borderBottom%>"> <%=line.rown%> <br/> </td>
+                <td width="20%" valign="middle" align="right" style="<%=borderBottom%>"><%=line.td%> </td>
+                <td width="72%" valign="middle" style="<%=borderBottom%>">
+                    <table width="100%" style="margin:0; padding:0;">
+                        <tr>
+                            <td valign="middle" width="40%"><%=line.mn%></td>
+                            <td valign="middle" width="60%"><%=line.a%></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr class="<%=rowclass%>">
+                <td align="right" valign="middle" width="20%"><%=line.tid%></td>
+                <td width="73%" valign="middle">
+                    <table width="100%" style="margin:0; padding:0;">
+                        <tr>
+                            <td valign="middle" width="60%"><%=line.m || line.t%></td><!-- line.t è deprecato ma lo mantengo per retrocompatibilità -->
+                            <td valign="middle" style="padding: 0;" align="right" width="20%">€ <%=line.da%></td>
+                            <td valign="middle" style="padding: 0;" align="right" width="20%">€ <%=line.ca%></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        <%});%>
+        <%for(var i=1; i <=emptylinetocreate; i++){%>
+        <tr>
+            <td rowspan="2"><img src="<%=obj.spacerImgURL%>"/></td>
+            <td width="7%" valign="middle" align="center" <%if(obj.header.barEmptyLines){%>style="border-bottom:1px solid black;"<%}%>> </td>
+            <td width="20%" valign="middle" align="right" <%if(obj.header.barEmptyLines){%>style="border-bottom:1px solid black;"<%}%>> </td>
+            <td width="73%" valign="middle" <%if(obj.header.barEmptyLines){%>style="border-bottom:1px solid black;"<%}%>>
+            <table width="100%">
+                <tr>
+                    <td valign="middle" width="40%"> </td><td valign="middle" width="60%"> </td>
+                </tr>
+            </table>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td align="right" valign="middle" width="20%"> </td>
+            <td width="73%">
+                <table width="100%" style="margin:0; padding:0;">
+                    <tr>
+                        <td valign="middle" width="60%"> </td>
+                        <td valign="middle" style="padding: 0;" align="right" width="20%"> </td>
+                        <td valign="middle" style="padding: 0;" align="right" width="20%"> </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <%}%>
+    </table>
+    <table width="100%" style="margin-top:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+            <td valign="middle" width="71%" align="right" style="padding:8px;" class="bold"> Totale pagina </td>
+            <td valign="middle" width="16%" style="margin-right:2px;" align="right" class="values"> € <%=page.pageDebitAmount%> </td>
+            <td valign="middle" width="15%" align="right" class="values"> € <%=page.pageCreditAmount%> </td>
+        </tr>
+        <tr>
+            <td valign="middle" width="71%" align="right" style="padding-bottom:0; margin-top:10px;" class="bold"> Saldo progressivo </td>
+            <td valign="middle" width="16%" align="right" style="padding-bottom:0; margin-top:10px; margin-right:2px;" class="values"> € <%=page.progressiveDebitAmount%> </td>
+            <td valign="middle" width="15%" align="right" style="padding-bottom:0; margin-top:10px;" class="values"> € <%=page.progressiveCreditAmount%> </td>
+        </tr>
+    </table>
+
+    <%if(index != obj.pages.length-1){%>
+    <br/>
+    <%}%>
+
+    <%});%>
+    </body>
+</pdf>

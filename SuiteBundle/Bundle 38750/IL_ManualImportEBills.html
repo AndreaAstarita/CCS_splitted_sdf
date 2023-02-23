@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<table align="center" id="transList" class="table table-bordered table-striped" width="100%">
+    <tr>
+        <th>
+            <span>Seleziona tutti</span><br/>
+            <input id="chkAllChkBoxes" type="checkbox" name="chkAllChkBoxes">
+        </th>
+        <th></th>
+        <th>Tipo Documento</th>
+        <th>Id Record</th>
+        <th>Data Caricamento in Netsuite</th>
+        <th>Numero Documento</th>
+        <th>Stato</th>
+        <th>Data Documento Fornitore</th>
+        <th>Data Ricezione SDI</th>
+        <th>VAT Effective Date</th>
+        <th>Data Registrazione Fattura</th>
+        <th>Fornitore</th>
+        <th>Allegato</th>
+        <th>Nome File XML</th>
+        <%if(obj.filtAlreadyExtracted){%>
+        <th>Transazione Generata</th>
+        <%}%>
+        <%if(obj.filtRecordsInError){%>
+        <th>Messaggio di Errore</th>
+        <%}%>
+        <th>Anteprima</th>
+    </tr>
+    <%_.each(obj.processableRecords, function(record, index){%>
+        <tr <%if(record.status != "Processato" && record.error=='XML "Non Processabile" in quanto si tratta di Autofattura'){%>class="warning"<%} else if(record.status != "Processato" && (record.error!=""||record.vendorId=="")){%>class="danger"<%} else if(record.status == "Processato" && record.error!=""){%>class="warning"<%}%>>
+            <td style="vertical-align: middle;">
+                <input class="tranListChk" <%if(record.linkedPO){%>disabled<%}%> <%if(record.error=="" && record.vendorId==""){%>disabled<%}%>onclick="manageChbx('<%=record.recordId%>', this)" type="checkbox" name="chk_transaction">
+            </td>
+            <td style="vertical-align: middle;"><a href="<%=nlapiResolveURL('RECORD', 'customrecord_il_import_passive_einv', record.recordId, 'EDIT')%>" target="_blank">Modifica</a></td>
+            <td style="vertical-align: middle;"><%=record.documentType%></td>
+            <td style="vertical-align: middle;"><%=record.recordId%></td>
+            <td style="vertical-align: middle;"><%=record.receiptDate%></td>
+            <td style="vertical-align: middle;"><%=record.orderNumber%></td>
+            <td style="vertical-align: middle;"><%=record.status%></td>
+            <td style="vertical-align: middle;"><%=record.documentDate%></td>
+            <td style="vertical-align: middle;"><%=record.dataRicezioneSDI%></td>
+            <td style="vertical-align: middle;"><%=record.vatEffectiveDate%></td>
+            <td style="vertical-align: middle;"><%=record.dataRegistrazioneFattura%></td>
+            <td style="vertical-align: middle;"><a href="<%=nlapiResolveURL('RECORD', 'vendor', record.vendorId, 'VIEW')%>" target="_blank"><%=record.vendor%></a></td>
+    <td style="vertical-align: middle;"><%if(record.attachFile!=''){%><a target="_blank" href="<%=record.attachFileUrl%>"> <%=record.attachFile%> </a><%}%></td>
+            <td style="vertical-align: middle;"><%=record.fileName%></td>
+            <%if(obj.filtAlreadyExtracted){%>
+                <td style="vertical-align: middle;">
+                    <a href='/app/accounting/transactions/transaction.nl?id=<%=record.generatedTransId%>' target='_blank'>
+                        <%=record.generatedTransName.replace('%23', '#')%>
+                    </a>
+                </td>
+            <%}%>
+            <%if(obj.filtRecordsInError){%>
+                <td style="vertical-align: middle;"><%=record.error%><%if(record.error=="" && record.vendorId==""){%>Fornitore non indicato nel record da processare<%}%></td>
+            <%}%>
+            <td align="center" style="vertical-align: middle;">
+                <% delete record['vendor']%>
+                <button class="btn btn-bg btn-info" id="previewTransaction<%=index%>" name="previewTransaction" type="button" <%if(record.status != "Processato" && (record.error!=""||record.vendorId=="")){%>disabled<%}%> onclick='previewBtnClick(<%=JSON.stringify(record)%>)'>
+                    <span class="glyphicon glyphicon-eye-open" style="color:black;"></span>
+                </button>
+            </td>
+        </tr>
+    <%});%>
+</table>

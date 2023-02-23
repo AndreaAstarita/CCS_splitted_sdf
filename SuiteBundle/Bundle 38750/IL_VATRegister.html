@@ -1,0 +1,384 @@
+<pdf>
+    <%
+    var arrotondaNumero = function(params) {
+    var number = params.number;
+    var decimali = params.decimali||2;
+
+    var potenza10 = 1;
+    for (var i = 0; i < decimali; i++)
+    {
+    potenza10 *= 10;
+    }
+
+    var numberShifted = Math.round(number * potenza10);
+
+    return numberShifted / potenza10;
+    };
+
+    _formatNumber = function(params) {
+    var number = params.number;         // numero da formattare
+    var sepDecimale = params.sepDecimale||',';           // separatore decimale
+    var sepMigliaia = params.sepMigliaia||'.';           // separatore delle migliaia
+    var decimali = params.decimali||2;             // numero di cifre decimali
+    var bArrotonda = params.bArrotonda||true;           // se vale true, il numero viene arrotondato, altrimenti troncato
+
+    if (bArrotonda)
+    {
+    number = arrotondaNumero({
+    number: number,
+    decimali: decimali
+    });
+    }
+
+    // ----------------------------
+    number = '' + parseFloat(number);
+    // ----------------------------
+    var saParti = number.split('.');
+    // ----------------------------
+    var parteDecimale = '';
+    if (saParti.length > 1)
+    {
+    parteDecimale = saParti[1];
+    }
+    for (var i = 0; i < decimali; i++)
+    {
+    parteDecimale += '0';
+    }
+    parteDecimale = parteDecimale.substr(0, decimali);
+    if (parteDecimale.length > 0)
+    {
+    parteDecimale = sepDecimale + parteDecimale;
+    }
+    // ----------------------------
+    var parteIntera = saParti[0];
+    if (sepMigliaia != '')
+    {
+    var regexp = /(\d+)(\d{3})/;
+    while (regexp.test(parteIntera))
+    {
+    parteIntera = parteIntera.replace(regexp, '$1' + sepMigliaia + '$2');
+    }
+    }
+    // ----------------------------
+    return parteIntera + parteDecimale;
+    };
+
+    var _formatDate = function(dateStr){
+        var dateObj = nlapiStringToDate(dateStr);
+        if(dateObj){
+            return dateObj.getDate() + '/' + (parseInt(dateObj.getMonth()) + 1) + '/' + dateObj.getFullYear();
+        } else {
+            return '';
+        }
+    };
+    %>
+    <head>
+        <style type="text/css">
+            table {
+                font-size: 7px;
+                table-layout: fixed;
+            }
+
+            html, body {
+                width: 100%;
+                margin: 0;
+                display: table;
+            }
+
+            th {
+                font-weight: bold;
+                font-size: 8pt;
+                vertical-align: middle;
+                padding: 5px 6px 3px;
+                background-color: #e3e3e3;
+                color: #333333;
+            }
+
+            .title {
+                width: 100%;
+                font-weight: bold;
+                text-align: center;
+                font-size: 14px;
+                padding-top: 4px;
+            }
+
+            .smallTitle {
+                font-weight: bold;
+                text-align: center;
+                font-size: 12px;
+                padding-top: 4px;
+            }
+
+            .legalname {
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .rowstable {
+                width: 100%;
+            }
+
+            .row0 {
+                background-color: rgb(247, 247, 247);
+            }
+
+            .row1 {
+                background-color: rgb(260, 260, 260);
+            }
+
+            .bold {
+                font-weight: bold;
+                font-size: 9px;
+            }
+
+            .values {
+                font-size: 7px;
+            }
+
+            .subsidiaryInfo {
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            .subsidiaryInfo span {
+                margin-left: 20px;
+            }
+
+            .header-table {
+                border: 1px solid black;
+                margin: 0 auto;
+                width: 100%;
+                padding: 5px;
+            }
+
+            img {
+                z-index: -1;
+            }
+
+            .b-bottom {
+                border-bottom: 1px solid black;
+            }
+
+            .b-top {
+                border-top: 1px solid black;
+            }
+
+            .b-right {
+                border-right: 1px solid black;
+            }
+
+            .b-left {
+                border-left: 1px solid black;
+            }
+
+            .error {
+                background-color:#f2dede;
+                color: #a94442;
+            }
+
+            * {
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+    <%_.each(obj.pages, function(page, index){%>
+    <body padding="0.3in 0.4in 0.3in 0.4in" size="A4<%if(!page.isSummary){%>-LANDSCAPE<%}%>">
+
+    <table cellpadding="0" cellspacing="0" class="header-table">
+        <tr>
+            <td colspan="3"><p align="center" class="title">Registro IVA - Versione
+                <%if(page.isDefinitive){%>Definitiva<%} else {%>Provvisoria<%}%></p></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="legalname"><%=additionalInfo.subsidiaryInfo.companyLegalName%></td>
+            <td align="right"> Pagina <%=additionalInfo.year%> / <%=(page.pageNumber)%> <br/>Dal <%=_formatDate(additionalInfo.startDate)%> al
+                <%=_formatDate(additionalInfo.endDate)%>
+                <%if(!page.isDefinitive){%><br/>Aggiornato al: <%=additionalInfo.lastUpdate%><%}%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> <%=additionalInfo.subsidiaryInfo.vatRegNumberLabel%>
+                <%=additionalInfo.subsidiaryInfo.vatRegNumber%> - Codice Fiscale: <%=additionalInfo.subsidiaryInfo.fiscalCode%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Codice Attività:
+                <%=additionalInfo.subsidiaryInfo.atecoActivityCode%> -
+                <%=additionalInfo.subsidiaryInfo.atecoActivityDescription%>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="font-size:9px;" align="left"> Indirizzo:
+                <%=additionalInfo.subsidiaryInfo.companyAddress%>
+            </td>
+        </tr>
+    </table>
+
+    <%if(!page.isSummary){%>
+
+    <table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+
+        <tr>
+            <td></td>
+            <td width="14%"></td>
+            <td width="4%"></td>
+            <td width="26%"></td>
+            <td width="14%"></td>
+            <td width="4%"></td>
+            <td width="10%"></td>
+            <td width="7%"></td>
+            <td width="7%"></td>
+            <td width="7%"></td>
+            <td width="7%"></td>
+        </tr>
+
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+            <td colspan="10" align="center" class="smallTitle b-bottom">Registro IVA <%=page.periodName%> - <%=page.vatTypeName%> - <%=page.sectionalName%></td>
+        </tr>
+
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+
+            <td valign="middle" align="center" class="bold b-bottom b-right" colspan="2">Dati<br/>Registrazione</td>
+            <td valign="middle" align="center" class="bold b-bottom b-right">Causale</td>
+            <td valign="middle" align="center" class="bold b-bottom b-right" colspan="2">Dati<br/>Documento</td>
+            <td valign="middle" align="center" class="bold b-bottom b-right">Tipo<br/>Operaz. IVA</td>
+            <td valign="middle" align="center" class="bold b-bottom" colspan="4">Imponibile e imposte</td>
+        </tr>
+
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+
+            <td valign="middle" align="left" class="bold b-bottom">Protocollo</td>
+            <td valign="middle" align="left" class="bold b-bottom">Data</td>
+
+            <td valign="middle" align="center" class="bold b-bottom">Operazione IVA o ragione sociale Cliente/Fornitore</td>
+
+            <td valign="middle" align="left" class="bold b-bottom">Documento #</td>
+            <td valign="middle" align="left" class="bold b-bottom">Data</td>
+
+            <td valign="middle" align="center" class="bold b-bottom">Codice<br/>Aliq/Esenz/Non imp</td>
+
+            <td valign="middle" align="right" class="bold b-bottom">Imponibile</td>
+            <td valign="middle" align="right" class="bold b-bottom">Imposta</td>
+            <td valign="middle" align="right" class="bold b-bottom">Imposta<br/>Indetraibile</td>
+            <td valign="middle" align="right" class="bold b-bottom">Totale</td>
+        </tr>
+
+        <%_.each(page.lines, function(line, lineIndex){
+        var rowclass = "row"+lineIndex%2;%>
+        <tr class="<%=rowclass%>">
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+            <td colspan="10">
+                <table valign="middle" width="100%">
+                    <tr>
+                        <td width="14%" valign="baseline" align="left"><%=line.tranid%></td>
+                        <td width="4%" align="left"><%=_formatDate(line.trandate)%></td>
+                        <td width="25%" valign="baseline" align="left"><%=line.causale%> <%=line.errorDetails%></td>
+                        <td width="14%" valign="baseline" align="left"><%=line.referenceNumber%></td>
+                        <td width="4%" valign="baseline" align="left"><%=_formatDate(line.referenceDate)%></td>
+                        <td width="10%" valign="baseline" align="right"><%=line.taxCodeDescription%></td>
+                        <td width="7%" valign="baseline" align="right"><%=_formatNumber({number: line.baseAmount})%></td>
+                        <td width="7%" valign="baseline" align="right"><%=_formatNumber({number: line.deductibleVatAmount})%></td>
+                        <td width="7%" valign="baseline" align="right"><%=_formatNumber({number: line.nonDeductibleVatAmount})%></td>
+                        <td width="7%" valign="baseline" align="right"><%=_formatNumber({number: line.total})%></td>
+                    </tr>
+                    <tr>
+                        <td valign="baseline" colspan="2"></td>
+                        <td valign="baseline"><%=line.mainname_text%></td>
+                        <td valign="baseline" colspan="2"></td>
+                        <td valign="baseline" align="right"><%=_formatNumber({number: line.taxCodeRate})%>%</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <%});%>
+    </table>
+    <%} else {%>
+    <!--TODO fare un for each di questa table (for each summaries)-->
+
+    <table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+        <tr>
+            <td></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+            <td width="20%"></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+            <td width="10%"></td>
+        </tr>
+
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+            <td valign="middle" colspan="9" align="center" class="smallTitle b-bottom">Registro IVA <%=page.periodName%> - <%=page.vatTypeName%> - <%=page.sectionalName%></td>
+        </tr>
+    </table>
+    <%_.each(page.vatSummary, function(summary){%>
+    <table width="100%" cellpadding="0" cellspacing="0" class="rowstable" style="margin-top:10px;">
+        <tr>
+            <td></td>
+            <td width="15%"></td>
+            <td width="15%"></td>
+            <td width="25%"></td>
+            <td width="15%"></td>
+            <td width="15%"></td>
+            <td width="15%"></td>
+        </tr>
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+            <td valign="middle" colspan="6" align="center" class="smallTitle b-bottom">Riepilogo IVA <%=summary.vatType%></td>
+        </tr>
+
+        <tr>
+            <td></td>
+
+            <td colspan="3" class="b-bottom"></td>
+            <td valign="middle" align="center" class="bold b-bottom b-right b-left" colspan="3">Totali</td>
+        </tr>
+
+        <tr>
+            <td></td>
+
+            <td valign="middle" align="left" class="bold" style="border-bottom:1px solid black;">Codice</td>
+            <td valign="middle" align="left" class="bold b-bottom">Aliq/Esenz/Non imp</td>
+
+            <td valign="middle" align="center" class="bold b-bottom"></td>
+
+            <td valign="middle" align="right" class="bold b-bottom">Imponibile</td>
+            <td valign="middle" align="right" class="bold b-bottom">Imposta</td>
+            <td valign="middle" align="right" class="bold b-bottom">Imposta<br/>Indetraibile</td>
+
+        </tr>
+        <%_.each(summary.lines, function(line, lineIndex){
+        var rowclass = "row"+lineIndex%2;%>
+        <tr class="<%=rowclass%>">
+            <td></td>
+
+            <td valign="middle" align="left"><%=line.name%></td>
+            <td valign="middle" align="left"><%=_formatNumber({number: line.rate})%>%</td>
+
+            <td valign="middle" align="left"><%=line.description%></td>
+
+            <td valign="middle" align="right"><%=_formatNumber({number: line.baseAmount})%></td>
+            <td valign="middle" align="right"><%=_formatNumber({number: line.deductibleVatAmount})%></td>
+            <td valign="middle" align="right"><%=_formatNumber({number: line.nonDeductibleVatAmount})%></td>
+        </tr>
+        <%});%>
+        <tr>
+            <td><img src="<%=additionalInfo.spacerImg%>"/></td>
+            <td class=" bold" colspan="3" valign="middle" align="right">Totale</td>
+            <td valign="middle" align="right"><%=_formatNumber({number: summary.totalBaseAmount})%></td>
+            <td valign="middle" align="right"><%=_formatNumber({number: summary.totalDeductibleVatAmount})%></td>
+            <td valign="middle" align="right"><%=_formatNumber({number: summary.totalNonDeductibleVatAmount})%></td>
+        </tr>
+    </table>
+    <%});%>
+    <%}%>
+    <div style="page-break-after: always;"></div>
+    </body>
+    <%});%>
+</pdf>

@@ -1,0 +1,587 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"全球尝试捕捉错误",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"由用户触发的错误：" 
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"全球价值",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"对于更多信息，请联系 NetSuite 管理员。",
+				"id":"WARNING", "message":"警告"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"预扣税设置",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"应用于",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"各个行项目"},
+					{"id":"TOTAL_AMT", "label":"总额"}
+				],
+				"help":"选择预扣税计算依据。"
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"自动应用预扣税",
+				"help":"选中此框可在事务中自动应用预扣税。"
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"可用于购买",
+				"help":"选中此框可使预扣税能够用在采购事务中。"
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"订购单中禁用预扣税",
+                "help":"选中此复选框以关闭预扣税的采购订单。"
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"销售订单中禁用预扣税",
+                "help":"选中此复选框以关闭的销售订单预扣税。"
+            },{
+				"id":"AVAILABLE_SALES", 
+				"label":"可用于销售事务",
+				"help":"选中此框可使预扣税能够用在销售事务中。"
+			},{
+				"id":"ENABLE_LOOKUP", 
+				"label":"在交易上启用税查找",
+				"help":"选中此框可在事务中自动查找实体或货品记录中所指定的默认税码。"
+			},{
+				"id":"NEXUS", 
+				"label":"关系",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "已为所选关系创建预扣税设置记录。"
+					}
+				],
+				"help":"为此记录选择相应税务关系。"
+			},{
+				"id":"TAX_POINT", 
+				"label":"税务状态",
+				"select": [
+					{"id":"ACCRUAL", "label":"发生权责时"},
+					{"id":"PAYMENT", "label":"付款时"}
+				],
+				"help":"预扣税负、余额或费用得到认可时的状态。"
+			}
+		]
+	},{
+		"id":"WTAX_TYPE",
+		"title":"预扣税类型",
+		"title_plural":"预扣税类型",
+		"fields":[
+			{
+				"id":"DESCRIPTION", 
+				"label":"说明",
+				"help":"输入此预扣税类型、税码或税组的说明。"
+			},{
+				"id":"NAME", 
+				"label":"名称",
+				"help":"为此预扣税类型或税组输入名称。"
+			},{
+				"id":"NEXUS", 
+				"label":"关系",
+				"help":"为此记录选择相应税务关系。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "所选关系中已有同名的预扣税类型。"
+					}
+				]
+			},{
+				"id":"PURC_ACCOUNT", 
+				"label":"责任/购货税账户",
+				"help":"为采购事务选择预扣税控科目。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "负债/采购纳税科目和资产/销售纳税科目，应该过账到不同的科目中。"
+					}
+				]
+			},{
+				"id":"SALES_ACCOUNT", 
+				"label":"资产/销售税账户",
+				"help":"为销售事务选择预扣税控科目。"
+			},{
+				"id":"TAX_BASE", 
+				"label":"预扣税基准",
+				"select": [
+					{"id":"GROSS_AMT", "label":"毛额"},
+					{"id":"NET_AMT", "label":"净额"},
+					{"id":"TAX_AMT", "label":"税额"}
+				],
+				"help":"选择预扣税计算依据。",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"编辑的预扣税基数是不允许的，因为有缴纳预扣税类型的关联交易。"
+					}
+				]
+			}
+		]
+	},{
+		"id":"WTAX_CODE",
+		"title":"预扣税号",
+		"title_plural":"预扣税码",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"可用于",
+				"select": [
+					{"id":"BOTH", "label":"两者"},
+					{"id":"PURCHASES", "label":"采购"},
+					{"id":"SALES", "label":"销售"}
+				],
+				"help":"选择可对其应用此预扣税码或税组的事务的类型。"
+			},{
+				"id":"DESCRIPTION", 
+				"label":"说明",
+				"help":"输入此预扣税类型、税码或税组的说明。"
+			},{
+				"id":"EFFECTIVE_FROM", 
+				"label":"有效期始于",
+				"help":"输入此预扣税码的生效日期。"
+			},{
+				"id":"INACTIVE", 
+				"label":"停用",
+				"help":"选中此框可停用此预扣税码。"
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"包括子级（附属公司）",
+				"help":"包括下级子公司。"
+			},{
+				"id":"NAME", 
+				"label":"税码",
+				"help":"为此税码输入名称。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "所选预扣税类型的关系中已有同名的&1。"
+					}
+				]
+			},{
+				"id":"PERCENTAGE_BASE", 
+				"label":"基数百分比",
+				"help":"输入将在计算预扣税时使用的基准金额的百分比。<br><br>该百分比默认情况下已设置为 100%"
+			},{
+				"id":"RATE", 
+				"label":"税率",
+				"help":"以百分比的形式输入相应预扣税率。<br><br>例如 8% <br><br>在事务中选择此预扣税码时，会计算出此百分比。"
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"子公司",
+				"help":"用于确定能使用此预扣税码或税码组的子公司。如果正在使用 OneWorld，则会在 NetSuite 中显示此字段。其中的下拉列表用于列出可供选择的子公司。在“子公司”字段中，冒号是用于分隔“上级”（左侧）和“下级”（右侧）。 "
+			},{
+				"id":"TAX_AGENCY", 
+				"label":"税务机构",
+				"help":"税务机构"
+			},{
+				"id":"VALID_UNTIL", 
+				"label":"有效至",
+				"help":"输入此预扣税码的失效日期。",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "“有效期终于”日期应该晚于“有效期始于”日期。"
+					}
+				]
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"预扣税设置",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"预扣税类型",
+				"help":"选择要创建的预扣税码或税组的类型。  <br><br>默认情况下已选中此类预扣税的税控科目。  <br><br>Y可在“设置”>“预扣税”>“税种”中创建新的预扣税类型。"
+			},{
+				"id":"WTAX_BASE", 
+				"label":"预扣税基准",
+				"help":"选择预扣税计算依据。"
+			},{
+				"id":"STATE", 
+				"label":"省/市/自治区"
+			},{
+				"id":"COUNTRY", 
+				"label":"国家"
+			},{
+				"id":"NEW", 
+				"label":"新建 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"关系"
+			}
+		],
+		"notif_msg": [
+			{
+				"id":"NOTIFMSG1", 
+				"message": "编辑此记录会更新以下预扣税组，前者是后者的一个成员"
+			}
+		]
+	},{
+		"id":"WTAX_GROUP",
+		"title":"预扣税组",
+		"title_plural":"预扣税组",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"可用于",
+				"select": [
+					{"id":"PURCHASES", "label":"采购"},
+					{"id":"SALES", "label":"销售"}
+				],
+				"help":"选择可对其应用此预扣税码或税组的事务的类型。"
+			},{
+				"id":"DESCRIPTION", 
+				"label":"说明",
+				"help":"输入此预扣税类型、税码或税组的说明。"
+			},{
+				"id":"INACTIVE", 
+				"label":"停用",
+				"help":"选中此框可停用此预扣税码。"
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"包括子级（附属公司）",
+				"help":"包括下级子公司。"
+			},{
+				"id":"NAME", 
+				"label":"名称",
+				"help":"为此预扣税类型或税组输入名称。"
+			},{
+				"id":"RATE", 
+				"label":"税率",
+				"help":"以百分比的形式输入相应预扣税率。 <br><br>例如 8% <br><br>在事务中选择此预扣税码时，会计算出此百分比。"
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"子公司",
+				"help":"用于确定能使用此预扣税码或税码组的子公司。如果正在使用 OneWorld，则会在 NetSuite 中显示此字段。其中的下拉列表用于列出可供选择的子公司。在“子公司”字段中，冒号是用于分隔“上级”（左侧）和“下级”（右侧）。 "
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"预扣税设置",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"预扣税类型",
+				"help":"选择要创建的预扣税码或税组的类型。<br><br>默认情况下已选中此类预扣税的税控科目。<br><br>可在“设置”>“预扣税”>“税种”中创建新的预扣税类型。"
+			},{
+                "id":"WTAX_BASE", 
+                "label": "预扣税基准",
+				"help": "显示选定的预扣税类型的计税基础。"
+            },{
+				"id":"NEW", 
+				"label":"新建 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"关系"
+			}
+		],
+		"subtab": [
+			{
+				"id":"WTAX_CODES", 
+				"label":"预扣税码",
+				"fields": [
+					{
+						"id":"BASIS", 
+						"label":"基础"
+					},{
+						"id":"TYPE", 
+						"label":"预扣税类型"
+					},{
+						"id":"TAX_BASE", 
+						"label":"预扣税基准"
+					},{
+						"id":"WTAX_CODE", 
+						"label":"预扣税码"
+					},{
+						"id":"RATE", 
+						"label":"税率"
+					}
+				]
+			}
+		],
+		"error_msg": [
+			{
+				"id":"ERRMSG1", 
+				"message": "所选预扣税类型的关系中已有同名的&1。"
+			},{
+				"id":"ERRMSG2", 
+				"message": "预扣税码的预扣税基准应该都相同。请检查预扣税类型设置。"
+			}
+		]
+	},{
+		"id":"RECORD",
+		"field": [
+			{ "id":"NEW", "label":"新建 &1" },
+			{ "id":"YES", "label":"是" },
+			{ "id":"NO", "label":"否" }
+		],
+		"button": [
+			{ "id":"NEW", "label":"新建" },
+			{ "id":"CANCEL", "label":"取消" },
+			{ "id":"DELETE", "label":"删除" },
+			{ "id":"SAVE", "label":"保存" }
+		],
+		"validation_msg":[
+			{ "id":"DELETE_RECORD", "message":"是否确定要删除此记录？" }
+		],
+		"error_msg":[
+			{ "id":"PROB_FOUND", "message":"已发现问题。" }
+		]
+	},{
+		"id":"TRANS_CS",
+		"form_reload": [
+			{
+				"id":"RELOADMSG1", 
+				"message": "必须重新加载此表单才能应用预扣税。所作更改不会得到保存。"
+			},{
+				"id":"RELOADMSG2", 
+				"message": "必须重新加载此报表。所作更改不会得到保存。"
+			}
+		],
+		"form_details": [
+			{
+				"id":"WTAX_CODE", 
+				"message": "请选择预扣税码。"
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "要显示的付款金额中扣除预扣税，“应用”子选项卡重新检查'应用'框旁边的发票，您要支付的。"
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "要显示的付款金额中扣除预扣税，“应用”子选项卡重新检查'应用'旁边的复选框您要支付的账单。"
+			}
+		],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "所有的预扣税类型的预扣税总金额不能是零或更少。这包括所有适用的预扣税组适用于该交易金额的细分。"
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "运用交易折扣时不支持预扣税点设置为“发生权责时”。"
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "运用交易折扣时不支持预扣税点设置为“发生权责时”。"
+			}
+		]
+	},{
+		"id":"TRANS_UE",
+		"field": [
+			{ "id":"AMOUNT", "label":"金额" },
+			{
+				"id":"APPLIES_TO", 
+				"label":"应用于",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"各个行项目"},
+					{"id":"TOTAL_AMT", "label":"总额"}
+				],
+				"help":"选择预扣税计算依据。"
+			},
+			{ "id":"APPLY_WH_TAX", "label":"是否应用预扣税？" },
+			{
+				"id":"BASE_AMT", 
+				"label":"基准金额",
+				"help":"预扣税计算依据。"
+			},
+			{ "id":"DATE", "label":"日期" },
+			{ "id":"REF_NO", "label":"参考编号" },
+			{ 
+				"id":"TAX_AMOUNT", 
+				"label":"税额",
+				"help":"预扣税金额。"
+			},
+			{ 
+				"id":"TAX_CODE", 
+				"label":"税码",
+				"help":"适用预扣税码或税组。" 
+			},
+			{ 
+				"id":"TAX_RATE", 
+				"label":"税率",
+				"help": "适用预扣税率。" 
+			},
+			{ "id":"TOTAL", "label":"合计" },
+			{ "id":"TYPE", "label":"类型" },
+			{ "id":"WITHHELD", "label":"已预扣" },
+			{ "id":"WTAX_AMT", "label":"预扣税金额" },
+			{ "id":"WTAX_BASE_AMT", "label":"预扣税基准金额" },
+			{ "id":"WTAX_CODE", "label":"预扣税码 " },
+			{ "id":"WTAX_RATE", "label":"预扣税率" },
+			{ "id":"BILL_PAYMENT", "label":"缴费服务" },
+			{ "id":"INVOICE_PAYMENT", "label":"发票付款" },
+			{ "id":"BILL_CREDIT", "label":"账单余额" },
+			{ "id":"CREDIT_MEMO", "label":"余额备注" }
+		],
+		"subtab":[
+			{ "id":"WTAX", "label":"预扣税" }
+		],
+		"button": [
+			{ "id":"GO_BACK", "label":"返回" }
+		],
+		"field_msg": [
+			{
+				"id":"CANCEL_WTAX_BILL_CREDIT",
+				"message":"已取消由已作废的按账单支付的款项 &1 中的预扣税账单余额"
+			},{
+				"id":"CANCEL_WTAX_CREDIT_MEMO",
+				"message":"已取消由已作废的按发票支付的款项 &1 中的预扣税余额备注"
+			},{
+				"id":"AMOUNT", "message":"金额"
+			},{
+				"id":"WTAX_AMT",
+				"message":"Withholding Tax Amount for &1"
+			},{
+				"id":"REF_NO", "message":"参考编号"
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"此账单余额用于反映相关账单的预扣税金额。"
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"已对此账单付款，并已从所付款项中扣除适用预扣税。"
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"此账单备注用于反映相关账单的预扣税金额。"
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"已对此发票付款，并已从所付款项中扣除适用预扣税。"
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"不许对此事务进行编辑。对于更多信息，请联系 NetSuite 管理员。"
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"NetSuite 信息"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"警告"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"在销售订单时，多位置库存，位置的值是必需的。"
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"发票上的多位置库存时，位置的值是必需的。"
+			}, {
+				"id":"ERROR",
+				"message":"出错"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"请确保有至少1个使用以下设置为当前的国家/子公司：= - 未<br>率= 0.00％<br>税名的应税<br>暂无税务代码= 假"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"请确保至少有税务与GST/ PST或HST税码组目前的国家/子公司以下设置：<br><br>率=0.00％<br>排除应标明增值税报告=真（复选框）<br>不应被标记为无效= 假 （复选框）"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"请确保有至少1税务代码使用以下设置为当前的国家/子公司：<br>率=0.00％<br>的排除增值税报告应标明= 真（复选框）<br>无效=假"
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"对供应商预扣的税金（明细）" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"为供应商 - 周期 季度预扣税款" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"每月扣缴税款供应商 - 周期" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"已对其预扣税金的供应商的列表" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"客户预扣的税金（明细）" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"客户预扣的税金" },
+			{ "id":"FROM", "title":"从" },
+			{ "id":"TO", "title":"对" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"已对其预扣税金的客户的列表" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"扣缴税款的供应商（摘要）" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"扣缴税款由客户（摘要）" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"购买预扣税代码（详细）" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"的购买税被隐瞒（详细名单）" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"由采购预扣税代码（摘要）" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"列表购买税被隐瞒（摘要）" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"销售预扣税代码（详细信息）" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"销售税扣缴清单（详细信息）" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"销售的预扣税代码（摘要）" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"销售税扣缴清单（摘要）" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"预扣代理人的姓名" },
+			{ "id":"AMT_INCOME_PMNT", "label":"收入支付金额" },
+			{ "id":"AMT_TAX_WHELD", "label":"预扣税金额" },
+			{ "id":"CLASSIFICATION", "label":"类别" },
+			{ "id":"COMPANY", "label":"公司" },
+			{ "id":"CORPORATION", "label":"公司（注册名称）" },
+			{ "id":"DESCRIPTION", "label":"说明" },
+			{ "id":"END_OF_REPORT", "label":"报表末尾" },
+			{ "id":"FIRST_NAME", "label":"名字" },
+			{ "id":"GRAND_TOTAL", "label":"总计" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"个人",
+				"long_label":"个人（姓氏、名字、中间名）" 
+			},
+			{ "id":"LAST_NAME", "label":"姓氏" },
+			{ "id":"MEMO", "label":"备注" },
+			{ "id":"MIDDLE_NAME", "label":"中间名" },
+			{ "id":"NEXUS", "label":"关系" },
+			{ "id":"PAYEE_NAME", "label":"收款人姓名" },
+			{ "id":"PERIOD_FROM", "label":"对于期间" },
+			{ "id":"PERIOD_TO", "label":"到" },
+			{ "id":"REFERENCE_NO", "label":"成交宗数" },
+			{ "id":"SEQ_NO", "label":"序号" },
+			{ "id":"SUBSIDIARY", "label":"子公司" },
+			{ "id":"TAX_CODE", "label":"税码" },
+			{ "id":"TAX_PERIOD", "label":"纳税期间" },
+			{ "id":"TAX_RATE", "label":"税率" },
+			{ "id":"TAX_REG_NO", "label":"税务登记号" },
+			{ "id":"TAX_TYPE", "label":"税种" },
+			{ "id":"TIN", "label":"税号" },
+			{ "id":"TRANSACTION_TYPE", "label":"交易类型" },
+			{ "id":"WTAX_RATE", "label":"预扣税率" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"无" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"提交" },
+			{ "id":"PRINT_PDF", "label":"打印 PDF" },
+			{ "id":"SAVE_CSV", "label":"导出 - CSV" },
+			{ "id":"EXPORT_DAT", "label":"导出 - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"返回至搜索条件" }
+		]
+	}
+]

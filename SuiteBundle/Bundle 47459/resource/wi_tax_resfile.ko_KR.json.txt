@@ -1,0 +1,587 @@
+[{
+		"id":"GLOBAL_TRY_CATCH",
+		"title":"글로벌 시도는 오류를 잡아",
+		"error_msg":[
+			{
+				"id":"TRIGGERED_BY_USER", "message":"사용자가 실행 중 오류 발생 :" 
+			} 
+		]
+	},{
+		"id":"GLOBAL_VALUES",
+		"title":"글로벌 값",
+		"error_msg":[
+			{
+				"id":"CONTACT_NS_ADMIN", "message":"자세한 내용은 NetSuite 관리자에게 문의하십시오.", 
+				"id":"WARNING", "message":"경고"
+			} 
+		]
+	},{
+		"id":"WTAX_SETUP",
+		"title":"원천징수세 설정",
+		"fields":[
+			{
+				"id":"APPLIES_TO", 
+				"label":"적용 대상",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"개별 라인 품목"},
+					{"id":"TOTAL_AMT", "label":"총액"}
+				],
+				"help":"원천세 산출 근거를 선택하십시오."
+			},{
+				"id":"AUTO_APPLY", 
+				"label":"원천징수세 자동 적용",
+				"help":"원천세를 거래에 자동으로 적용하려면 이 상자에 체크 표시하십시오."
+			},{
+				"id":"AVAILABLE_PURC", 
+				"label":"구매에 사용 가능",
+				"help":"원천세를 구매 거래에 적용하려면 이 상자를 체크 표시하십시오."
+			},{
+                "id":"NOT_ON_POS", 
+                "label":"구매 주문에서 WTax 비활성화",
+                "help":"구매 주문에 원천 징수 세금을 비활성화하려면이 확인란을 선택합니다."
+            },{
+                "id":"NOT_ON_SOS", 
+                "label":"판매 주문에서 WTax 비활성화",
+                "help":"판매 주문에 원천 징수 세금을 비활성화하려면이 확인란을 선택합니다."
+            },{
+				"id":"AVAILABLE_SALES", 
+				"label":"판매에 사용 가능",
+				"help":"원천세를 판매 거래에 적용하려면 이 상자를 체크 표시하십시오."
+			},{
+				"id":"ENABLE_LOOKUP", 
+				"label":"거래에서 세금 조회 활성화",
+				"help":"개체에 정의된 기본 세금 코드 또는 거래의 품목 레코드를 자동으로 조회하려면 이 상자에 체크 표시하십시오."
+			},{
+				"id":"NEXUS", 
+				"label":"연계",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "원천세 설정 레코드가 선택된 연계에 대해 생성되었습니다."
+					}
+				],
+				"help":"이 레코드에 대한 적절한 세금 연계를 선택하십시오."
+			},{
+				"id":"TAX_POINT", 
+				"label":"세금 포인트",
+				"select": [
+					{"id":"ACCRUAL", "label":"발생 시"},
+					{"id":"PAYMENT", "label":"납세 시"}
+				],
+				"help":"원천세 채무, 신용 또는 경비를 인식하는 포인트."
+			}
+		]
+	},{
+		"id":"WTAX_TYPE",
+		"title":"원천징수세 유형",
+		"title_plural":"원천세 유형",
+		"fields":[
+			{
+				"id":"DESCRIPTION", 
+				"label":"설명",
+				"help":"이 원천세 유형, 세금코드 또는 세금 그룹의 설명을 입력하십시오."
+			},{
+				"id":"NAME", 
+				"label":"이름",
+				"help":"이 원천세 유형 또는 세금 그룹의 이름을 입력하십시오."
+			},{
+				"id":"NEXUS", 
+				"label":"연계",
+				"help":"이 레코드에 대한 적절한 세금 연계를 선택하십시오.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "이름이 동일한 원천세 유형이 선택된 연계에 이미 존재합니다."
+					}
+				]
+			},{
+				"id":"PURC_ACCOUNT", 
+				"label":"부채/구매세 계정",
+				"help":"구매 거래에 대한 원천세 관리 계정을 선택하십시오.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "부채/구매 세금 계정 및 자산/영업세 계정은 다른 계정에 게시해야 합니다."
+					}
+				]
+			},{
+				"id":"SALES_ACCOUNT", 
+				"label":"자산/판매세 계정",
+				"help":"판매 거래에 대한 원천세 관리 계정을 선택하십시오."
+			},{
+				"id":"TAX_BASE", 
+				"label":"원천징수세 기본",
+				"select": [
+					{"id":"GROSS_AMT", "label":"총금액"},
+					{"id":"NET_AMT", "label":"순액"},
+					{"id":"TAX_AMT", "label":"세액"}
+				],
+				"help":"원천세 산출 기준을 선택하십시오.",
+				"error_msg": [
+					{
+						"id": "TAX_BASE_LOCK",
+						"message":"이 원천 징수 세금 유형에 관련된 거래가 있기 때문에 원천 징수 세금 기반을 편집은 허용되지 않습니다."
+					}
+				]
+			}
+		]
+	},{
+		"id":"WTAX_CODE",
+		"title":"원천징수세 코드",
+		"title_plural":"원천세 코드",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"사용 가능 날짜",
+				"select": [
+					{"id":"BOTH", "label":"두가지 모두"},
+					{"id":"PURCHASES", "label":"구매"},
+					{"id":"SALES", "label":"영업"}
+				],
+				"help":"이 원천세 코드 또는 세금 그룹이 적용될 수 있는 트랜잭션의 유형을 선택하십시오."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"설명",
+				"help":"이 원천세 유형, 세금코드 또는 세금 그룹의 설명을 입력하십시오."
+			},{
+				"id":"EFFECTIVE_FROM", 
+				"label":"발효 일자",
+				"help":" 이 원천세 코드가 발효되는 날짜를 입력하십시오. "
+			},{
+				"id":"INACTIVE", 
+				"label":"비활성",
+				"help":"이 원천세 코드를 비활성화하려면 이 상자에 체크 표시하십시오."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"하위 자회사 포함",
+				"help":"하위 자회사 포함하기"
+			},{
+				"id":"NAME", 
+				"label":"세금코드",
+				"help":"이 세금코드에 대한 이름을 입력하십시오.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1",
+						"message": "이름이 동일한 &1가 선택된 원천세 유형의 연계에 이미 존재합니다."
+					}
+				]
+			},{
+				"id":"PERCENTAGE_BASE", 
+				"label":"기본 비율",
+				"help":"원천세 산출 시 사용할 기본 금액의 비율을 입력하십시오.<br><br>기본값은 100%로 설정됩니다."
+			},{
+				"id":"RATE", 
+				"label":"요금",
+				"help":"올바른 원천세율을 백분율로 입력하십시오.<br><br>예: 8%<br><br>이 원천세 코드를 거래에서 선택할 때 이 비율이 계산됩니다."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"자회사",
+				"help":"이는 사용 가능한 이 원천세 코드 또는 세금코드 그룹을 갖게 하는 자회사를 결정합니다.  OneWorld를 사용하는 경우, NetSuite는 이 필드를 표시합니다. 드롭다운 목록은 사용 가능한 자회사 목록을 표시합니다.  자회사 필드에서, 콜론은 상위 항목 (좌측)과 하위 항목 (우측)을 분리합니다."
+			},{
+				"id":"TAX_AGENCY", 
+				"label":"조세 기관",
+				"help":"조세 기관"
+			},{
+				"id":"VALID_UNTIL", 
+				"label":"유효 종료 날짜",
+				"help":"이 원천세 코드가 만료되는 날짜를 입력하십시오.",
+				"error_msg": [
+					{
+						"id":"ERRMSG1", 
+						"message": "유효 종료 일자는 발효 일자보다 나중이어야 합니다."
+					}
+				]
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"원천세 설정",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"원천징수세 유형",
+				"help":"생성하고자 하는 원천세 코드 또는 세금 그룹의 유형을 선택하십시오.<br><br>이 원천세 유형에 대해서는 기본적으로 세금관리계정이 선택되어 있습니다.<br><br>원천세 유형은 설정 > 원천세 > 세금 유형에서 새로 생성할 수 있습니다."
+			},{
+				"id":"WTAX_BASE", 
+				"label":"원천세 기본",
+				"help":"원천세 산출 기준을 선택하십시오."
+			},{
+				"id":"STATE", 
+				"label":"시/도"
+			},{
+				"id":"COUNTRY", 
+				"label":"국가"
+			},{
+				"id":"NEW", 
+				"label":"새 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"연계"
+			}
+		],
+		"notif_msg": [
+			{
+				"id":"NOTIFMSG1", 
+				"message": "이 레코드를 편집하면 다음의 구성원이 있는 원천세 그룹이 업데이트됩니다"
+			}
+		]
+	},{
+		"id":"WTAX_GROUP",
+		"title":"원천징수세 그룹",
+		"title_plural":"원천세 그룹",
+		"fields":[
+			{
+				"id":"AVAILABLE_ON", 
+				"label":"사용 가능 날짜",
+				"select": [
+					{"id":"PURCHASES", "label":"구매"},
+					{"id":"SALES", "label":"영업"}
+				],
+				"help":"이 원천세 코드 또는 세금 그룹이 적용될 수 있는 트랜잭션의 유형을 선택하십시오."
+			},{
+				"id":"DESCRIPTION", 
+				"label":"설명",
+				"help":"이 원천세 유형, 세금코드 또는 세금 그룹의 설명을 입력하십시오."
+			},{
+				"id":"INACTIVE", 
+				"label":"비활성",
+				"help":"이 원천세 코드를 비활성화하려면 이 상자에 체크 표시하십시오."
+			},{
+				"id":"INC_CHILDREN", 
+				"label":"하위 자회사 포함",
+				"help":"하위 자회사 포함하기"
+			},{
+				"id":"NAME", 
+				"label":"이름",
+				"help":"이 원천세 유형 또는 세금 그룹의 이름을 입력하십시오."
+			},{
+				"id":"RATE", 
+				"label":"요금",
+				"help":"올바른 원천세율을 백분율로 입력하십시오. <br><br>예: 8% <br><br>이 원천세 코드를 거래에서 선택할 때 이 비율이 계산됩니다."
+			},{
+				"id":"SUBSIDIARIES", 
+				"label":"자회사",
+				"help":"이는 사용 가능한 이 원천세 코드 또는 세금코드 그룹을 갖게 하는 자회사를 결정합니다.  OneWorld를 사용하는 경우, NetSuite는 이 필드를 표시합니다. 드롭다운 목록은 사용 가능한 자회사 목록을 표시합니다.  자회사 필드에서, 콜론은 상위 항목 (좌측)과 하위 항목 (우측)을 분리합니다."
+			},{
+				"id":"WTAX_SETUP", 
+				"label":"원천세 설정",
+				"help":""
+			},{
+				"id":"WTAX_TYPE", 
+				"label":"원천징수세 유형",
+				"help":"생성하고자 하는 원천세 코드 또는 세금 그룹의 유형을 선택하십시오.<br><br>이 원천세 유형에 대해서는 기본적으로 세금관리계정이 선택되어 있습니다.<br><br>원천세 유형은 설정 > 원천세 > 세금 유형에서 새로 생성할 수 있습니다."
+			},{
+                "id":"WTAX_BASE", 
+                "label": "원천징수세 기본",
+				"help": "선택한 원천 징수 세금 유형의 세금 기반을 표시합니다."
+            },{
+				"id":"NEW", 
+				"label":"새 &1"
+			},{
+				"id":"NEXUS", 
+				"label":"연계"
+			}
+		],
+		"subtab": [
+			{
+				"id":"WTAX_CODES", 
+				"label":"원천세 코드",
+				"fields": [
+					{
+						"id":"BASIS", 
+						"label":"기초"
+					},{
+						"id":"TYPE", 
+						"label":"원천세 유형"
+					},{
+						"id":"TAX_BASE", 
+						"label":"원천세 기본"
+					},{
+						"id":"WTAX_CODE", 
+						"label":"원천세 코드"
+					},{
+						"id":"RATE", 
+						"label":"요금"
+					}
+				]
+			}
+		],
+		"error_msg": [
+			{
+				"id":"ERRMSG1",
+				"message": "이름이 동일한 &1이 선택된 원천세 유형의 연계에 이미 존재합니다."
+			},{
+				"id":"ERRMSG2", 
+				"message": "원천세 코드는 원천세 기준이 동일해야 합니다. 원천세 유형 설정을 확인하십시오."
+			}
+		]
+	},{
+		"id":"RECORD",
+		"field": [
+			{ "id":"NEW", "label":"새 &1" },
+			{ "id":"YES", "label":"예" },
+			{ "id":"NO", "label":"번호" }
+		],
+		"button": [
+			{ "id":"NEW", "label":"새" },
+			{ "id":"CANCEL", "label":"취소" },
+			{ "id":"DELETE", "label":"삭제" },
+			{ "id":"SAVE", "label":"저장" }
+		],
+		"validation_msg":[
+			{ "id":"DELETE_RECORD", "message":"이 레코드를 정말 삭제하시겠습니까?" }
+		],
+		"error_msg":[
+			{ "id":"PROB_FOUND", "message":"문제가 발견되었습니다." }
+		]
+	},{
+		"id":"TRANS_CS",
+		"form_reload": [
+			{
+				"id":"RELOADMSG1", 
+				"message": "원천세를 적용하려면 양식을 다시 로드해야 합니다. 변경 내용이 저장되지 않습니다."
+			},{
+				"id":"RELOADMSG2", 
+				"message": "양식을 다시 로드해야 합니다. 변경 내용이 저장되지 않습니다."
+			}
+		],
+		"form_details": [
+			{
+				"id":"WTAX_CODE", 
+				"message": "원천세 코드를 선택하십시오."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_INV_WARNING", 
+                "message": "적용 하위 탭이 지불하고자하는 인보이스 옆에 다시 확인 '적용'상자에 원천 징수 세금의 지불 금액 망을 표시합니다."
+            },
+            {
+                "id":"WTAX_AMOUNT_FIELD_BILL_WARNING", 
+                "message": "적용 하위 탭이 지불하고자하는 법안 옆에 다시 확인 '적용'상자에 원천 징수 세금의 지불 금액 망을 표시합니다."
+			}
+		],
+		"form_save": [
+			{
+				"id": "WTAX_TOTAL_VALIDATION",
+				"message": "모든 원천 징수 세금 유형에 대한 총 원천 징수 세액이 제로 이하 수 없습니다. 이 거래에 적용 모든 해당 원천 징수 세금 그룹에 대한 금액의 내역이 포함되어 있습니다."
+			}
+		],
+		"validate_field": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "원천 징수 포인트로 설정하면 트랜잭션 할인을 적용하는 것은 지원되지 않습니다 \"발생 시.\""
+			}
+		],
+		"validate_line": [
+			{
+				"id": "HEADER_DISCOUNT_VALIDATION",
+				"message": "원천 징수 포인트로 설정하면 트랜잭션 할인을 적용하는 것은 지원되지 않습니다 \"발생 시.\""
+			}
+		]
+	},{
+		"id":"TRANS_UE",
+		"field": [
+			{ "id":"AMOUNT", "label":"금액" },
+			{
+				"id":"APPLIES_TO", 
+				"label":"적용 대상",
+				"select": [
+					{"id":"INDIVIDUAL_LINES", "label":"개별 라인 품목"},
+					{"id":"TOTAL_AMT", "label":"총액"}
+				],
+				"help":"원천세 산출 근거를 선택하십시오."
+			},
+			{ "id":"APPLY_WH_TAX", "label":"원천세 적용?" },
+			{
+				"id":"BASE_AMT", 
+				"label":"기본 금액",
+				"help":"원천세 산출 기준."
+			},
+			{ "id":"DATE", "label":"날짜" },
+			{ "id":"REF_NO", "label":"참조 번호" },
+			{ 
+				"id":"TAX_AMOUNT", 
+				"label":"세액",
+				"help":"원천세 금액."
+			},
+			{ 
+				"id":"TAX_CODE", 
+				"label":"세금 코드",
+				"help":"현행 원천세 코드 또는 세금 그룹." 
+			},
+			{ 
+				"id":"TAX_RATE", 
+				"label":"세율",
+				"help": "현행 원천세율" 
+			},
+			{ "id":"TOTAL", "label":"합계" },
+			{ "id":"TYPE", "label":"유형" },
+			{ "id":"WITHHELD", "label":"원천징수" },
+			{ "id":"WTAX_AMT", "label":"원천세액" },
+			{ "id":"WTAX_BASE_AMT", "label":"원천세 기본 금액" },
+			{ "id":"WTAX_CODE", "label":"원천세 코드" },
+			{ "id":"WTAX_RATE", "label":"원천세율" },
+			{ "id":"BILL_PAYMENT", "label":"빌 결제" },
+			{ "id":"INVOICE_PAYMENT", "label":"인보이스 지불" },
+			{ "id":"BILL_CREDIT", "label":"계산서 신용 거래 항목" },
+			{ "id":"CREDIT_MEMO", "label":"대변 메모" }
+		],
+		"subtab":[
+			{ "id":"WTAX", "label":"원천 징수 세금" }
+		],
+		"button": [
+			{ "id":"GO_BACK", "label":"돌아가기" }
+		],
+		"field_msg": [
+			{
+				"id":"CANCEL_WTAX_BILL_CREDIT",
+				"message":"무효된 대금 지급에서 원천세 계산서 신용 거래 항목 취소"
+			},{
+				"id":"CANCEL_WTAX_CREDIT_MEMO",
+				"message":"무효된 송장 지급에서 원천세 대변 메모 취소"
+			},{
+				"id":"AMOUNT", "message":"금액"
+			},{
+				"id":"WTAX_AMT",
+				"message":"Withholding Tax Amount for &1"
+			},{
+				"id":"REF_NO", "message":"참조 번호"
+			}
+		],
+		"error_msg": [
+			{
+				"id":"TRAN_LOCK_BILL_CREDIT",
+				"message":"이 신용 거래 항목은 연계된 계산서에 대한 원천세 금액을 반영하지 않습니다."
+			}, {
+				"id":"TRAN_LOCK_BILL_PAYMENT",
+				"message":"이 계산서는 해당 원천세의 순액에 적용되는 지급액이 있습니다."
+			}, {
+				"id":"TRAN_LOCK_CREDIT_MEMO",
+				"message":"이 대변 메모는 연계된 송상에 대한 원천세 금액을 반영하지 않습니다."
+			}, {
+				"id":"TRAN_LOCK_INVOICE_PAYMENT",
+				"message":"이 송장은 해당 원천세의 순액에 적용되는 지급액이 있습니다."
+			}, {
+				"id":"TRAN_LOCK",
+				"message":"이 거래는 편집할 수 없습니다. 자세한 내용은 NetSuite 관리자에게 문의하십시오."
+			}, {
+				"id":"TRAN_LOCK_NS_INFO",
+				"message":"NetSuite 정보"
+			}, {
+				"id":"TRAN_LOCK_WARNING",
+				"message":"경고"
+			}, {
+				"id":"SO_MULT_INVENTORY",
+				"message":"판매 주문에서 다중 위치 재고가 켜져있을 때, 위치에 대한 값이 필요합니다."
+            }, {
+                "id":"INVOICE_MULT_INVENTORY",
+                "message":"다중 위치 인벤토리에 송장에서 위치에 대한 값이 필요합니다."
+			}, {
+				"id":"ERROR",
+				"message":"오류"
+			}, {
+				"id":"VAT_CODE_CHECK_US",
+				"message":"최소 1 세금 코드는 현재 국가 / 자회사에 대한 다음 설정이 있는지 확인하십시오 <br> 속도 = 0.00 % <br> 세금 이름 = - 아니 과세 - <br> 비활성 = 표가없는"
+			}, {
+				"id":"VAT_CODE_CHECK_CA",
+				"message":"현재 국가 / 자회사에 대한 다음 설정 GST / PST 또는 HST 세금 코드에 적어도 세 그룹이 있는지 확인하십시오 :<br><br>속도 = 0.00 %<br>VAT 보고서에서 = 참된를 (확인란이 표시되어야합니다)를 제외<br>비활성 = 거짓 (확인란이 표시해서는 안됩니다)"
+			}, {
+				"id":"VAT_CODE_CHECK_OTHER_COUNTRIES",
+				"message":"최소 1 세금 코드는 현재 국가 / 자회사에 대한 다음 설정이 있는지 확인하십시오 : = 표시 (확인란이 표시되어야 함) <br> 속도는 = 0.00 %의 <br>은 VAT 보고서에서 제외 <br> 비활성 = 표가없는"
+			}, {
+                "id":"WTAX_ON_PAYMENT_LOCK",
+                "message":"Payment processing is still in progess."
+            }, {
+                "id":"VOIDING_JOURNALS_NOT_SUPPORTED_FOR_WTAX",
+                "message":"Voiding Bill Payments with Withholding Tax using reversing journals is not supported."
+            }
+		],
+        "email": [
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_SUBJECT",
+                "message": "Failed Withholding Tax processing for Payment&1"
+            },
+            {
+                "id": "WTAX_ON_PAYMENT_FAILED_BODY",
+                "message": "Posting of Withholding Tax for the following transaction/s was not successful:\n&1\n\nError encountered:\n&2\nFor more information, see \"Withholding Tax Troubleshooting Guide\" in the Help Center.\n\nOnce you have resolved the error, please click the link below to reprocess the posting of withholding tax:\n&3"
+            }
+        ]
+	},{
+		"id":"REPORT",
+		"report": [
+			{ "id":"WTAX_VENDOR_DETAIL_REPORT", "title":"공급자 원천세 (상세정보)" },
+			{ "id":"WTAX_VENDOR_QUARTERLY_LIST", "title":"공급 업체에 원천 분기 세금 - 기간" },
+			{ "id":"WTAX_VENDOR_MONTHLY_LIST", "title":"월간 세금 업체에 대한 원천 - 기간" },
+			{ "id":"WTAX_VENDOR_PDF", "title":"원천징수 대상 공급자 목록" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_REPORT", "title":"고객 별 원천세 (상세 정보)" },
+			{ "id":"WTAX_CUSTOMER_DETAIL_LIST", "title":"고객 별 원천세" },
+			{ "id":"FROM", "title":"부터" },
+			{ "id":"TO", "title":"까지" },
+			{ "id":"WTAX_CUSTOMER_PDF", "title":"원천징수 대상 고객 목록" },
+			{ "id":"WTAX_VENDOR_SUMMARY_REPORT", "title":"공급자 원천세 요약" },
+			{ "id":"WTAX_CUSTOMER_SUMMARY_REPORT", "title":"고객 원천세 요약" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_REPORT", "title":"원천세 코드 별 구매 상세정보" },
+			{ "id":"WTAX_VENDOR_PURC_DETAIL_PDF", "title":"세금이 원천 징수 된에 의해 구매 목록 (상세)" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_REPORT", "title":"원천세 코드 별 구매 요약" },
+			{ "id":"WTAX_VENDOR_PURC_SUMMARY_PDF", "title":"세금이 원천 징수 된에 의해 구매 목록 (요약)" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_REPORT", "title":"원천세 코드 별 판매 상세정보" },
+			{ "id":"WTAX_CUSTOMER_SALES_DETAIL_PDF", "title":"세금이 원천 징수 된에 의해 판매 목록 (상세)" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_REPORT", "title":"원천세 코드 별 판매 요약" },
+			{ "id":"WTAX_CUSTOMER_SALES_SUMMARY_PDF", "title":"세금이 원천 징수 된에 의해 판매 목록 (요약)" }
+		],
+		"common_field": [
+			{ "id":"AGENT_NAME", "label":"원천징수 기관 이름" },
+			{ "id":"AMT_INCOME_PMNT", "label":"소득세 납부 금액" },
+			{ "id":"AMT_TAX_WHELD", "label":"원천징수 금액" },
+			{ "id":"CLASSIFICATION", "label":"분류" },
+			{ "id":"COMPANY", "label":"회사" },
+			{ "id":"CORPORATION", "label":"법인 (등록 이름)" },
+			{ "id":"DESCRIPTION", "label":"설명" },
+			{ "id":"END_OF_REPORT", "label":"보고서 마감" },
+			{ "id":"FIRST_NAME", "label":"이름" },
+			{ "id":"GRAND_TOTAL", "label":"총합계" },
+			{ 
+				"id":"INDIVIDUAL", 
+				"label":"개인",
+				"long_label":"개인 (성, 이름, 중간 이름)" 
+			},
+			{ "id":"LAST_NAME", "label":"성" },
+			{ "id":"MEMO", "label":"메모" },
+			{ "id":"MIDDLE_NAME", "label":"중간 이름" },
+			{ "id":"NEXUS", "label":"연계" },
+			{ "id":"PAYEE_NAME", "label":"수취인 이름" },
+			{ "id":"PERIOD_FROM", "label":"기간" },
+			{ "id":"PERIOD_TO", "label":"~" },
+			{ "id":"REFERENCE_NO", "label":"거래 번호" },
+			{ "id":"SEQ_NO", "label":"시퀀스 번호" },
+			{ "id":"SUBSIDIARY", "label":"자회사" },
+			{ "id":"TAX_CODE", "label":"세금코드" },
+			{ "id":"TAX_PERIOD", "label":"과세기간" },
+			{ "id":"TAX_RATE", "label":"세율" },
+			{ "id":"TAX_REG_NO", "label":"사업자 등록 번호" },
+			{ "id":"TAX_TYPE", "label":"세금 유형" },
+			{ "id":"TIN", "label":"세금 번호" },
+			{ "id":"TRANSACTION_TYPE", "label":"거래 유형" },
+			{ "id":"WTAX_RATE", "label":"원천세율" },
+			{ "id":"NUM_ONE", "label":"1" },
+			{ "id":"NUM_TWO", "label":"2" },
+			{ "id":"NUM_THREE", "label":"3" },
+			{ "id":"NUM_FOUR", "label":"4" },
+			{ "id":"NUM_FIVE", "label":"5" },
+			{ "id":"NUM_SIX", "label":"6" },
+			{ "id":"NUM_SEVEN", "label":"7" },
+			{ "id":"NUM_EIGHT", "label":"8" },
+			{ "id":"NUM_NINE", "label":"9" },
+			{ "id":"NUM_TEN", "label":"10" },
+			{ "id":"NUM_ELEVEN", "label":"11" },
+			{ "id":"NUM_TWELVE", "label":"12" }
+		],
+		"common_field_value":[
+			{ "id":"NONE", "value":"없음" }
+		],
+		"button": [
+			{ "id":"SUBMIT", "label":"제출" },
+			{ "id":"PRINT_PDF", "label":"PDF 인쇄" },
+			{ "id":"SAVE_CSV", "label":"내보내기 - CSV" },
+			{ "id":"EXPORT_DAT", "label":"내보내기 - DAT" },
+			{ "id":"RETURN_TO_CRITERIA", "label":"조건으로 돌아가기" }
+		]
+	}
+]

@@ -1,0 +1,21 @@
+
+<table width="100%" border="0" cellspacing="1" cellpadding="0">
+  
+  <tr>
+    <td><strong>NAME</strong></td>
+    <td><strong>RATE</strong></td>
+    <td><strong>DESCRIPTION</strong></td>
+    <td><strong>EXISTE</strong></td>
+    <td><strong>ADD DATA ALREADY FETCHED</strong></td>
+  </tr>
+  
+<% for (var i=0; i<this.oaTaxCodes.length; i++) { %>
+  <tr>
+    <td><%=this.oaTaxCodes[i].sName%></td>
+    <td><%=this.oaTaxCodes[i].sRate%></td>
+    <td><%=this.oaTaxCodes[i].sDescription%></td>
+    <td><% if (this.oaTaxCodes[i].bIsAlreadyExistent) { %>Y<% } else { %>N<%}%></td>
+    <td><%=this.oaTaxCodes[i].sAdditionalInfo%></td>
+  </tr>
+<% } %>
+</table>

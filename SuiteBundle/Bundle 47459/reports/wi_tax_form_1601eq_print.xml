@@ -1,0 +1,472 @@
+<pdf>
+	<head>
+	<link name='arabic' type='font' subtype='opentype' src='{arabicfont}' src-bold='{arabicfont}' src-italic='{arabicfont}' src-bolditalic='{arabicfont}' bytes='1'></link>
+	<style>
+	table.data-box{
+		border-collapse: collapse;
+	}	
+	table.header-detail table.data-box td.separated-box {
+		background-color: #FFFFFF;
+		background-image: url({separatedBoxBGImageUrl});
+		background-repeat:no-repeat;
+		background-position:bottom right ;
+		background-image-width:1px;
+		background-image-height:4px;
+		border-right: none;
+		border-left: none;
+		border-collapse: collapse;
+		padding: 1px 1px;
+		height : 14px;
+		font-size:9px;
+	}
+	
+	table.header-detail table.data-box td.divider-box{
+		background-color: #999999;
+		border-left: 1px solid #000000;
+		border-right: 1px solid #000000;
+		width:12px;
+		text-align:center;
+	}
+	
+	table.header-detail table.data-box td.separated-box.txFirst{
+		border-left: 1px solid #000000;
+	}
+	
+	table.header-detail table.data-box td.separated-box.before-txDiv{
+		background: none;
+	}
+	
+	table.header-detail table.data-box td.separated-box.txLast{
+		border-right: 1px solid #000000;
+	}
+	
+	table.header-detail table.data-box td{
+		border-top: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+	} 
+	
+	table.header-detail {
+		background-color:#CCCCCC;
+		font-size:9px;
+	}
+	
+	table.header-detail td {
+		border-right: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+	}
+	
+	table.header-detail .pbox {
+		border: 1px solid #333333;
+		background-color :#FFFFFF;
+		margin: 0px;
+		
+	}
+	
+	table.header-detail .pbox.mycheck {
+		padding-left: 5px;
+		padding-right: 5px;
+		
+	}
+	
+	table.header-detail .pbox.mycheck.next-pbox{
+		border-left: none;
+	}
+	
+	
+	#withholding_form {
+		width: 95%;
+		border:2px solid #000000;
+		font-family: Verdana, Arial, Helvetica, sans-serif, arabic;
+		font-size:9px;
+	}
+	
+	#wform_head {
+		border-bottom:1px solid #999999;
+	}
+	
+	#tax-data-table{
+		width:100%;
+		border-collapse:collapse;
+	}
+	
+	#tax-data-table th {
+		background-color:#CCCCCC;
+		font-size: 9px;
+		font-weight: bold;
+	}
+	
+	#tax-data-table th p {
+		text-align: center;
+	}
+	
+	#tax-data-table td, #tax-data-table th {
+		font-size:9px;
+	}
+	
+	.atc-col{
+		width: 12%;
+	}
+	
+	.tax-base-col{
+		width:12%;
+	}
+	
+	.tax-rate-col{
+		width:12%;
+	}
+	
+	.tax-required-col {
+		width:12%;
+	}			
+
+	/* tax table styles */
+	#tax-data-table{
+		width:100%;
+		border-collapse:collapse;
+	}
+	
+	#tax-data-table th {
+		background-color:#CCCCCC;
+		font-size: 9px;
+		font-weight: bold;
+	}
+	
+	.atc-col{
+		width: 12%;
+	}
+	
+	.tax-base-col{
+		width:12%;
+	}
+	
+	.tax-rate-col{
+		width:12%;
+	}
+	
+	.tax-required-col {
+		width:12%;
+	}
+	
+	/* adjustments */
+	.adj-line td {
+		background-color: #CCCCCC;
+		height:15px;
+	}
+	
+	.adj-labels {
+		
+		width: 100px;	
+	}
+	
+	.adj_field { 
+		width: 100px;
+	}
+	
+	.tax-line-no {
+		font-weight: bold;
+		width: 25px;
+	}
+	
+	.tax-line-no.ph_subadj {
+		width: 50px;
+	}
+	
+	.tax-line-no.ph_subadj span {
+		padding-left:20px;
+	}
+	
+	
+	.adj-line table.adj-field-desc{
+		width:100%;
+		border-width: 0px;
+	}
+	
+	#tax-data-table td .adj-field-desc td{
+		height :15px;
+		padding:0px;
+		line-height:15px;
+	}
+	
+	.adj-line td.adj-total-box {
+		border: 1px solid #000000;
+		background-color: #FFFFFF;
+		margin: 0 auto;
+		text-align: right;
+		padding-right:2px;
+		height:10px;
+	}
+	
+	#input-box-row .tax-line-no {
+		width: 115px;
+	}
+	
+	#input-box-row .adj-labels span {
+		margin-right:5px;
+	}
+	
+	.adj-line-mumber2 {
+		font-weight: bold;
+	}
+	
+	.adj-line-mumber2 div {
+		margin-left:50px;
+	}
+	
+	td.removeborders {
+		border-right: none; 
+		border-bottom: none;
+		border-top: none;
+		border-left: none;
+	}
+	
+	.borders {
+		border-top: 1px solid #000000;
+		border-bottom: 1px solid #000000;
+		border-left: 1px solid #000000;
+		border-right: 1px solid #000000;
+	}
+	
+	span.pbox {
+		border: 1px solid #333333;
+		background-color :#FFFFFF;
+		margin: 0px;
+		padding-left: 5px;
+		padding-right: 5px;
+		font-size:9px;
+		text-align:center;
+	}
+	
+	span.separated-box {
+		background-color: #FFFFFF;
+		background-image: url({separatedBoxBGImageUrl});
+		background-repeat:no-repeat;
+		background-position:bottom right ;
+		background-image-width:1px;
+		background-image-height:4px;
+		border-right: none;
+		border-left: none;
+		border-collapse: collapse;
+		padding: 0px 2px;
+		height : 14px;
+		font-size:9px;
+	}
+
+	.font {
+		font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+	}
+	
+	.font9 {
+		font-size:9px;
+	}
+	
+	.font12 {
+		font-size:12px;
+	}
+	
+	.tLine {
+		border-top: 1px solid #000000;
+	}
+	
+	.bLine {
+		border-bottom: 1px solid #000000;
+	}
+	
+	.rLine {
+		border-right: 1px solid #000000;
+	}
+	
+	.lLine {
+		border-left: 1px solid #000000;
+	}
+	
+	.rAlign{
+		text-align: right;
+	}
+	
+	.lAlign{
+		text-align: left;
+	}
+	
+	.cAlign{
+		text-align: center;
+	}
+	
+	.gray{
+		background-color:#CCCCCC;
+	}
+	
+	.white{
+		background-color:#FFFFFF;
+	}
+	</style>
+	</head>
+	
+	<body size="Legal" class="font">
+			{header_template}
+			
+			<table class="font9 rLine lLine" width="100%" style="table-layout: fixed">
+				<thead class="bLine gray">
+				<tr>
+					<th width="15%" align="center" class="tLine rLine"><b>ATC</b></th>
+					<th width="35%" align="center" class="tLine rLine"><b>Tax Base</b>&nbsp;<i>(Consolidated for the Quarter)</i></th>
+					<th width="15%" align="center" class="tLine rLine"><b>Tax Rate</b></th>
+					<th width="35%" align="center" class="tLine rLine"><b>Tax Withheld</b>&nbsp;<i>(Consolidated for the Quarter)</i></th>
+				</tr>
+				</thead>
+				
+				<tbody>
+				{rows}
+				</tbody>
+			</table>
+
+			<table style="table-layout: fixed" class="font9 rLine lLine bLine gray" width="100%">
+				{adjustments}
+			</table>
+			
+			<table class="font9 rLine lLine" cellpadding="0" width="100%">
+				<tr>
+					<td style="background-color: #CCCCCC; border-top: 1px solid #000000;" width="100%" align="center" colspan="4">
+						<table width="100%" style="font-size:9px;">
+							<tr>
+								<td rowspan="2">If over-remittance, mark one (1) box only</td>
+								<td rowspan="2"><span class="pbox mycheck"> &#160; </span></td>
+								<td rowspan="2">To be refunded</td>
+								<td rowspan="2"><span class="pbox mycheck"> &#160; </span></td>
+								<td rowspan="2">To be issued Tax Credit Certificate</td>
+								<td rowspan="2"><span class="pbox mycheck"> &#160; </span></td>
+								<td style="font-size:8px;">To be carried over to the next quarter within the same</td>
+							</tr>
+							<tr>
+								<td style="font-size:8px;">calendar year (not applicable for succeeding year)</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td style="font-size:7px; background-color: #CCCCCC; border-top: 1px solid #000000;" width="100%" colspan="4">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I/We declare under the penalties of perjury that this remittance form, and all its attachments, has been made in good faith, verified by me/us, and to the best of my/our knowledge and belief, is true and<br/>
+						&nbsp;&nbsp;correct, pursuant to the provisions of the National Internal Revenue Code, as amended, and the regulations issued under authority thereof. Further, I give my consent to the processing of my information as <br/>
+						&nbsp;&nbsp;contemplated under the "Data Privacy Act of 2012 (R.A. No. 10173) for legitimate and lawful purposes. <span style="font-style: italic">(If Authorized Representative, attach authorization letter)</span>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="4">
+						<table width="100%">
+							<tr width="50%">
+								<td style="border-right: 1px solid #000000;border-top: 1px solid #000000;">
+									For Individual:<br/><br/>
+								</td>
+								<td style="border-top: 1px solid #000000;">
+									For Non-Individual:<br/><br/>
+								</td>
+							</tr>
+							<tr>
+								<td style="border-right: 1px solid #000000;border-top: 1px solid #000000; background-color: #CCCCCC; text-align:center"  align="center">
+									Signature over Printed Name of Taxpayer/Authorized Representative/Tax Agent<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+									<span style="font-size:7px; font-style: italic">(Indicate Title/Designation and TIN)</span>
+								</td>
+								<td style="border-top: 1px solid #000000; background-color: #CCCCCC; text-align:center" align="center">
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+									Signature over Printed Name of President/Vice President/<br/>
+									Authorized Officer or Representative/Tax Agent&nbsp;<span style="font-size:7px; font-style: italic">(Indicate Title/Designation and TIN)</span>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="4">
+						<table width="100%">
+							<tr style="border-top: 1px solid #000000;">
+								<td style="border-right: 1px solid #000000; text-align:center; background-color: #CCCCCC;" width="20%">
+									&nbsp;&nbsp;&nbsp;&nbsp;Tax Agent Accreditation No./<br/>
+									&nbsp;&nbsp;Attorney's Roll No. <span style="font-size:7px; font-style: italic">(if applicable)</span>
+								</td>
+								<td style="border-right: 1px solid #000000;" width="30%">
+								
+								</td>
+								<td style="border-right: 1px solid #000000; background-color: #CCCCCC;" width="10%">
+									&nbsp;Date of Issue<br/>
+									&nbsp;&nbsp;<span style="font-size:7px; font-style: italic">(MM/DD/YYYY)</span>
+								</td>
+								<td style="border-right: 1px solid #000000;" width="15%"></td>
+								<td style="border-right: 1px solid #000000; background-color: #CCCCCC;" width="10%">
+									&nbsp;Date of Expiry<br/>
+									&nbsp;&nbsp;<span style="font-size:7px; font-style: italic">(MM/DD/YYYY)</span>
+								</td>
+								<td width="15%"></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td>&nbsp;
+					</td>
+				</tr>
+				<tr> 
+					<td style="background-color: #CCCCCC; border-top: 1px solid #000000; border-bottom: 1px solid #000000;" width="100%" align="center" colspan="4"><b> Part III - Details of Payment</b></td>
+				</tr>
+				<tr>
+					<td colspan="4" width="100%">
+						<table width="100%"  cellpadding="1">
+							<tr class="header-detail" style="background-color: #CCCCCC;">
+								<td class="removeborders" width="20%" style="border-right: 1px solid #000000;" align="center">Particulars</td>
+								<td class="removeborders" width="15%" style="border-right: 1px solid #000000;" align="center">Drawee Bank/Agency</td>
+								<td class="removeborders" width="15%" style="border-right: 1px solid #000000;" align="center">Number</td>
+								<td class="removeborders" width="20%" style="border-right: 1px solid #000000;" align="center">Date (MM/DD/YYY)</td>
+								<td class="removeborders" width="30%" align="center">Amount</td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;">
+								<td class="rLine" style="background-color: #CCCCCC;"><b>31</b>&nbsp;&nbsp;Cash/Bank Debit Memo</td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td></td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;">
+								<td class="rLine" style="background-color: #CCCCCC;"><b>32</b>&nbsp;&nbsp;Check</td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td></td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;">
+								<td class="rLine" colspan="2" style="background-color: #CCCCCC;"><b>33</b>&nbsp;&nbsp;Tax Debit Memo</td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td></td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;">
+								<td colspan="5" style="background-color: #CCCCCC;">
+									<b>34</b>&nbsp;&nbsp;Others <span style="font-size:7px; font-style: italic">(specify below)</span>
+								</td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;">
+								<td class="rLine">&nbsp;<br/></td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td class="rLine"></td>
+								<td></td>
+							</tr>
+							<tr style="border-top: 1px solid #000000;border-bottom: 1px solid #000000;">
+								<td class="rLine" colspan="4">
+									<span style="font-size:8px;">&nbsp;&nbsp;Machine Validation/Revenue Official Receipt Details </span>
+									<span style="font-size:7px; font-style: italic">(if not filed with an Authorized Agent Bank)</span><br/><br/><br/>
+								</td>
+								<td>
+									<span style="font-size:7px; font-style: italic">
+										&nbsp;&nbsp;Stamp of Receiving Office/AAB and Date of Receipt<br/>
+										&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+										(RO's Signature/Bank Teller's Initial)
+									</span><br/><br/><br/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				
+			</table>
+	</body>
+</pdf>

@@ -1,0 +1,84 @@
+<pdf>
+	<head>
+		<link name='arabic' type='font' subtype='opentype' src='{arabicfont}' src-bold='{arabicfont}' src-italic='{arabicfont}' src-bolditalic='{arabicfont}' bytes='1'></link>
+		<style>
+			.bLine {
+				border-bottom: 1px solid #999999;
+			}
+			
+			.rLine {
+				border-right: 1px solid #999999; 
+			}
+			
+			.tLine {
+				border-top: 1px solid #999999;
+			}
+		
+			.box {
+				border-top: 1px solid #999999; border-bottom: 1px solid #999999; border-left: 1px solid #999999; border-right: 1px solid #999999;
+			}
+			
+			.data{
+				font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+				font-size:9px;
+			}
+			
+			.header{
+				font-family: Verdana,Arial,Helvetica,sans-serif,arabic;
+				font-size:12px;
+			}
+			
+			.lAlign{
+				text-align:left;
+			}
+			
+			#map_report_footer_signature {
+				align: right;
+				font-family: Verdana,Arial,Helvetica,sans-serif;
+				font-size: 10pt;
+			}
+			
+			#map_report_footer_attachment {
+				align: left;
+				font-family: Verdana,Arial,Helvetica,sans-serif;
+				font-size: 10pt;
+			}
+			
+		</style>
+	</head>
+	
+	<body size="A4">
+            <p align="left" >
+                <b>{ReportTitle}</b><br/>
+                {Label_PeriodFrom}: <b>{PeriodStartDate}</b> {Label_PeriodTo} <b>{PeriodEndDate}</b><br/>
+                <br/>
+                {Label_TIN}: <b>{PayeeTIN}</b><br/>
+                {Label_AgentName}: <b>{PayeeName}</b><br/>
+                <br/>
+            </p>
+            <table width="100%" class="box">
+                <thead>
+                    <tr>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_SeqNo}</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_TaxCode}</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_TaxType}</th>
+                        <th class="bLine rLine data" align="left" width="20%">
+                        	{Label_Corporation} &#47; <br />
+							{Label_IndividualLong}
+						</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_TaxRegNo}</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_ReferenceNo}</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_TransactionType}</th>
+                        <th class="bLine rLine data" align="left" width="25%">{Label_Memo}</th>
+                        <th class="bLine rLine data" align="left" width="10%">{Label_AmtIncomePmnt}</th>
+                        <th class="bLine rLine data" align="left" width="5%">{Label_TaxRate}</th>
+                        <th class="bLine data" align="left" width="10%">{Label_AmtTaxWheld}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {recordtable}
+                </tbody>
+            </table>
+            <!--{footer}-->
+	</body>
+</pdf>
