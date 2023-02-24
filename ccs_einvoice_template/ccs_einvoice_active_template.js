@@ -77,6 +77,7 @@ define(['N/record', 'N/log', 'N/search'], function (recordModule, log, search) {
                 var custcol_ccs_grp_agtref = linesKey[element.LineUniqueKey].custcol_ccs_grp_agtref;
                 // AA aggiungo il campo di linea:
                 var custcol_ccs_valuta_sapi = linesKey[element.LineUniqueKey].custcol_ccs_valuta_sapi;
+                var custcol_ccs_orig_currency = linesKey[element.LineUniqueKey].custcol_ccs_orig_currency;
                 if (custcol_ccs_booking) {
                     if (description) {
                         description = description + ', ';
@@ -107,7 +108,7 @@ define(['N/record', 'N/log', 'N/search'], function (recordModule, log, search) {
                     tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[index].AltriDatiGestionali = [];
                     var singleElement = {};
                     singleElement.TipoDato = 'FCURRENCY';
-                    singleElement.RiferimentoTesto = 'USD';
+                    singleElement.RiferimentoTesto = custcol_ccs_orig_currency;
                     singleElement.RiferimentoNumero = custcol_ccs_valuta_sapi;
                     tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[index].AltriDatiGestionali.push(singleElement);
                     
@@ -144,7 +145,8 @@ define(['N/record', 'N/log', 'N/search'], function (recordModule, log, search) {
                 'custcolcustcol_ccs_group_id',
                 'custcol_ccs_grp_agtref',
                 'memo',
-                'custcol_ccs_valuta_sapi'
+                'custcol_ccs_valuta_sapi',
+                'custcol_ccs_orig_currency'
             ]
         });
         var resultObj = {};
@@ -155,12 +157,14 @@ define(['N/record', 'N/log', 'N/search'], function (recordModule, log, search) {
             var custcol_ccs_grp_agtref = result.getValue('custcol_ccs_grp_agtref');
             var salesdescription = result.getValue('memo');
             var custcol_ccs_valuta_sapi = result.getValue('custcol_ccs_valuta_sapi'); // AA
+            var custcol_ccs_orig_currency = result.getValue('custcol_ccs_orig_currency'); // AA
             resultObj[lineuniquekey] = {};
             resultObj[lineuniquekey].custcol_ccs_booking = custcol_ccs_booking;
             resultObj[lineuniquekey].custcolcustcol_ccs_group_id = custcolcustcol_ccs_group_id;
             resultObj[lineuniquekey].custcol_ccs_grp_agtref = custcol_ccs_grp_agtref;
             resultObj[lineuniquekey].salesdescription = salesdescription;
             resultObj[lineuniquekey].custcol_ccs_valuta_sapi = custcol_ccs_valuta_sapi; // AA
+            resultObj[lineuniquekey].custcol_ccs_orig_currency = custcol_ccs_orig_currency; // AA
             return true;
         });
         return resultObj;
