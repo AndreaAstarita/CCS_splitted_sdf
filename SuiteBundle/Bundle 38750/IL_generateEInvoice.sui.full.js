@@ -2277,14 +2277,14 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
 
                 Linea.AltriDatiGestionali = [];
                 // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
-                
+
                 var singleElement = {};
-                    singleElement.TipoDato = '';
-                    singleElement.RiferimentoTesto = '';
-                    singleElement.RiferimentoNumero = 0.00;
-                    Linea.AltriDatiGestionali.push(singleElement);
-                
-                    // --------------------------------------------- //
+                singleElement.TipoDato = '';
+                singleElement.RiferimentoTesto = '';
+                singleElement.RiferimentoNumero = 0.00;
+                Linea.AltriDatiGestionali.push(singleElement);
+
+                // --------------------------------------------- //
                 if (CurrentSublistLine._CentroDiCosto) {
                     var singleElement = {};
                     singleElement.TipoDato = 'CentroCost';
@@ -2367,7 +2367,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 { nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean' },
                 { nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean' },
                 // AA: aggiungo il mio campo custom nella mappatura della sublist:
-                {nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'ValutaCalcolata', formatAs: 'FloatNumber'}
+                { nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'ValutaCalcolata', formatAs: 'FloatNumber' }
             ];
 
             nlapiLogExecution('DEBUG', 'LocalConfig in _getItemsSublistConfig', JSON.stringify(LocalConfig));
@@ -4903,8 +4903,15 @@ define("IL_generateEInvoice_sui", ['IL_EInvoiceModel', 'IL_SequenceNumber'],
                 idTransArr.push(idTran);
                 nlapiLogExecution('DEBUG', '_run', 'idTran: ' + JSON.stringify(idTran) + ' - idTransArr: ' + JSON.stringify(idTransArr));
             }
+            // AA:
+            try {
+                var EInvoices = EInvModel.generateEInvoices(idTransArr);
+            }
+            catch (e) {
+                nlapiLogExecution('ERROR', e.title, e.message);
+            }
 
-            var EInvoices = EInvModel.generateEInvoices(idTransArr);
+
             // AA:
             nlapiLogExecution('DEBUG', 'EInvModel:', EInvModel + ': ' + JSON.stringify(EInvModel));
             nlapiLogExecution('DEBUG', 'EInvoices:', EInvoices + ': ' + JSON.stringify(EInvoices));
