@@ -109,7 +109,7 @@ define(['N/record', 'N/log', 'N/search'], function (recordModule, log, search) {
                     var singleElement = {};
                     singleElement.TipoDato = 'FCURRENCY';
                     singleElement.RiferimentoTesto = custcol_ccs_orig_currency;
-                    singleElement.RiferimentoNumero = custcol_ccs_valuta_sapi;
+                    singleElement.RiferimentoNumero = parseFloat(custcol_ccs_valuta_sapi).toFixed(2);
                     tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[index].AltriDatiGestionali.push(singleElement);
                     
                     // tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[index].push(Linea);

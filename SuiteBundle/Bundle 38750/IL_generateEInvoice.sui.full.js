@@ -2269,11 +2269,11 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                     Linea.RiferimentoAmministrazione = CurrentSublistLine.RiferimentoAmministrazione;
                 }
                 // AA - Aggiungo il nuovo campo sulla linea:
-                /*
+                
                 if (CurrentSublistLine.custcol_ccs_valuta_sapi) {
-                    Linea.ValutaCalcolata = parseFloat(CurrentSublistLine.custcol_ccs_valuta_sapi).toFixed(8);
+                    Linea.ValutaCalcolata = parseFloat(CurrentSublistLine.custcol_ccs_valuta_sapi).toFixed(2);
                 }
-                */
+                
 
                 Linea.AltriDatiGestionali = [];
                 // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
