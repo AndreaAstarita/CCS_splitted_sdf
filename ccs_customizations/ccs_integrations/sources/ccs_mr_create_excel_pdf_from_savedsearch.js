@@ -333,8 +333,14 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         join: 'CUSTCOL_CCS_ID_TRAVEL_AGENT'
                     });
                     dateTemp = result.getValue({ name: 'trandate' });
+                    
+                    log.debug({
+                        title: 'bodyStr['+index+']',
+                        details: bodyStr
+                    });
+                    
+                    
 
-                    index += 1;
                     if (index === searchResultCount) {
                         log.debug({
                             title: 'INDEX:',
@@ -357,6 +363,12 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         reportObjTemp.xls = xlsTemp;
                         reportObjTemp.name = fileNameTemp;
                         reportArr.push(reportObjTemp);
+
+                        log.debug({
+                            title: 'LastObj - xls:',
+                            details: reportObjTemp.xls
+                        });
+
                         // xlsFile.push(xlsTemp);
                         // Re-inizialise Var:
                         bodyStr = '';
@@ -367,6 +379,8 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         reportObjTemp = {}; // WARNING: DON'T REMOVE IT!!!
                     } // END LAST LOOP
 
+                    index += 1;
+                    
                     return true;
                 });
                 // END SEARCH LOOP
@@ -455,6 +469,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 });
 
                 // CREATE CONNECTION AND SEND FILES:
+                /*
                 var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
                 log.audit({
                     title: 'Connection',
@@ -500,6 +515,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 file.delete({
                     id: idFilePdf
                 });
+                */
             } catch (e) {
                 log.error({
                     title: e.name,
