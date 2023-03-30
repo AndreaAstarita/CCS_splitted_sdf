@@ -478,11 +478,19 @@ define(['N/log', 'N/currentRecord', 'N/record', 'N/search', 'N/runtime'],
                 details: scriptContext.newRecord.id
             });
             // Set flag  [CCS] CANCELED GL IMPACT:
-            let sameInvoice = record.load({
-                type: originType.originRec,
-                id: newInternalId,
-                isDynamic: true
-            });
+            try{
+                let sameInvoice = record.load({
+                    type: originType.originRec,
+                    id: newInternalId,
+                    isDynamic: true
+                });
+            }catch(e){
+                log.error({
+                    title: e.title,
+                    details: e.message
+                });
+            }
+            
             sameInvoice.setValue({ fieldId: 'custbody_ccs_gl_reversed', value: true });
             // sameInvoice.setValue({ fieldId: 'memo', value: 'Questa fattura è stata stornata dalla JE: ' + recJournalEntryId });
 
