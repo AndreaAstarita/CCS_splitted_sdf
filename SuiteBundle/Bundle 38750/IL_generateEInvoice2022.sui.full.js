@@ -2153,6 +2153,18 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 if (CurrentSublistLine.custcol_ccs_valuta_sapi) {
                     Linea.custcol_ccs_valuta_sapi = CurrentSublistLine.custcol_ccs_valuta_sapi;
                 }
+                /*
+                Linea.AltriDatiGestionali = [];
+                // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
+
+                var singleElement = {};
+                singleElement.TipoDato = '';
+                singleElement.RiferimentoTesto = '';
+                singleElement.RiferimentoNumero = 0.00;
+                Linea.AltriDatiGestionali.push(singleElement);
+
+                // --------------------------------------------- //
+*/
                 //
                 // Linea.AltriDatiGestionali = [];
                 // if (CurrentSublistLine._CentroDiCosto) {

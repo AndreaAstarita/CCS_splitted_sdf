@@ -2422,22 +2422,24 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 if (CurrentSublistLine.RiferimentoAmministrazione) {
                     Linea.RiferimentoAmministrazione = CurrentSublistLine.RiferimentoAmministrazione;
                 }
-                // AA
+                // AA - Aggiungo il nuovo campo sulla linea:
                 
                 if (CurrentSublistLine.custcol_ccs_valuta_sapi) {
-                    Linea.custcol_ccs_valuta_sapi = CurrentSublistLine.custcol_ccs_valuta_sapi;
+                    Linea.ValutaCalcolata = parseFloat(CurrentSublistLine.custcol_ccs_valuta_sapi).toFixed(2);
                 }
-
+                
+/*
                 Linea.AltriDatiGestionali = [];
                 // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
-                /*
+
                 var singleElement = {};
-                    singleElement.TipoDato = '';
-                    singleElement.RiferimentoTesto = '';
-                    singleElement.RiferimentoNumero = 0.00;
-                    Linea.AltriDatiGestionali.push(singleElement);
-                */
-                    // --------------------------------------------- //
+                singleElement.TipoDato = '';
+                singleElement.RiferimentoTesto = '';
+                singleElement.RiferimentoNumero = 0.00;
+                Linea.AltriDatiGestionali.push(singleElement);
+
+                // --------------------------------------------- //
+*/
                 if (CurrentSublistLine._CentroDiCosto) {
                     var singleElement = {};
                     singleElement.TipoDato = 'CentroCost';
@@ -2514,7 +2516,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 {nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean'},
                 {nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean'},
                 // AA: aggiungo il mio campo custom nella mappatura della sublist:
-                {nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'custcol_ccs_valuta_sapi', formatAs: 'FloatNumber'}
+                {nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'ValutaCalcolata', formatAs: 'FloatNumber'}
 
             ];
 

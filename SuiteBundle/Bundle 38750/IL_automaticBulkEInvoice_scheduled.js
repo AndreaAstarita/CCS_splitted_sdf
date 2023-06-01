@@ -16,7 +16,8 @@
             name: 'custscript_il_is_einvoice_2022'
         }) == true;
         log.debug('einv2022', 'isEinv2022: ' + isEinv2022);
-
+        // Parametro flag che definisce se siamo in ambiente di SBX o in ambiente di RP 
+        // (da interfaccia: ENABLE SCRIPT ON SANDBOX AND RELEASE PREVIEW) 
         var runOnSbxAndRp = scriptObj.getParameter({
             name: 'custscript_il_run_sbx_rp'
         });
@@ -29,7 +30,8 @@
         var isProdEnv = runtime.envType === runtime.EnvType.PRODUCTION;
         log.debug('isProdEnv', isProdEnv);
         log.debug('runOnSbxAndRp', 'runOnSbxAndRp '+  runOnSbxAndRp);
-
+        // Se siamo in produzione oppure ho flaggato il parametro custscript_il_run_sbx_rp, 
+        // allora esegui gli script schedulati
         if(isProdEnv || runOnSbxAndRp) {
             var transactions = getTransactionToGenerate(savedSearchId, savedSearchResultLimit);
             log.debug('einv2022', 'transactions: ' + JSON.stringify(transactions));
