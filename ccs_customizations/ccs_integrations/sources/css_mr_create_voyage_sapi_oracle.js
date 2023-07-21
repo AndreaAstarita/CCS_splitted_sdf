@@ -42,19 +42,19 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
             var voyageSearchObj = search.create({
                 type: recordtype,
                 filters:
-                [
-                    ['name', 'is', name]
-                ],
+                    [
+                        ['name', 'is', name]
+                    ],
                 columns:
-                [
-                    search.createColumn({
-                        name: 'name',
-                        sort: search.Sort.ASC,
-                        label: 'Name'
-                    }),
-                    search.createColumn({ name: 'internalid', label: 'Internal ID' }),
-                    search.createColumn({ name: 'externalid', label: 'External ID' })
-                ]
+                    [
+                        search.createColumn({
+                            name: 'name',
+                            sort: search.Sort.ASC,
+                            label: 'Name'
+                        }),
+                        search.createColumn({ name: 'internalid', label: 'Internal ID' }),
+                        search.createColumn({ name: 'externalid', label: 'External ID' })
+                    ]
             });
             var res = {
                 intId: '',
@@ -66,7 +66,7 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
             });
             var searchResultCount = voyageSearchObj.runPaged().count;
             log.debug('voyageSearchObj result count', searchResultCount);
-            voyageSearchObj.run().each(function(result) {
+            voyageSearchObj.run().each(function (result) {
                 res.intId = result.getValue({ name: 'internalid' });
                 res.extId = result.getValue({ name: 'externalid' });
                 // .run().each has a limit of 4,000 results
@@ -145,7 +145,7 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                 });
 
                 var statementSegmentIterator = statementFile.getSegments({ separator: '\n' }).iterator();
-                statementSegmentIterator.each(function(segment) {
+                statementSegmentIterator.each(function (segment) {
                     log.debug({
                         title: 'STATEMENT TEXT',
                         // details: segment.value.replace('|', '') // Elimino i separatori
@@ -242,12 +242,12 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                     // Create Voyage Sapi:
                     var idVoyageSapi = searchVoyage(ArrCampi[2], 'customrecord_cseg_dlt_ccs_v_sapi');
                     // CREAZIONE RECORD:
-                    if (idVoyageSapi.intId ==='') {
+                    if (idVoyageSapi.intId === '') {
                         var recVoyageSapi = record.create({
                             type: 'customrecord_cseg_dlt_ccs_v_sapi',
                             isDynamic: true
                         });
-                        log.audit('Creo voyage sapi customrecord_cseg_dlt_ccs_v_sapi '+ArrCampi[2]);
+                        log.audit('Creo voyage sapi customrecord_cseg_dlt_ccs_v_sapi ' + ArrCampi[2]);
                     }
                     // AGGIORNAMENTO RECORD
                     else {
@@ -256,7 +256,7 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                             id: idVoyageSapi.intId,
                             isDynamic: false
                         });
-                        log.audit('Aggiorno voyage sapi customrecord_cseg_dlt_ccs_v_sapi '+ArrCampi[2]);
+                        log.audit('Aggiorno voyage sapi customrecord_cseg_dlt_ccs_v_sapi ' + ArrCampi[2]);
                     }
                     // Campo non presente nel tracciato:
                     recVoyageSapi.setValue('name', ArrCampi[2]);
@@ -270,6 +270,12 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                         details: e
                     });
                 }
+                // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
+                /*
+                In questo punto devo controllare l'associazione tra codice SAPI e codice ORACLE.
+                Per ogni codice ORACLE ci devono essere N codici SAPI, 
+                mentre ciascun codice SAPI deve essere associato univocamente ad un solo codice ORACLE
+                */
                 try {
                     log.debug({
                         title: 'CREO ELEMENTO LISTA ORACLE: '
@@ -279,12 +285,12 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                     let idSapi = searchVoyage(ArrCampi[2], 'customrecord_cseg_dlt_ccs_v_sapi');
 
                     // CREAZIONE RECORD:
-                    if (idVoyageOracle.intId==='') {
+                    if (idVoyageOracle.intId === '') {
                         var recVoyageOracle = record.create({
                             type: 'customrecord_cseg_dlt_ccs_voyage',
                             isDynamic: false
                         });
-                        log.audit('Creo voyage oracle customrecord_cseg_dlt_ccs_voyage '+ArrCampi[3]);
+                        log.audit('Creo voyage oracle customrecord_cseg_dlt_ccs_voyage ' + ArrCampi[3]);
                     }
                     // AGGIORNAMENTO RECORD
                     else {
@@ -293,9 +299,14 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                             id: idVoyageOracle.intId,
                             isDynamic: false
                         });
-                        log.audit('Aggiorno voyage oracle un customrecord_cseg_dlt_ccs_voyage '+ArrCampi[3]);
+                        log.audit('Aggiorno voyage oracle un customrecord_cseg_dlt_ccs_voyage ' + ArrCampi[3]);
                     }
 
+                    // Questo è il punto dove devo effettuare la modifica. 
+                    /*
+                    Devo verificare su tutti i record Voyage (Oracle) se esiste il Codice Sapi associato.
+                    Se esiste lo rimuovo e poi lo assegno al nuovo record
+                    */
                     // Campo non presente nel tracciato:
                     recVoyageOracle.setValue('name', ArrCampi[3]);
                     if (!idVoyageOracle) {
@@ -418,7 +429,7 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
             var folderInternalId = folderError;
 
             // Creazione del Content del file csv:
-            summaryContext.output.iterator().each(function(key, value) {
+            summaryContext.output.iterator().each(function (key, value) {
                 contents += (value + '\n');
                 totalRows++;
                 return true;
