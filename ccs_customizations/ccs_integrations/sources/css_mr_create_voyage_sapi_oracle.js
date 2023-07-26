@@ -74,6 +74,26 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
             });
             return res;
         }
+        // Funzione che cerca tutti i Voyage oracle e restituisce la lista dei Voyage Sapi associati
+        function searchOracleSapi() {
+            var searchOS = search.load({ id: "customsearch_oracle_sapi_associazioni" });
+            var res = [];
+            log.debug({
+                title: 'searchOS: ',
+                details: searchOS
+            });
+            var searchResultCount = searchOS.runPaged().count;
+            log.debug('searchOS result count', searchResultCount);
+            searchOS.run().each(function (result) {
+                var elem = {};
+                elem.intId = result.getValue({ name: 'internalid' });
+                elem.arrSapi = result.getValue({ name: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi' });
+                // .run().each has a limit of 4,000 results
+                res.push(elem);
+                return true;
+            });
+            return res;
+        }
 
         // Per cercarei file all'interno di una cartella:
         function searchFile(folder) {
@@ -270,12 +290,26 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                         details: e
                     });
                 }
-                // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
+
                 /*
                 In questo punto devo controllare l'associazione tra codice SAPI e codice ORACLE.
                 Per ogni codice ORACLE ci devono essere N codici SAPI, 
                 mentre ciascun codice SAPI deve essere associato univocamente ad un solo codice ORACLE
                 */
+
+                var voyageOracleListObj = searchOracleSapi(); // estrazione di tutti i Voyage oracle
+/*
+                var arrSapi = [];
+                for (let index = 0; index < objOracleSapi.length; index++) {
+                    var arrSapi = objOracleSapi[index].arrSapi.split(",");
+                    if (arrSapi.includes('02013')) {
+                        var x = '';
+                        var x = objOracleSapi[index].intId;
+                        break;
+                    }
+                }
+                */
+                // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
                 try {
                     log.debug({
                         title: 'CREO ELEMENTO LISTA ORACLE: '
