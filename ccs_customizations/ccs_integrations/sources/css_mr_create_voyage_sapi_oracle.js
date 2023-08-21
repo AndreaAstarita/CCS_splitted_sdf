@@ -38,27 +38,6 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
         var folderError = 196;
         // FINE VARIABILI GLOBALI
 
-        function removeElement(stringaSapi, sapiId) {
-            // Se è una stringa la splitto e diventa un array, mentre se è già un array lo riassegno alla stesa variabile
-            if (typeof (stringaSapi) === 'string') {
-                var listaSapi = stringaSapi.split(",");
-            } else if (Array.isArray(stringaSapi)) {
-                var listaSapi = stringaSapi;
-            }
-            var index = listaSapi.indexOf(sapiId);
-            listaSapi.splice(index, 1);
-            log.debug({
-                title: 'rimosso elemento:',
-                details: sapiId
-            })
-            // Restituisco il tipo di input che avevo in ingresso
-            if (typeof (stringaSapi) === 'string') {
-                return listaSapi.join(',');
-            } else if (Array.isArray(stringaSapi)) {
-                return listaSapi;
-            }
-        }
-
         function searchVoyage(name, recordtype) {
             var voyageSearchObj = search.create({
                 type: recordtype,
@@ -91,26 +70,6 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                 res.intId = result.getValue({ name: 'internalid' });
                 res.extId = result.getValue({ name: 'externalid' });
                 // .run().each has a limit of 4,000 results
-                return true;
-            });
-            return res;
-        }
-        // Funzione che cerca tutti i Voyage oracle e restituisce la lista dei Voyage Sapi associati
-        function searchOracleSapi() {
-            var searchOS = search.load({ id: "customsearch_oracle_sapi_associazioni" });
-            var res = [];
-            log.debug({
-                title: 'searchOS: ',
-                details: searchOS
-            });
-            var searchResultCount = searchOS.runPaged().count;
-            log.debug('searchOS result count', searchResultCount);
-            searchOS.run().each(function (result) {
-                var elem = {};
-                elem.intId = result.getValue({ name: 'internalid' });
-                elem.arrSapi = result.getValue({ name: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi' });
-                // .run().each has a limit of 4,000 results
-                res.push(elem);
                 return true;
             });
             return res;
@@ -218,21 +177,21 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
         };
 
         /**
-        * Defines the function that is executed when the map entry point is triggered. This entry point is triggered automatically
-        * when the associated getInputData stage is complete. This function is applied to each key-value pair in the provided
-        * context.
-        * @param {Object} mapContext - Data collection containing the key-value pairs to process in the map stage. This parameter
-        *     is provided automatically based on the results of the getInputData stage.
-        * @param {Iterator} mapContext.errors - Serialized errors that were thrown during previous attempts to execute the map
-        *     function on the current key-value pair
-        * @param {number} mapContext.executionNo - Number of times the map function has been executed on the current key-value
-        *     pair
-        * @param {boolean} mapContext.isRestarted - Indicates whether the current invocation of this function is the first
-        *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
-        * @param {string} mapContext.key - Key to be processed during the map stage
-        * @param {string} mapContext.value - Value to be processed during the map stage
-        * @since 2015.2
-        */
+   * Defines the function that is executed when the map entry point is triggered. This entry point is triggered automatically
+   * when the associated getInputData stage is complete. This function is applied to each key-value pair in the provided
+   * context.
+   * @param {Object} mapContext - Data collection containing the key-value pairs to process in the map stage. This parameter
+   *     is provided automatically based on the results of the getInputData stage.
+   * @param {Iterator} mapContext.errors - Serialized errors that were thrown during previous attempts to execute the map
+   *     function on the current key-value pair
+   * @param {number} mapContext.executionNo - Number of times the map function has been executed on the current key-value
+   *     pair
+   * @param {boolean} mapContext.isRestarted - Indicates whether the current invocation of this function is the first
+   *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
+   * @param {string} mapContext.key - Key to be processed during the map stage
+   * @param {string} mapContext.value - Value to be processed during the map stage
+   * @since 2015.2
+   */
 
         const map = (mapContext) => {
             log.debug('SONO NEL MAPPING:');
@@ -304,57 +263,19 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                     recVoyageSapi.setValue('externalid', ArrCampi[2]);
                     // cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi
                     var recVoyageSapiId = recVoyageSapi.save();
-                    log.debug('Record Voyage SAPI creato/aggiornato. ', 'Id: ' + recVoyageSapiId);
+                    log.debug('Record Voyage SAPI creato. ', 'Id: ' + recVoyageSapiId);
                 } catch (e) {
                     log.audit({
                         title: 'ERRORE NELLA LISTA SAPI: ',
                         details: e
                     });
                 }
-
+                // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
                 /*
                 In questo punto devo controllare l'associazione tra codice SAPI e codice ORACLE.
                 Per ogni codice ORACLE ci devono essere N codici SAPI, 
                 mentre ciascun codice SAPI deve essere associato univocamente ad un solo codice ORACLE
                 */
-
-                var voyageOracleListObj = searchOracleSapi(); // estrazione di tutti i Voyage oracle
-
-                var arrS = [];
-                // Verifico l'associazione del codice sapi in un Voyage Oracle:
-                for (let index = 0; index < voyageOracleListObj.length; index++) {
-                    arrS = voyageOracleListObj[index].arrSapi.split(",");
-                    if (arrS.includes(idVoyageSapi.intId)) {
-                        var idOracleDup = voyageOracleListObj[index].intId;
-                        break;
-                    }
-                }
-                
-                // Una volta trovato il record incriminato, lo apro e cancello l'associazione:
-                // Solo se esiste già una associazione:
-                if (idOracleDup) {
-                    log.debug({
-                        title: 'Codice Sapi trovato in OracleVoyage ID: ',
-                        details: idOracleDup
-                    });
-                    var recOracleDup = record.load({
-                        type: 'customrecord_cseg_dlt_ccs_voyage',
-                        id: idOracleDup,
-                        isDynamic: false
-                    });
-                    log.debug({
-                        title: 'Codici Sapi presenti: ',
-                        details: recOracleDup.getValue({ fieldId: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi' })
-                    });
-                    var listaSapi = recOracleDup.getValue({ fieldId: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi' });
-                    // Meglio farlo con una funzione
-                    var listaSapiPulita = removeElement(listaSapi,idVoyageSapi.intId);
-                    // infine riassegno la variabile al record corrispondente
-                    recOracleDup.setValue({ fieldId: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi', value: listaSapiPulita });
-                    recOracleDup.save();
-                }
-
-                // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
                 try {
                     log.debug({
                         title: 'CREO ELEMENTO LISTA ORACLE: '
@@ -434,20 +355,20 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
         };
 
         /**
-        * Defines the function that is executed when the reduce entry point is triggered. This entry point is triggered
-        * automatically when the associated map stage is complete. This function is applied to each group in the provided context.
-        * @param {Object} reduceContext - Data collection containing the groups to process in the reduce stage. This parameter is
-        *     provided automatically based on the results of the map stage.
-        * @param {Iterator} reduceContext.errors - Serialized errors that were thrown during previous attempts to execute the
-        *     reduce function on the current group
-        * @param {number} reduceContext.executionNo - Number of times the reduce function has been executed on the current group
-        * @param {boolean} reduceContext.isRestarted - Indicates whether the current invocation of this function is the first
-        *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
-        * @param {string} reduceContext.key - Key to be processed during the reduce stage
-        * @param {List<String>} reduceContext.values - All values associated with a unique key that was passed to the reduce stage
-        *     for processing
-        * @since 2015.2
-        */
+   * Defines the function that is executed when the reduce entry point is triggered. This entry point is triggered
+   * automatically when the associated map stage is complete. This function is applied to each group in the provided context.
+   * @param {Object} reduceContext - Data collection containing the groups to process in the reduce stage. This parameter is
+   *     provided automatically based on the results of the map stage.
+   * @param {Iterator} reduceContext.errors - Serialized errors that were thrown during previous attempts to execute the
+   *     reduce function on the current group
+   * @param {number} reduceContext.executionNo - Number of times the reduce function has been executed on the current group
+   * @param {boolean} reduceContext.isRestarted - Indicates whether the current invocation of this function is the first
+   *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
+   * @param {string} reduceContext.key - Key to be processed during the reduce stage
+   * @param {List<String>} reduceContext.values - All values associated with a unique key that was passed to the reduce stage
+   *     for processing
+   * @since 2015.2
+   */
         const reduce = (reduceContext) => {
             log.debug({
                 title: 'Sono nel REDUCE:'
@@ -464,24 +385,24 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
         };
 
         /**
-        * Defines the function that is executed when the summarize entry point is triggered. This entry point is triggered
-        * automatically when the associated reduce stage is complete. This function is applied to the entire result set.
-        * @param {Object} summaryContext - Statistics about the execution of a map/reduce script
-        * @param {number} summaryContext.concurrency - Maximum concurrency number when executing parallel tasks for the map/reduce
-        *     script
-        * @param {Date} summaryContext.dateCreated - The date and time when the map/reduce script began running
-        * @param {boolean} summaryContext.isRestarted - Indicates whether the current invocation of this function is the first
-        *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
-        * @param {Iterator} summaryContext.output - Serialized keys and values that were saved as output during the reduce stage
-        * @param {number} summaryContext.seconds - Total seconds elapsed when running the map/reduce script
-        * @param {number} summaryContext.usage - Total number of governance usage units consumed when running the map/reduce
-        *     script
-        * @param {number} summaryContext.yields - Total number of yields when running the map/reduce script
-        * @param {Object} summaryContext.inputSummary - Statistics about the input stage
-        * @param {Object} summaryContext.mapSummary - Statistics about the map stage
-        * @param {Object} summaryContext.reduceSummary - Statistics about the reduce stage
-        * @since 2015.2
-        */
+   * Defines the function that is executed when the summarize entry point is triggered. This entry point is triggered
+   * automatically when the associated reduce stage is complete. This function is applied to the entire result set.
+   * @param {Object} summaryContext - Statistics about the execution of a map/reduce script
+   * @param {number} summaryContext.concurrency - Maximum concurrency number when executing parallel tasks for the map/reduce
+   *     script
+   * @param {Date} summaryContext.dateCreated - The date and time when the map/reduce script began running
+   * @param {boolean} summaryContext.isRestarted - Indicates whether the current invocation of this function is the first
+   *     invocation (if true, the current invocation is not the first invocation and this function has been restarted)
+   * @param {Iterator} summaryContext.output - Serialized keys and values that were saved as output during the reduce stage
+   * @param {number} summaryContext.seconds - Total seconds elapsed when running the map/reduce script
+   * @param {number} summaryContext.usage - Total number of governance usage units consumed when running the map/reduce
+   *     script
+   * @param {number} summaryContext.yields - Total number of yields when running the map/reduce script
+   * @param {Object} summaryContext.inputSummary - Statistics about the input stage
+   * @param {Object} summaryContext.mapSummary - Statistics about the map stage
+   * @param {Object} summaryContext.reduceSummary - Statistics about the reduce stage
+   * @since 2015.2
+   */
         const summarize = (summaryContext) => {
             // DATA ODIERNA:
             var oggi = new Date();
