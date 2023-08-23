@@ -38,9 +38,19 @@ define(['N/log', './SS_MODULE_V4'],
             });
             var sapiTot = [];
             var oraSapi = {};
+            var sapiValues = [];
             for (var index = 0; index < allVoyageOracle.length; index++) {
                 sapiTot = sapiTot.concat(allVoyageOracle[index][1].value);
-                oraSapi[allVoyageOracle[index][0].value] = allVoyageOracle[index][1].value;
+                sapiValues = allVoyageOracle[index][1].value;
+                for(var j = 0; j < sapiValues.length; j++){
+                    if(!oraSapi[sapiValues[j].text]){
+                        oraSapi[sapiValues[j].text] = [];
+                        oraSapi[sapiValues[j].text].push(allVoyageOracle[index][0].value);
+                    }else{
+                        oraSapi[sapiValues[j].text].push(allVoyageOracle[index][0].value);
+                    }
+                    
+                }
             }
             log.debug({
                 title: 'length Sapi:',
@@ -56,8 +66,18 @@ define(['N/log', './SS_MODULE_V4'],
                 title: 'dupSapi',
                 details: dupSapi
             });
-        }
+            var sapiOraDup = {};
+            for (var j = 0; j < dupSapi.length; j++) {
+                for(dupSapi[j] in oraSapi){
+                        sapiOraDup[dupSapi[j]] = oraSapi[dupSapi[j]];
+                }
+            }
+            log.debug({
+                title: 'sapiOraDup',
+                details: sapiOraDup
+            });
 
+        }
         return {
             execute: execute
         };
