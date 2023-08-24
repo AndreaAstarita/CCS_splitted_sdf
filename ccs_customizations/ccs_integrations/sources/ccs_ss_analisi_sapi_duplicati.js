@@ -14,6 +14,7 @@ define(['N/log', './SS_MODULE_V4', 'N/file'],
          * @since 2015.2
          */
         var TEMPFOLDER = 191;
+        
         function findDuplicates(arr) {
             var duplicates = [];
             var seen = {};
@@ -31,6 +32,17 @@ define(['N/log', './SS_MODULE_V4', 'N/file'],
             return duplicates;
         }
 
+        function jsonToArray(jData) {
+            var data = [];
+            for (var key in jData) {
+                if (jData.hasOwnProperty(key)) {
+                    const values = jData[key].join(",");
+                    data.push([key, values]);
+                }
+            }
+            return data;
+        }
+
         function execute(scriptContext) {
             var allVoyageOracle = ss_module.ssResults('customsearch_all_voyage_oracle', []);
             log.debug({
@@ -43,14 +55,14 @@ define(['N/log', './SS_MODULE_V4', 'N/file'],
             for (var index = 0; index < allVoyageOracle.length; index++) {
                 sapiTot = sapiTot.concat(allVoyageOracle[index][1].value);
                 sapiValues = allVoyageOracle[index][1].value;
-                for(var j = 0; j < sapiValues.length; j++){
-                    if(!oraSapi[sapiValues[j].text]){
+                for (var j = 0; j < sapiValues.length; j++) {
+                    if (!oraSapi[sapiValues[j].text]) {
                         oraSapi[sapiValues[j].text] = [];
                         oraSapi[sapiValues[j].text].push(allVoyageOracle[index][0].value);
-                    }else{
+                    } else {
                         oraSapi[sapiValues[j].text].push(allVoyageOracle[index][0].value);
                     }
-                    
+
                 }
             }
             log.debug({
@@ -69,34 +81,23 @@ define(['N/log', './SS_MODULE_V4', 'N/file'],
             });
             var sapiOraDup = {};
             for (var j = 0; j < dupSapi.length; j++) {
-                if(dupSapi[j] in oraSapi){
-                        sapiOraDup[dupSapi[j]] = oraSapi[dupSapi[j]];
+                if (dupSapi[j] in oraSapi) {
+                    sapiOraDup[dupSapi[j]] = oraSapi[dupSapi[j]];
                 }
             }
             log.debug({
                 title: 'sapiOraDup',
                 details: sapiOraDup
             });
-            
-            try{
-                var fileCSV = file.create({
-                    name: 'duplicatiSapi.txt',
-                    fileType: file.Type.PLAINTEXT,
-                    contents: sapiOraDup
-                });
-                fileCSV.folder = TEMPFOLDER;
-                // Save the file
-                var idFileCSV = fileCSV.save();
-                log.debug({
-                    title: 'idFileCSV',
-                    details: idFileCSV
-                });
-            }catch(e){
-                log.debug({
-                    title: 'e.title:<br>e.message:',
-                    details: e.title+'<br>'+e.message
-                });
-            }
+
+            var sapiOraDupArr = jsonToArray(sapiOraDup);
+            log.debug({
+                title: 'sapiOraDupArr',
+                details: sapiOraDupArr
+            });
+
+            var csvContent = "SAPI,ORACLE\n";
+
         }
         return {
             execute: execute
