@@ -2,17 +2,18 @@
  * @NApiVersion 2.0
  * @NScriptType ScheduledScript
  */
-define(['N/log', './SS_MODULE_V4'],
+define(['N/log', './SS_MODULE_V4', 'N/file'],
     /**
      * @param {log} log
      */
-    function (log, ss_module) {
+    function (log, ss_module, file) {
         /**
          * Defines the Scheduled script trigger point.
          * @param {Object} scriptContext
          * @param {string} scriptContext.type - Script execution context. Use values from the scriptContext.InvocationType enum.
          * @since 2015.2
          */
+        var TEMPFOLDER = 191;
         function findDuplicates(arr) {
             var duplicates = [];
             var seen = {};
@@ -68,7 +69,7 @@ define(['N/log', './SS_MODULE_V4'],
             });
             var sapiOraDup = {};
             for (var j = 0; j < dupSapi.length; j++) {
-                for(dupSapi[j] in oraSapi){
+                if(dupSapi[j] in oraSapi){
                         sapiOraDup[dupSapi[j]] = oraSapi[dupSapi[j]];
                 }
             }
@@ -76,7 +77,26 @@ define(['N/log', './SS_MODULE_V4'],
                 title: 'sapiOraDup',
                 details: sapiOraDup
             });
-
+            
+            try{
+                var fileCSV = file.create({
+                    name: 'duplicatiSapi.txt',
+                    fileType: file.Type.PLAINTEXT,
+                    contents: sapiOraDup
+                });
+                fileCSV.folder = TEMPFOLDER;
+                // Save the file
+                var idFileCSV = fileCSV.save();
+                log.debug({
+                    title: 'idFileCSV',
+                    details: idFileCSV
+                });
+            }catch(e){
+                log.debug({
+                    title: 'e.title:<br>e.message:',
+                    details: e.title+'<br>'+e.message
+                });
+            }
         }
         return {
             execute: execute
