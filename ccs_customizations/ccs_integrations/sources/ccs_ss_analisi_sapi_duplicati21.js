@@ -121,9 +121,9 @@ define(['N/log', './SS_MODULE_V4', 'N/file'],
 
             var csvContent = "SAPI;ORACLE\n";
             for (const [key, values] of sapiOraDupArr) {
-                let formattedValues = values.includes(",") ? '"' + values + '"' : values;
-                formattedValues = '"' + formattedValues + '"';
-                csvContent += key + ";" + formattedValues + "\n";
+                // let formattedValues = values.includes(",") ? '"' + values + '"' : values;
+                // formattedValues = '"' + formattedValues + '"';
+                csvContent += key + ";" + values + "\n";
             }
             log.debug({
                 title: 'csvContent',
