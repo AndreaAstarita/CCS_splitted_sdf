@@ -7953,7 +7953,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
 
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                 var statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Si e\' verificato un errore durante la creazione schedulata dei documenti, contattare il support; Error: ' +  ExceptionStr);
-                statusFile.setFolder(-15);
+                statusFile.setFolder(-15); // La folder -15 è SuiteScripts del FileCabinet
                 nlapiSubmitFile(statusFile);
             }
             nlapiLogExecution('DEBUG', 'scheduled_getBulkEInvoices', 'END');
