@@ -19,9 +19,9 @@
 // -------------------------------------------------------------------------------
 
 var isClient = (typeof nlapiLoadFile == 'undefined');
-if (typeof require == 'undefined' || typeof define == 'undefined'){
-    if (!isClient){
-        var requirejs,require,define;!function(e){function n(e,n){return y.call(e,n)}function r(e,n){var r,i,t,o,u,f,l,c,s,p,a,d=n&&n.split("/"),g=h.map,m=g&&g["*"]||{};if(e&&"."===e.charAt(0))if(n){for(e=e.split("/"),u=e.length-1,h.nodeIdCompat&&v.test(e[u])&&(e[u]=e[u].replace(v,"")),e=d.slice(0,d.length-1).concat(e),s=0;s<e.length;s+=1)if(a=e[s],"."===a)e.splice(s,1),s-=1;else if(".."===a){if(1===s&&(".."===e[2]||".."===e[0]))break;s>0&&(e.splice(s-1,2),s-=2)}e=e.join("/")}else 0===e.indexOf("./")&&(e=e.substring(2));if((d||m)&&g){for(r=e.split("/"),s=r.length;s>0;s-=1){if(i=r.slice(0,s).join("/"),d)for(p=d.length;p>0;p-=1)if(t=g[d.slice(0,p).join("/")],t&&(t=t[i])){o=t,f=s;break}if(o)break;!l&&m&&m[i]&&(l=m[i],c=s)}!o&&l&&(o=l,f=c),o&&(r.splice(0,f,o),e=r.join("/"))}return e}function i(n,r){return function(){var i=j.call(arguments,0);return"string"!=typeof i[0]&&1===i.length&&i.push(null),s.apply(e,i.concat([n,r]))}}function t(e){return function(n){return r(n,e)}}function o(e){return function(n){d[e]=n}}function u(r){if(n(g,r)){var i=g[r];delete g[r],m[r]=!0,c.apply(e,i)}if(!n(d,r)&&!n(m,r))throw new Error("No "+r);return d[r]}function f(e){var n,r=e?e.indexOf("!"):-1;return r>-1&&(n=e.substring(0,r),e=e.substring(r+1,e.length)),[n,e]}function l(e){return function(){return h&&h.config&&h.config[e]||{}}}var c,s,p,a,d={},g={},h={},m={},y=Object.prototype.hasOwnProperty,j=[].slice,v=/\.js$/;p=function(e,n){var i,o=f(e),l=o[0];return e=o[1],l&&(l=r(l,n),i=u(l)),l?e=i&&i.normalize?i.normalize(e,t(n)):r(e,n):(e=r(e,n),o=f(e),l=o[0],e=o[1],l&&(i=u(l))),{f:l?l+"!"+e:e,n:e,pr:l,p:i}},a={require:function(e){return i(e)},exports:function(e){var n=d[e];return"undefined"!=typeof n?n:d[e]={}},module:function(e){return{id:e,uri:"",exports:d[e],config:l(e)}}},c=function(r,t,f,l){var c,s,h,y,j,v,x=[],b=typeof f;if(l=l||r,"undefined"===b||"function"===b){for(t=!t.length&&f.length?["require","exports","module"]:t,j=0;j<t.length;j+=1)if(y=p(t[j],l),s=y.f,"require"===s)x[j]=a.require(r);else if("exports"===s)x[j]=a.exports(r),v=!0;else if("module"===s)c=x[j]=a.module(r);else if(n(d,s)||n(g,s)||n(m,s))x[j]=u(s);else{if(!y.p)throw new Error(r+" missing "+s);y.p.load(y.n,i(l,!0),o(s),{}),x[j]=d[s]}h=f?f.apply(d[r],x):void 0,r&&(c&&c.exports!==e&&c.exports!==d[r]?d[r]=c.exports:h===e&&v||(d[r]=h))}else r&&(d[r]=f)},requirejs=require=s=function(n,r,i,t,o){if("string"==typeof n)return a[n]?a[n](r):u(p(n,r).f);if(!n.splice){if(h=n,h.deps&&s(h.deps,h.callback),!r)return;r.splice?(n=r,r=i,i=null):n=e}return r=r||function(){},"function"==typeof i&&(i=t,t=o),t?c(e,n,r,i):setTimeout(function(){c(e,n,r,i)},4),s},s.config=function(e){return s(e)},requirejs._defined=d,define=function(e,r,i){if("string"!=typeof e)throw new Error("See almond README: incorrect module build, no module name");r.splice||(i=r,r=[]),n(d,e)||n(g,e)||(g[e]=[e,r,i])},define.amd={jQuery:!0}}();
+if (typeof require == 'undefined' || typeof define == 'undefined') {
+    if (!isClient) {
+        var requirejs, require, define; !function (e) { function n(e, n) { return y.call(e, n) } function r(e, n) { var r, i, t, o, u, f, l, c, s, p, a, d = n && n.split("/"), g = h.map, m = g && g["*"] || {}; if (e && "." === e.charAt(0)) if (n) { for (e = e.split("/"), u = e.length - 1, h.nodeIdCompat && v.test(e[u]) && (e[u] = e[u].replace(v, "")), e = d.slice(0, d.length - 1).concat(e), s = 0; s < e.length; s += 1)if (a = e[s], "." === a) e.splice(s, 1), s -= 1; else if (".." === a) { if (1 === s && (".." === e[2] || ".." === e[0])) break; s > 0 && (e.splice(s - 1, 2), s -= 2) } e = e.join("/") } else 0 === e.indexOf("./") && (e = e.substring(2)); if ((d || m) && g) { for (r = e.split("/"), s = r.length; s > 0; s -= 1) { if (i = r.slice(0, s).join("/"), d) for (p = d.length; p > 0; p -= 1)if (t = g[d.slice(0, p).join("/")], t && (t = t[i])) { o = t, f = s; break } if (o) break; !l && m && m[i] && (l = m[i], c = s) } !o && l && (o = l, f = c), o && (r.splice(0, f, o), e = r.join("/")) } return e } function i(n, r) { return function () { var i = j.call(arguments, 0); return "string" != typeof i[0] && 1 === i.length && i.push(null), s.apply(e, i.concat([n, r])) } } function t(e) { return function (n) { return r(n, e) } } function o(e) { return function (n) { d[e] = n } } function u(r) { if (n(g, r)) { var i = g[r]; delete g[r], m[r] = !0, c.apply(e, i) } if (!n(d, r) && !n(m, r)) throw new Error("No " + r); return d[r] } function f(e) { var n, r = e ? e.indexOf("!") : -1; return r > -1 && (n = e.substring(0, r), e = e.substring(r + 1, e.length)), [n, e] } function l(e) { return function () { return h && h.config && h.config[e] || {} } } var c, s, p, a, d = {}, g = {}, h = {}, m = {}, y = Object.prototype.hasOwnProperty, j = [].slice, v = /\.js$/; p = function (e, n) { var i, o = f(e), l = o[0]; return e = o[1], l && (l = r(l, n), i = u(l)), l ? e = i && i.normalize ? i.normalize(e, t(n)) : r(e, n) : (e = r(e, n), o = f(e), l = o[0], e = o[1], l && (i = u(l))), { f: l ? l + "!" + e : e, n: e, pr: l, p: i } }, a = { require: function (e) { return i(e) }, exports: function (e) { var n = d[e]; return "undefined" != typeof n ? n : d[e] = {} }, module: function (e) { return { id: e, uri: "", exports: d[e], config: l(e) } } }, c = function (r, t, f, l) { var c, s, h, y, j, v, x = [], b = typeof f; if (l = l || r, "undefined" === b || "function" === b) { for (t = !t.length && f.length ? ["require", "exports", "module"] : t, j = 0; j < t.length; j += 1)if (y = p(t[j], l), s = y.f, "require" === s) x[j] = a.require(r); else if ("exports" === s) x[j] = a.exports(r), v = !0; else if ("module" === s) c = x[j] = a.module(r); else if (n(d, s) || n(g, s) || n(m, s)) x[j] = u(s); else { if (!y.p) throw new Error(r + " missing " + s); y.p.load(y.n, i(l, !0), o(s), {}), x[j] = d[s] } h = f ? f.apply(d[r], x) : void 0, r && (c && c.exports !== e && c.exports !== d[r] ? d[r] = c.exports : h === e && v || (d[r] = h)) } else r && (d[r] = f) }, requirejs = require = s = function (n, r, i, t, o) { if ("string" == typeof n) return a[n] ? a[n](r) : u(p(n, r).f); if (!n.splice) { if (h = n, h.deps && s(h.deps, h.callback), !r) return; r.splice ? (n = r, r = i, i = null) : n = e } return r = r || function () { }, "function" == typeof i && (i = t, t = o), t ? c(e, n, r, i) : setTimeout(function () { c(e, n, r, i) }, 4), s }, s.config = function (e) { return s(e) }, requirejs._defined = d, define = function (e, r, i) { if ("string" != typeof e) throw new Error("See almond README: incorrect module build, no module name"); r.splice || (i = r, r = []), n(d, e) || n(g, e) || (g[e] = [e, r, i]) }, define.amd = { jQuery: !0 } }();
     }
 }
 
@@ -29,22 +29,20 @@ if (typeof require == 'undefined' || typeof define == 'undefined'){
 //     http://underscorejs.org
 //     (c) 2009-2015 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
 //     Underscore may be freely distributed under the MIT license.
-;(function(){function n(n){function t(t,r,e,u,i,o){for(;i>=0&&o>i;i+=n){var a=u?u[i]:i;e=r(e,t[a],a,t)}return e}return function(r,e,u,i){e=b(e,i,4);var o=!k(r)&&m.keys(r),a=(o||r).length,c=n>0?0:a-1;return arguments.length<3&&(u=r[o?o[c]:c],c+=n),t(r,e,u,o,c,a)}}function t(n){return function(t,r,e){r=x(r,e);for(var u=O(t),i=n>0?0:u-1;i>=0&&u>i;i+=n)if(r(t[i],i,t))return i;return-1}}function r(n,t,r){return function(e,u,i){var o=0,a=O(e);if("number"==typeof i)n>0?o=i>=0?i:Math.max(i+a,o):a=i>=0?Math.min(i+1,a):i+a+1;else if(r&&i&&a)return i=r(e,u),e[i]===u?i:-1;if(u!==u)return i=t(l.call(e,o,a),m.isNaN),i>=0?i+o:-1;for(i=n>0?o:a-1;i>=0&&a>i;i+=n)if(e[i]===u)return i;return-1}}function e(n,t){var r=I.length,e=n.constructor,u=m.isFunction(e)&&e.prototype||a,i="constructor";for(m.has(n,i)&&!m.contains(t,i)&&t.push(i);r--;)i=I[r],i in n&&n[i]!==u[i]&&!m.contains(t,i)&&t.push(i)}var u=this,i=u._,o=Array.prototype,a=Object.prototype,c=Function.prototype,f=o.push,l=o.slice,s=a.toString,p=a.hasOwnProperty,h=Array.isArray,v=Object.keys,g=c.bind,y=Object.create,d=function(){},m=function(n){return n instanceof m?n:this instanceof m?void(this._wrapped=n):new m(n)};"undefined"!=typeof exports?("undefined"!=typeof module&&module.exports&&(exports=module.exports=m),exports._=m):u._=m,m.VERSION="1.8.3";var b=function(n,t,r){if(t===void 0)return n;switch(null==r?3:r){case 1:return function(r){return n.call(t,r)};case 2:return function(r,e){return n.call(t,r,e)};case 3:return function(r,e,u){return n.call(t,r,e,u)};case 4:return function(r,e,u,i){return n.call(t,r,e,u,i)}}return function(){return n.apply(t,arguments)}},x=function(n,t,r){return null==n?m.identity:m.isFunction(n)?b(n,t,r):m.isObject(n)?m.matcher(n):m.property(n)};m.iteratee=function(n,t){return x(n,t,1/0)};var _=function(n,t){return function(r){var e=arguments.length;if(2>e||null==r)return r;for(var u=1;e>u;u++)for(var i=arguments[u],o=n(i),a=o.length,c=0;a>c;c++){var f=o[c];t&&r[f]!==void 0||(r[f]=i[f])}return r}},j=function(n){if(!m.isObject(n))return{};if(y)return y(n);d.prototype=n;var t=new d;return d.prototype=null,t},w=function(n){return function(t){return null==t?void 0:t[n]}},A=Math.pow(2,53)-1,O=w("length"),k=function(n){var t=O(n);return"number"==typeof t&&t>=0&&A>=t};m.each=m.forEach=function(n,t,r){t=b(t,r);var e,u;if(k(n))for(e=0,u=n.length;u>e;e++)t(n[e],e,n);else{var i=m.keys(n);for(e=0,u=i.length;u>e;e++)t(n[i[e]],i[e],n)}return n},m.map=m.collect=function(n,t,r){t=x(t,r);for(var e=!k(n)&&m.keys(n),u=(e||n).length,i=Array(u),o=0;u>o;o++){var a=e?e[o]:o;i[o]=t(n[a],a,n)}return i},m.reduce=m.foldl=m.inject=n(1),m.reduceRight=m.foldr=n(-1),m.find=m.detect=function(n,t,r){var e;return e=k(n)?m.findIndex(n,t,r):m.findKey(n,t,r),e!==void 0&&e!==-1?n[e]:void 0},m.filter=m.select=function(n,t,r){var e=[];return t=x(t,r),m.each(n,function(n,r,u){t(n,r,u)&&e.push(n)}),e},m.reject=function(n,t,r){return m.filter(n,m.negate(x(t)),r)},m.every=m.all=function(n,t,r){t=x(t,r);for(var e=!k(n)&&m.keys(n),u=(e||n).length,i=0;u>i;i++){var o=e?e[i]:i;if(!t(n[o],o,n))return!1}return!0},m.some=m.any=function(n,t,r){t=x(t,r);for(var e=!k(n)&&m.keys(n),u=(e||n).length,i=0;u>i;i++){var o=e?e[i]:i;if(t(n[o],o,n))return!0}return!1},m.contains=m.includes=m.include=function(n,t,r,e){return k(n)||(n=m.values(n)),("number"!=typeof r||e)&&(r=0),m.indexOf(n,t,r)>=0},m.invoke=function(n,t){var r=l.call(arguments,2),e=m.isFunction(t);return m.map(n,function(n){var u=e?t:n[t];return null==u?u:u.apply(n,r)})},m.pluck=function(n,t){return m.map(n,m.property(t))},m.where=function(n,t){return m.filter(n,m.matcher(t))},m.findWhere=function(n,t){return m.find(n,m.matcher(t))},m.max=function(n,t,r){var e,u,i=-1/0,o=-1/0;if(null==t&&null!=n){n=k(n)?n:m.values(n);for(var a=0,c=n.length;c>a;a++)e=n[a],e>i&&(i=e)}else t=x(t,r),m.each(n,function(n,r,e){u=t(n,r,e),(u>o||u===-1/0&&i===-1/0)&&(i=n,o=u)});return i},m.min=function(n,t,r){var e,u,i=1/0,o=1/0;if(null==t&&null!=n){n=k(n)?n:m.values(n);for(var a=0,c=n.length;c>a;a++)e=n[a],i>e&&(i=e)}else t=x(t,r),m.each(n,function(n,r,e){u=t(n,r,e),(o>u||1/0===u&&1/0===i)&&(i=n,o=u)});return i},m.shuffle=function(n){for(var t,r=k(n)?n:m.values(n),e=r.length,u=Array(e),i=0;e>i;i++)t=m.random(0,i),t!==i&&(u[i]=u[t]),u[t]=r[i];return u},m.sample=function(n,t,r){return null==t||r?(k(n)||(n=m.values(n)),n[m.random(n.length-1)]):m.shuffle(n).slice(0,Math.max(0,t))},m.sortBy=function(n,t,r){return t=x(t,r),m.pluck(m.map(n,function(n,r,e){return{value:n,index:r,criteria:t(n,r,e)}}).sort(function(n,t){var r=n.criteria,e=t.criteria;if(r!==e){if(r>e||r===void 0)return 1;if(e>r||e===void 0)return-1}return n.index-t.index}),"value")};var F=function(n){return function(t,r,e){var u={};return r=x(r,e),m.each(t,function(e,i){var o=r(e,i,t);n(u,e,o)}),u}};m.groupBy=F(function(n,t,r){m.has(n,r)?n[r].push(t):n[r]=[t]}),m.indexBy=F(function(n,t,r){n[r]=t}),m.countBy=F(function(n,t,r){m.has(n,r)?n[r]++:n[r]=1}),m.toArray=function(n){return n?m.isArray(n)?l.call(n):k(n)?m.map(n,m.identity):m.values(n):[]},m.size=function(n){return null==n?0:k(n)?n.length:m.keys(n).length},m.partition=function(n,t,r){t=x(t,r);var e=[],u=[];return m.each(n,function(n,r,i){(t(n,r,i)?e:u).push(n)}),[e,u]},m.first=m.head=m.take=function(n,t,r){return null==n?void 0:null==t||r?n[0]:m.initial(n,n.length-t)},m.initial=function(n,t,r){return l.call(n,0,Math.max(0,n.length-(null==t||r?1:t)))},m.last=function(n,t,r){return null==n?void 0:null==t||r?n[n.length-1]:m.rest(n,Math.max(0,n.length-t))},m.rest=m.tail=m.drop=function(n,t,r){return l.call(n,null==t||r?1:t)},m.compact=function(n){return m.filter(n,m.identity)};var S=function(n,t,r,e){for(var u=[],i=0,o=e||0,a=O(n);a>o;o++){var c=n[o];if(k(c)&&(m.isArray(c)||m.isArguments(c))){t||(c=S(c,t,r));var f=0,l=c.length;for(u.length+=l;l>f;)u[i++]=c[f++]}else r||(u[i++]=c)}return u};m.flatten=function(n,t){return S(n,t,!1)},m.without=function(n){return m.difference(n,l.call(arguments,1))},m.uniq=m.unique=function(n,t,r,e){m.isBoolean(t)||(e=r,r=t,t=!1),null!=r&&(r=x(r,e));for(var u=[],i=[],o=0,a=O(n);a>o;o++){var c=n[o],f=r?r(c,o,n):c;t?(o&&i===f||u.push(c),i=f):r?m.contains(i,f)||(i.push(f),u.push(c)):m.contains(u,c)||u.push(c)}return u},m.union=function(){return m.uniq(S(arguments,!0,!0))},m.intersection=function(n){for(var t=[],r=arguments.length,e=0,u=O(n);u>e;e++){var i=n[e];if(!m.contains(t,i)){for(var o=1;r>o&&m.contains(arguments[o],i);o++);o===r&&t.push(i)}}return t},m.difference=function(n){var t=S(arguments,!0,!0,1);return m.filter(n,function(n){return!m.contains(t,n)})},m.zip=function(){return m.unzip(arguments)},m.unzip=function(n){for(var t=n&&m.max(n,O).length||0,r=Array(t),e=0;t>e;e++)r[e]=m.pluck(n,e);return r},m.object=function(n,t){for(var r={},e=0,u=O(n);u>e;e++)t?r[n[e]]=t[e]:r[n[e][0]]=n[e][1];return r},m.findIndex=t(1),m.findLastIndex=t(-1),m.sortedIndex=function(n,t,r,e){r=x(r,e,1);for(var u=r(t),i=0,o=O(n);o>i;){var a=Math.floor((i+o)/2);r(n[a])<u?i=a+1:o=a}return i},m.indexOf=r(1,m.findIndex,m.sortedIndex),m.lastIndexOf=r(-1,m.findLastIndex),m.range=function(n,t,r){null==t&&(t=n||0,n=0),r=r||1;for(var e=Math.max(Math.ceil((t-n)/r),0),u=Array(e),i=0;e>i;i++,n+=r)u[i]=n;return u};var E=function(n,t,r,e,u){if(!(e instanceof t))return n.apply(r,u);var i=j(n.prototype),o=n.apply(i,u);return m.isObject(o)?o:i};m.bind=function(n,t){if(g&&n.bind===g)return g.apply(n,l.call(arguments,1));if(!m.isFunction(n))throw new TypeError("Bind must be called on a function");var r=l.call(arguments,2),e=function(){return E(n,e,t,this,r.concat(l.call(arguments)))};return e},m.partial=function(n){var t=l.call(arguments,1),r=function(){for(var e=0,u=t.length,i=Array(u),o=0;u>o;o++)i[o]=t[o]===m?arguments[e++]:t[o];for(;e<arguments.length;)i.push(arguments[e++]);return E(n,r,this,this,i)};return r},m.bindAll=function(n){var t,r,e=arguments.length;if(1>=e)throw new Error("bindAll must be passed function names");for(t=1;e>t;t++)r=arguments[t],n[r]=m.bind(n[r],n);return n},m.memoize=function(n,t){var r=function(e){var u=r.cache,i=""+(t?t.apply(this,arguments):e);return m.has(u,i)||(u[i]=n.apply(this,arguments)),u[i]};return r.cache={},r},m.delay=function(n,t){var r=l.call(arguments,2);return setTimeout(function(){return n.apply(null,r)},t)},m.defer=m.partial(m.delay,m,1),m.throttle=function(n,t,r){var e,u,i,o=null,a=0;r||(r={});var c=function(){a=r.leading===!1?0:m.now(),o=null,i=n.apply(e,u),o||(e=u=null)};return function(){var f=m.now();a||r.leading!==!1||(a=f);var l=t-(f-a);return e=this,u=arguments,0>=l||l>t?(o&&(clearTimeout(o),o=null),a=f,i=n.apply(e,u),o||(e=u=null)):o||r.trailing===!1||(o=setTimeout(c,l)),i}},m.debounce=function(n,t,r){var e,u,i,o,a,c=function(){var f=m.now()-o;t>f&&f>=0?e=setTimeout(c,t-f):(e=null,r||(a=n.apply(i,u),e||(i=u=null)))};return function(){i=this,u=arguments,o=m.now();var f=r&&!e;return e||(e=setTimeout(c,t)),f&&(a=n.apply(i,u),i=u=null),a}},m.wrap=function(n,t){return m.partial(t,n)},m.negate=function(n){return function(){return!n.apply(this,arguments)}},m.compose=function(){var n=arguments,t=n.length-1;return function(){for(var r=t,e=n[t].apply(this,arguments);r--;)e=n[r].call(this,e);return e}},m.after=function(n,t){return function(){return--n<1?t.apply(this,arguments):void 0}},m.before=function(n,t){var r;return function(){return--n>0&&(r=t.apply(this,arguments)),1>=n&&(t=null),r}},m.once=m.partial(m.before,2);var M=!{toString:null}.propertyIsEnumerable("toString"),I=["valueOf","isPrototypeOf","toString","propertyIsEnumerable","hasOwnProperty","toLocaleString"];m.keys=function(n){if(!m.isObject(n))return[];if(v)return v(n);var t=[];for(var r in n)m.has(n,r)&&t.push(r);return M&&e(n,t),t},m.allKeys=function(n){if(!m.isObject(n))return[];var t=[];for(var r in n)t.push(r);return M&&e(n,t),t},m.values=function(n){for(var t=m.keys(n),r=t.length,e=Array(r),u=0;r>u;u++)e[u]=n[t[u]];return e},m.mapObject=function(n,t,r){t=x(t,r);for(var e,u=m.keys(n),i=u.length,o={},a=0;i>a;a++)e=u[a],o[e]=t(n[e],e,n);return o},m.pairs=function(n){for(var t=m.keys(n),r=t.length,e=Array(r),u=0;r>u;u++)e[u]=[t[u],n[t[u]]];return e},m.invert=function(n){for(var t={},r=m.keys(n),e=0,u=r.length;u>e;e++)t[n[r[e]]]=r[e];return t},m.functions=m.methods=function(n){var t=[];for(var r in n)m.isFunction(n[r])&&t.push(r);return t.sort()},m.extend=_(m.allKeys),m.extendOwn=m.assign=_(m.keys),m.findKey=function(n,t,r){t=x(t,r);for(var e,u=m.keys(n),i=0,o=u.length;o>i;i++)if(e=u[i],t(n[e],e,n))return e},m.pick=function(n,t,r){var e,u,i={},o=n;if(null==o)return i;m.isFunction(t)?(u=m.allKeys(o),e=b(t,r)):(u=S(arguments,!1,!1,1),e=function(n,t,r){return t in r},o=Object(o));for(var a=0,c=u.length;c>a;a++){var f=u[a],l=o[f];e(l,f,o)&&(i[f]=l)}return i},m.omit=function(n,t,r){if(m.isFunction(t))t=m.negate(t);else{var e=m.map(S(arguments,!1,!1,1),String);t=function(n,t){return!m.contains(e,t)}}return m.pick(n,t,r)},m.defaults=_(m.allKeys,!0),m.create=function(n,t){var r=j(n);return t&&m.extendOwn(r,t),r},m.clone=function(n){return m.isObject(n)?m.isArray(n)?n.slice():m.extend({},n):n},m.tap=function(n,t){return t(n),n},m.isMatch=function(n,t){var r=m.keys(t),e=r.length;if(null==n)return!e;for(var u=Object(n),i=0;e>i;i++){var o=r[i];if(t[o]!==u[o]||!(o in u))return!1}return!0};var N=function(n,t,r,e){if(n===t)return 0!==n||1/n===1/t;if(null==n||null==t)return n===t;n instanceof m&&(n=n._wrapped),t instanceof m&&(t=t._wrapped);var u=s.call(n);if(u!==s.call(t))return!1;switch(u){case"[object RegExp]":case"[object String]":return""+n==""+t;case"[object Number]":return+n!==+n?+t!==+t:0===+n?1/+n===1/t:+n===+t;case"[object Date]":case"[object Boolean]":return+n===+t}var i="[object Array]"===u;if(!i){if("object"!=typeof n||"object"!=typeof t)return!1;var o=n.constructor,a=t.constructor;if(o!==a&&!(m.isFunction(o)&&o instanceof o&&m.isFunction(a)&&a instanceof a)&&"constructor"in n&&"constructor"in t)return!1}r=r||[],e=e||[];for(var c=r.length;c--;)if(r[c]===n)return e[c]===t;if(r.push(n),e.push(t),i){if(c=n.length,c!==t.length)return!1;for(;c--;)if(!N(n[c],t[c],r,e))return!1}else{var f,l=m.keys(n);if(c=l.length,m.keys(t).length!==c)return!1;for(;c--;)if(f=l[c],!m.has(t,f)||!N(n[f],t[f],r,e))return!1}return r.pop(),e.pop(),!0};m.isEqual=function(n,t){return N(n,t)},m.isEmpty=function(n){return null==n?!0:k(n)&&(m.isArray(n)||m.isString(n)||m.isArguments(n))?0===n.length:0===m.keys(n).length},m.isElement=function(n){return!(!n||1!==n.nodeType)},m.isArray=h||function(n){return"[object Array]"===s.call(n)},m.isObject=function(n){var t=typeof n;return"function"===t||"object"===t&&!!n},m.each(["Arguments","Function","String","Number","Date","RegExp","Error"],function(n){m["is"+n]=function(t){return s.call(t)==="[object "+n+"]"}}),m.isArguments(arguments)||(m.isArguments=function(n){return m.has(n,"callee")}),"function"!=typeof/./&&"object"!=typeof Int8Array&&(m.isFunction=function(n){return"function"==typeof n||!1}),m.isFinite=function(n){return isFinite(n)&&!isNaN(parseFloat(n))},m.isNaN=function(n){return m.isNumber(n)&&n!==+n},m.isBoolean=function(n){return n===!0||n===!1||"[object Boolean]"===s.call(n)},m.isNull=function(n){return null===n},m.isUndefined=function(n){return n===void 0},m.has=function(n,t){return null!=n&&p.call(n,t)},m.noConflict=function(){return u._=i,this},m.identity=function(n){return n},m.constant=function(n){return function(){return n}},m.noop=function(){},m.property=w,m.propertyOf=function(n){return null==n?function(){}:function(t){return n[t]}},m.matcher=m.matches=function(n){return n=m.extendOwn({},n),function(t){return m.isMatch(t,n)}},m.times=function(n,t,r){var e=Array(Math.max(0,n));t=b(t,r,1);for(var u=0;n>u;u++)e[u]=t(u);return e},m.random=function(n,t){return null==t&&(t=n,n=0),n+Math.floor(Math.random()*(t-n+1))},m.now=Date.now||function(){return(new Date).getTime()};var B={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#x27;","`":"&#x60;"},T=m.invert(B),R=function(n){var t=function(t){return n[t]},r="(?:"+m.keys(n).join("|")+")",e=RegExp(r),u=RegExp(r,"g");return function(n){return n=null==n?"":""+n,e.test(n)?n.replace(u,t):n}};m.escape=R(B),m.unescape=R(T),m.result=function(n,t,r){var e=null==n?void 0:n[t];return e===void 0&&(e=r),m.isFunction(e)?e.call(n):e};var q=0;m.uniqueId=function(n){var t=++q+"";return n?n+t:t},m.templateSettings={evaluate:/<%([\s\S]+?)%>/g,interpolate:/<%=([\s\S]+?)%>/g,escape:/<%-([\s\S]+?)%>/g};var K=/(.)^/,z={"'":"'","\\":"\\","\r":"r","\n":"n","\u2028":"u2028","\u2029":"u2029"},D=/\\|'|\r|\n|\u2028|\u2029/g,L=function(n){return"\\"+z[n]};m.template=function(n,t,r){!t&&r&&(t=r),t=m.defaults({},t,m.templateSettings);var e=RegExp([(t.escape||K).source,(t.interpolate||K).source,(t.evaluate||K).source].join("|")+"|$","g"),u=0,i="__p+='";n.replace(e,function(t,r,e,o,a){return i+=n.slice(u,a).replace(D,L),u=a+t.length,r?i+="'+\n((__t=("+r+"))==null?'':_.escape(__t))+\n'":e?i+="'+\n((__t=("+e+"))==null?'':__t)+\n'":o&&(i+="';\n"+o+"\n__p+='"),t}),i+="';\n",t.variable||(i="with(obj||{}){\n"+i+"}\n"),i="var __t,__p='',__j=Array.prototype.join,"+"print=function(){__p+=__j.call(arguments,'');};\n"+i+"return __p;\n";try{var o=new Function(t.variable||"obj","_",i)}catch(a){throw a.source=i,a}var c=function(n){return o.call(this,n,m)},f=t.variable||"obj";return c.source="function("+f+"){\n"+i+"}",c},m.chain=function(n){var t=m(n);return t._chain=!0,t};var P=function(n,t){return n._chain?m(t).chain():t};m.mixin=function(n){m.each(m.functions(n),function(t){var r=m[t]=n[t];m.prototype[t]=function(){var n=[this._wrapped];return f.apply(n,arguments),P(this,r.apply(m,n))}})},m.mixin(m),m.each(["pop","push","reverse","shift","sort","splice","unshift"],function(n){var t=o[n];m.prototype[n]=function(){var r=this._wrapped;return t.apply(r,arguments),"shift"!==n&&"splice"!==n||0!==r.length||delete r[0],P(this,r)}}),m.each(["concat","join","slice"],function(n){var t=o[n];m.prototype[n]=function(){return P(this,t.apply(this._wrapped,arguments))}}),m.prototype.value=function(){return this._wrapped},m.prototype.valueOf=m.prototype.toJSON=m.prototype.value,m.prototype.toString=function(){return""+this._wrapped},"function"==typeof define&&define.amd&&define("underscore",[],function(){return m})}).call(this);
+; (function () { function n(n) { function t(t, r, e, u, i, o) { for (; i >= 0 && o > i; i += n) { var a = u ? u[i] : i; e = r(e, t[a], a, t) } return e } return function (r, e, u, i) { e = b(e, i, 4); var o = !k(r) && m.keys(r), a = (o || r).length, c = n > 0 ? 0 : a - 1; return arguments.length < 3 && (u = r[o ? o[c] : c], c += n), t(r, e, u, o, c, a) } } function t(n) { return function (t, r, e) { r = x(r, e); for (var u = O(t), i = n > 0 ? 0 : u - 1; i >= 0 && u > i; i += n)if (r(t[i], i, t)) return i; return -1 } } function r(n, t, r) { return function (e, u, i) { var o = 0, a = O(e); if ("number" == typeof i) n > 0 ? o = i >= 0 ? i : Math.max(i + a, o) : a = i >= 0 ? Math.min(i + 1, a) : i + a + 1; else if (r && i && a) return i = r(e, u), e[i] === u ? i : -1; if (u !== u) return i = t(l.call(e, o, a), m.isNaN), i >= 0 ? i + o : -1; for (i = n > 0 ? o : a - 1; i >= 0 && a > i; i += n)if (e[i] === u) return i; return -1 } } function e(n, t) { var r = I.length, e = n.constructor, u = m.isFunction(e) && e.prototype || a, i = "constructor"; for (m.has(n, i) && !m.contains(t, i) && t.push(i); r--;)i = I[r], i in n && n[i] !== u[i] && !m.contains(t, i) && t.push(i) } var u = this, i = u._, o = Array.prototype, a = Object.prototype, c = Function.prototype, f = o.push, l = o.slice, s = a.toString, p = a.hasOwnProperty, h = Array.isArray, v = Object.keys, g = c.bind, y = Object.create, d = function () { }, m = function (n) { return n instanceof m ? n : this instanceof m ? void (this._wrapped = n) : new m(n) }; "undefined" != typeof exports ? ("undefined" != typeof module && module.exports && (exports = module.exports = m), exports._ = m) : u._ = m, m.VERSION = "1.8.3"; var b = function (n, t, r) { if (t === void 0) return n; switch (null == r ? 3 : r) { case 1: return function (r) { return n.call(t, r) }; case 2: return function (r, e) { return n.call(t, r, e) }; case 3: return function (r, e, u) { return n.call(t, r, e, u) }; case 4: return function (r, e, u, i) { return n.call(t, r, e, u, i) } }return function () { return n.apply(t, arguments) } }, x = function (n, t, r) { return null == n ? m.identity : m.isFunction(n) ? b(n, t, r) : m.isObject(n) ? m.matcher(n) : m.property(n) }; m.iteratee = function (n, t) { return x(n, t, 1 / 0) }; var _ = function (n, t) { return function (r) { var e = arguments.length; if (2 > e || null == r) return r; for (var u = 1; e > u; u++)for (var i = arguments[u], o = n(i), a = o.length, c = 0; a > c; c++) { var f = o[c]; t && r[f] !== void 0 || (r[f] = i[f]) } return r } }, j = function (n) { if (!m.isObject(n)) return {}; if (y) return y(n); d.prototype = n; var t = new d; return d.prototype = null, t }, w = function (n) { return function (t) { return null == t ? void 0 : t[n] } }, A = Math.pow(2, 53) - 1, O = w("length"), k = function (n) { var t = O(n); return "number" == typeof t && t >= 0 && A >= t }; m.each = m.forEach = function (n, t, r) { t = b(t, r); var e, u; if (k(n)) for (e = 0, u = n.length; u > e; e++)t(n[e], e, n); else { var i = m.keys(n); for (e = 0, u = i.length; u > e; e++)t(n[i[e]], i[e], n) } return n }, m.map = m.collect = function (n, t, r) { t = x(t, r); for (var e = !k(n) && m.keys(n), u = (e || n).length, i = Array(u), o = 0; u > o; o++) { var a = e ? e[o] : o; i[o] = t(n[a], a, n) } return i }, m.reduce = m.foldl = m.inject = n(1), m.reduceRight = m.foldr = n(-1), m.find = m.detect = function (n, t, r) { var e; return e = k(n) ? m.findIndex(n, t, r) : m.findKey(n, t, r), e !== void 0 && e !== -1 ? n[e] : void 0 }, m.filter = m.select = function (n, t, r) { var e = []; return t = x(t, r), m.each(n, function (n, r, u) { t(n, r, u) && e.push(n) }), e }, m.reject = function (n, t, r) { return m.filter(n, m.negate(x(t)), r) }, m.every = m.all = function (n, t, r) { t = x(t, r); for (var e = !k(n) && m.keys(n), u = (e || n).length, i = 0; u > i; i++) { var o = e ? e[i] : i; if (!t(n[o], o, n)) return !1 } return !0 }, m.some = m.any = function (n, t, r) { t = x(t, r); for (var e = !k(n) && m.keys(n), u = (e || n).length, i = 0; u > i; i++) { var o = e ? e[i] : i; if (t(n[o], o, n)) return !0 } return !1 }, m.contains = m.includes = m.include = function (n, t, r, e) { return k(n) || (n = m.values(n)), ("number" != typeof r || e) && (r = 0), m.indexOf(n, t, r) >= 0 }, m.invoke = function (n, t) { var r = l.call(arguments, 2), e = m.isFunction(t); return m.map(n, function (n) { var u = e ? t : n[t]; return null == u ? u : u.apply(n, r) }) }, m.pluck = function (n, t) { return m.map(n, m.property(t)) }, m.where = function (n, t) { return m.filter(n, m.matcher(t)) }, m.findWhere = function (n, t) { return m.find(n, m.matcher(t)) }, m.max = function (n, t, r) { var e, u, i = -1 / 0, o = -1 / 0; if (null == t && null != n) { n = k(n) ? n : m.values(n); for (var a = 0, c = n.length; c > a; a++)e = n[a], e > i && (i = e) } else t = x(t, r), m.each(n, function (n, r, e) { u = t(n, r, e), (u > o || u === -1 / 0 && i === -1 / 0) && (i = n, o = u) }); return i }, m.min = function (n, t, r) { var e, u, i = 1 / 0, o = 1 / 0; if (null == t && null != n) { n = k(n) ? n : m.values(n); for (var a = 0, c = n.length; c > a; a++)e = n[a], i > e && (i = e) } else t = x(t, r), m.each(n, function (n, r, e) { u = t(n, r, e), (o > u || 1 / 0 === u && 1 / 0 === i) && (i = n, o = u) }); return i }, m.shuffle = function (n) { for (var t, r = k(n) ? n : m.values(n), e = r.length, u = Array(e), i = 0; e > i; i++)t = m.random(0, i), t !== i && (u[i] = u[t]), u[t] = r[i]; return u }, m.sample = function (n, t, r) { return null == t || r ? (k(n) || (n = m.values(n)), n[m.random(n.length - 1)]) : m.shuffle(n).slice(0, Math.max(0, t)) }, m.sortBy = function (n, t, r) { return t = x(t, r), m.pluck(m.map(n, function (n, r, e) { return { value: n, index: r, criteria: t(n, r, e) } }).sort(function (n, t) { var r = n.criteria, e = t.criteria; if (r !== e) { if (r > e || r === void 0) return 1; if (e > r || e === void 0) return -1 } return n.index - t.index }), "value") }; var F = function (n) { return function (t, r, e) { var u = {}; return r = x(r, e), m.each(t, function (e, i) { var o = r(e, i, t); n(u, e, o) }), u } }; m.groupBy = F(function (n, t, r) { m.has(n, r) ? n[r].push(t) : n[r] = [t] }), m.indexBy = F(function (n, t, r) { n[r] = t }), m.countBy = F(function (n, t, r) { m.has(n, r) ? n[r]++ : n[r] = 1 }), m.toArray = function (n) { return n ? m.isArray(n) ? l.call(n) : k(n) ? m.map(n, m.identity) : m.values(n) : [] }, m.size = function (n) { return null == n ? 0 : k(n) ? n.length : m.keys(n).length }, m.partition = function (n, t, r) { t = x(t, r); var e = [], u = []; return m.each(n, function (n, r, i) { (t(n, r, i) ? e : u).push(n) }), [e, u] }, m.first = m.head = m.take = function (n, t, r) { return null == n ? void 0 : null == t || r ? n[0] : m.initial(n, n.length - t) }, m.initial = function (n, t, r) { return l.call(n, 0, Math.max(0, n.length - (null == t || r ? 1 : t))) }, m.last = function (n, t, r) { return null == n ? void 0 : null == t || r ? n[n.length - 1] : m.rest(n, Math.max(0, n.length - t)) }, m.rest = m.tail = m.drop = function (n, t, r) { return l.call(n, null == t || r ? 1 : t) }, m.compact = function (n) { return m.filter(n, m.identity) }; var S = function (n, t, r, e) { for (var u = [], i = 0, o = e || 0, a = O(n); a > o; o++) { var c = n[o]; if (k(c) && (m.isArray(c) || m.isArguments(c))) { t || (c = S(c, t, r)); var f = 0, l = c.length; for (u.length += l; l > f;)u[i++] = c[f++] } else r || (u[i++] = c) } return u }; m.flatten = function (n, t) { return S(n, t, !1) }, m.without = function (n) { return m.difference(n, l.call(arguments, 1)) }, m.uniq = m.unique = function (n, t, r, e) { m.isBoolean(t) || (e = r, r = t, t = !1), null != r && (r = x(r, e)); for (var u = [], i = [], o = 0, a = O(n); a > o; o++) { var c = n[o], f = r ? r(c, o, n) : c; t ? (o && i === f || u.push(c), i = f) : r ? m.contains(i, f) || (i.push(f), u.push(c)) : m.contains(u, c) || u.push(c) } return u }, m.union = function () { return m.uniq(S(arguments, !0, !0)) }, m.intersection = function (n) { for (var t = [], r = arguments.length, e = 0, u = O(n); u > e; e++) { var i = n[e]; if (!m.contains(t, i)) { for (var o = 1; r > o && m.contains(arguments[o], i); o++); o === r && t.push(i) } } return t }, m.difference = function (n) { var t = S(arguments, !0, !0, 1); return m.filter(n, function (n) { return !m.contains(t, n) }) }, m.zip = function () { return m.unzip(arguments) }, m.unzip = function (n) { for (var t = n && m.max(n, O).length || 0, r = Array(t), e = 0; t > e; e++)r[e] = m.pluck(n, e); return r }, m.object = function (n, t) { for (var r = {}, e = 0, u = O(n); u > e; e++)t ? r[n[e]] = t[e] : r[n[e][0]] = n[e][1]; return r }, m.findIndex = t(1), m.findLastIndex = t(-1), m.sortedIndex = function (n, t, r, e) { r = x(r, e, 1); for (var u = r(t), i = 0, o = O(n); o > i;) { var a = Math.floor((i + o) / 2); r(n[a]) < u ? i = a + 1 : o = a } return i }, m.indexOf = r(1, m.findIndex, m.sortedIndex), m.lastIndexOf = r(-1, m.findLastIndex), m.range = function (n, t, r) { null == t && (t = n || 0, n = 0), r = r || 1; for (var e = Math.max(Math.ceil((t - n) / r), 0), u = Array(e), i = 0; e > i; i++, n += r)u[i] = n; return u }; var E = function (n, t, r, e, u) { if (!(e instanceof t)) return n.apply(r, u); var i = j(n.prototype), o = n.apply(i, u); return m.isObject(o) ? o : i }; m.bind = function (n, t) { if (g && n.bind === g) return g.apply(n, l.call(arguments, 1)); if (!m.isFunction(n)) throw new TypeError("Bind must be called on a function"); var r = l.call(arguments, 2), e = function () { return E(n, e, t, this, r.concat(l.call(arguments))) }; return e }, m.partial = function (n) { var t = l.call(arguments, 1), r = function () { for (var e = 0, u = t.length, i = Array(u), o = 0; u > o; o++)i[o] = t[o] === m ? arguments[e++] : t[o]; for (; e < arguments.length;)i.push(arguments[e++]); return E(n, r, this, this, i) }; return r }, m.bindAll = function (n) { var t, r, e = arguments.length; if (1 >= e) throw new Error("bindAll must be passed function names"); for (t = 1; e > t; t++)r = arguments[t], n[r] = m.bind(n[r], n); return n }, m.memoize = function (n, t) { var r = function (e) { var u = r.cache, i = "" + (t ? t.apply(this, arguments) : e); return m.has(u, i) || (u[i] = n.apply(this, arguments)), u[i] }; return r.cache = {}, r }, m.delay = function (n, t) { var r = l.call(arguments, 2); return setTimeout(function () { return n.apply(null, r) }, t) }, m.defer = m.partial(m.delay, m, 1), m.throttle = function (n, t, r) { var e, u, i, o = null, a = 0; r || (r = {}); var c = function () { a = r.leading === !1 ? 0 : m.now(), o = null, i = n.apply(e, u), o || (e = u = null) }; return function () { var f = m.now(); a || r.leading !== !1 || (a = f); var l = t - (f - a); return e = this, u = arguments, 0 >= l || l > t ? (o && (clearTimeout(o), o = null), a = f, i = n.apply(e, u), o || (e = u = null)) : o || r.trailing === !1 || (o = setTimeout(c, l)), i } }, m.debounce = function (n, t, r) { var e, u, i, o, a, c = function () { var f = m.now() - o; t > f && f >= 0 ? e = setTimeout(c, t - f) : (e = null, r || (a = n.apply(i, u), e || (i = u = null))) }; return function () { i = this, u = arguments, o = m.now(); var f = r && !e; return e || (e = setTimeout(c, t)), f && (a = n.apply(i, u), i = u = null), a } }, m.wrap = function (n, t) { return m.partial(t, n) }, m.negate = function (n) { return function () { return !n.apply(this, arguments) } }, m.compose = function () { var n = arguments, t = n.length - 1; return function () { for (var r = t, e = n[t].apply(this, arguments); r--;)e = n[r].call(this, e); return e } }, m.after = function (n, t) { return function () { return --n < 1 ? t.apply(this, arguments) : void 0 } }, m.before = function (n, t) { var r; return function () { return --n > 0 && (r = t.apply(this, arguments)), 1 >= n && (t = null), r } }, m.once = m.partial(m.before, 2); var M = !{ toString: null }.propertyIsEnumerable("toString"), I = ["valueOf", "isPrototypeOf", "toString", "propertyIsEnumerable", "hasOwnProperty", "toLocaleString"]; m.keys = function (n) { if (!m.isObject(n)) return []; if (v) return v(n); var t = []; for (var r in n) m.has(n, r) && t.push(r); return M && e(n, t), t }, m.allKeys = function (n) { if (!m.isObject(n)) return []; var t = []; for (var r in n) t.push(r); return M && e(n, t), t }, m.values = function (n) { for (var t = m.keys(n), r = t.length, e = Array(r), u = 0; r > u; u++)e[u] = n[t[u]]; return e }, m.mapObject = function (n, t, r) { t = x(t, r); for (var e, u = m.keys(n), i = u.length, o = {}, a = 0; i > a; a++)e = u[a], o[e] = t(n[e], e, n); return o }, m.pairs = function (n) { for (var t = m.keys(n), r = t.length, e = Array(r), u = 0; r > u; u++)e[u] = [t[u], n[t[u]]]; return e }, m.invert = function (n) { for (var t = {}, r = m.keys(n), e = 0, u = r.length; u > e; e++)t[n[r[e]]] = r[e]; return t }, m.functions = m.methods = function (n) { var t = []; for (var r in n) m.isFunction(n[r]) && t.push(r); return t.sort() }, m.extend = _(m.allKeys), m.extendOwn = m.assign = _(m.keys), m.findKey = function (n, t, r) { t = x(t, r); for (var e, u = m.keys(n), i = 0, o = u.length; o > i; i++)if (e = u[i], t(n[e], e, n)) return e }, m.pick = function (n, t, r) { var e, u, i = {}, o = n; if (null == o) return i; m.isFunction(t) ? (u = m.allKeys(o), e = b(t, r)) : (u = S(arguments, !1, !1, 1), e = function (n, t, r) { return t in r }, o = Object(o)); for (var a = 0, c = u.length; c > a; a++) { var f = u[a], l = o[f]; e(l, f, o) && (i[f] = l) } return i }, m.omit = function (n, t, r) { if (m.isFunction(t)) t = m.negate(t); else { var e = m.map(S(arguments, !1, !1, 1), String); t = function (n, t) { return !m.contains(e, t) } } return m.pick(n, t, r) }, m.defaults = _(m.allKeys, !0), m.create = function (n, t) { var r = j(n); return t && m.extendOwn(r, t), r }, m.clone = function (n) { return m.isObject(n) ? m.isArray(n) ? n.slice() : m.extend({}, n) : n }, m.tap = function (n, t) { return t(n), n }, m.isMatch = function (n, t) { var r = m.keys(t), e = r.length; if (null == n) return !e; for (var u = Object(n), i = 0; e > i; i++) { var o = r[i]; if (t[o] !== u[o] || !(o in u)) return !1 } return !0 }; var N = function (n, t, r, e) { if (n === t) return 0 !== n || 1 / n === 1 / t; if (null == n || null == t) return n === t; n instanceof m && (n = n._wrapped), t instanceof m && (t = t._wrapped); var u = s.call(n); if (u !== s.call(t)) return !1; switch (u) { case "[object RegExp]": case "[object String]": return "" + n == "" + t; case "[object Number]": return +n !== +n ? +t !== +t : 0 === +n ? 1 / +n === 1 / t : +n === +t; case "[object Date]": case "[object Boolean]": return +n === +t }var i = "[object Array]" === u; if (!i) { if ("object" != typeof n || "object" != typeof t) return !1; var o = n.constructor, a = t.constructor; if (o !== a && !(m.isFunction(o) && o instanceof o && m.isFunction(a) && a instanceof a) && "constructor" in n && "constructor" in t) return !1 } r = r || [], e = e || []; for (var c = r.length; c--;)if (r[c] === n) return e[c] === t; if (r.push(n), e.push(t), i) { if (c = n.length, c !== t.length) return !1; for (; c--;)if (!N(n[c], t[c], r, e)) return !1 } else { var f, l = m.keys(n); if (c = l.length, m.keys(t).length !== c) return !1; for (; c--;)if (f = l[c], !m.has(t, f) || !N(n[f], t[f], r, e)) return !1 } return r.pop(), e.pop(), !0 }; m.isEqual = function (n, t) { return N(n, t) }, m.isEmpty = function (n) { return null == n ? !0 : k(n) && (m.isArray(n) || m.isString(n) || m.isArguments(n)) ? 0 === n.length : 0 === m.keys(n).length }, m.isElement = function (n) { return !(!n || 1 !== n.nodeType) }, m.isArray = h || function (n) { return "[object Array]" === s.call(n) }, m.isObject = function (n) { var t = typeof n; return "function" === t || "object" === t && !!n }, m.each(["Arguments", "Function", "String", "Number", "Date", "RegExp", "Error"], function (n) { m["is" + n] = function (t) { return s.call(t) === "[object " + n + "]" } }), m.isArguments(arguments) || (m.isArguments = function (n) { return m.has(n, "callee") }), "function" != typeof /./ && "object" != typeof Int8Array && (m.isFunction = function (n) { return "function" == typeof n || !1 }), m.isFinite = function (n) { return isFinite(n) && !isNaN(parseFloat(n)) }, m.isNaN = function (n) { return m.isNumber(n) && n !== +n }, m.isBoolean = function (n) { return n === !0 || n === !1 || "[object Boolean]" === s.call(n) }, m.isNull = function (n) { return null === n }, m.isUndefined = function (n) { return n === void 0 }, m.has = function (n, t) { return null != n && p.call(n, t) }, m.noConflict = function () { return u._ = i, this }, m.identity = function (n) { return n }, m.constant = function (n) { return function () { return n } }, m.noop = function () { }, m.property = w, m.propertyOf = function (n) { return null == n ? function () { } : function (t) { return n[t] } }, m.matcher = m.matches = function (n) { return n = m.extendOwn({}, n), function (t) { return m.isMatch(t, n) } }, m.times = function (n, t, r) { var e = Array(Math.max(0, n)); t = b(t, r, 1); for (var u = 0; n > u; u++)e[u] = t(u); return e }, m.random = function (n, t) { return null == t && (t = n, n = 0), n + Math.floor(Math.random() * (t - n + 1)) }, m.now = Date.now || function () { return (new Date).getTime() }; var B = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;", "`": "&#x60;" }, T = m.invert(B), R = function (n) { var t = function (t) { return n[t] }, r = "(?:" + m.keys(n).join("|") + ")", e = RegExp(r), u = RegExp(r, "g"); return function (n) { return n = null == n ? "" : "" + n, e.test(n) ? n.replace(u, t) : n } }; m.escape = R(B), m.unescape = R(T), m.result = function (n, t, r) { var e = null == n ? void 0 : n[t]; return e === void 0 && (e = r), m.isFunction(e) ? e.call(n) : e }; var q = 0; m.uniqueId = function (n) { var t = ++q + ""; return n ? n + t : t }, m.templateSettings = { evaluate: /<%([\s\S]+?)%>/g, interpolate: /<%=([\s\S]+?)%>/g, escape: /<%-([\s\S]+?)%>/g }; var K = /(.)^/, z = { "'": "'", "\\": "\\", "\r": "r", "\n": "n", "\u2028": "u2028", "\u2029": "u2029" }, D = /\\|'|\r|\n|\u2028|\u2029/g, L = function (n) { return "\\" + z[n] }; m.template = function (n, t, r) { !t && r && (t = r), t = m.defaults({}, t, m.templateSettings); var e = RegExp([(t.escape || K).source, (t.interpolate || K).source, (t.evaluate || K).source].join("|") + "|$", "g"), u = 0, i = "__p+='"; n.replace(e, function (t, r, e, o, a) { return i += n.slice(u, a).replace(D, L), u = a + t.length, r ? i += "'+\n((__t=(" + r + "))==null?'':_.escape(__t))+\n'" : e ? i += "'+\n((__t=(" + e + "))==null?'':__t)+\n'" : o && (i += "';\n" + o + "\n__p+='"), t }), i += "';\n", t.variable || (i = "with(obj||{}){\n" + i + "}\n"), i = "var __t,__p='',__j=Array.prototype.join," + "print=function(){__p+=__j.call(arguments,'');};\n" + i + "return __p;\n"; try { var o = new Function(t.variable || "obj", "_", i) } catch (a) { throw a.source = i, a } var c = function (n) { return o.call(this, n, m) }, f = t.variable || "obj"; return c.source = "function(" + f + "){\n" + i + "}", c }, m.chain = function (n) { var t = m(n); return t._chain = !0, t }; var P = function (n, t) { return n._chain ? m(t).chain() : t }; m.mixin = function (n) { m.each(m.functions(n), function (t) { var r = m[t] = n[t]; m.prototype[t] = function () { var n = [this._wrapped]; return f.apply(n, arguments), P(this, r.apply(m, n)) } }) }, m.mixin(m), m.each(["pop", "push", "reverse", "shift", "sort", "splice", "unshift"], function (n) { var t = o[n]; m.prototype[n] = function () { var r = this._wrapped; return t.apply(r, arguments), "shift" !== n && "splice" !== n || 0 !== r.length || delete r[0], P(this, r) } }), m.each(["concat", "join", "slice"], function (n) { var t = o[n]; m.prototype[n] = function () { return P(this, t.apply(this._wrapped, arguments)) } }), m.prototype.value = function () { return this._wrapped }, m.prototype.valueOf = m.prototype.toJSON = m.prototype.value, m.prototype.toString = function () { return "" + this._wrapped }, "function" == typeof define && define.amd && define("underscore", [], function () { return m }) }).call(this);
 nlapiLogExecution = _.wrap(nlapiLogExecution, function (fn) {
     var adjustedArgs = _.toArray(arguments).slice(1);
     adjustedArgs[1] += '';
 
-    if (typeof adjustedArgs[2] != 'undefined' && typeof adjustedArgs[2] == 'string')
-    {
+    if (typeof adjustedArgs[2] != 'undefined' && typeof adjustedArgs[2] == 'string') {
         var chunk_msgs = adjustedArgs[2].match(/.{1,3999}/g);
         for (var i = 0; i < chunk_msgs.length; i++) {
             adjustedArgs[2] = chunk_msgs[i];
             fn.apply(this, adjustedArgs);
         }
     }
-    else
-    {
-        nlapiLogExecution('ERROR','nlapiLogExecution', 'Cannot log specified variable, type: ' + typeof adjustedArgs[2])
+    else {
+        nlapiLogExecution('ERROR', 'nlapiLogExecution', 'Cannot log specified variable, type: ' + typeof adjustedArgs[2])
     }
 
 });
@@ -80,9 +78,8 @@ _LogJsonToFile = function (name, logstring, folderid, schedScriptHandler) {
 _CreateJSONFile = function (name, logstring) {
     'use strict'
 
-    if (typeof folderidForSaveJSONStaticResources == 'undefined')
-    {
-      var folderidForSaveJSONStaticResources = -15;
+    if (typeof folderidForSaveJSONStaticResources == 'undefined') {
+        var folderidForSaveJSONStaticResources = -15;
     }
 
     try {
@@ -141,8 +138,7 @@ _CreateJSONFile = function (name, logstring) {
     }
 }
 
-BaseObject = function()
-{
+BaseObject = function () {
 
 }
 
@@ -303,558 +299,558 @@ SchedScriptHandler.prototype.cleanUpMemory = function () {
  */
 
 function X2JS(config) {
-	'use strict';
+    'use strict';
 
-	var VERSION = "1.1.5";
+    var VERSION = "1.1.5";
 
-	config = config || {};
-	initConfigDefaults();
-	initRequiredPolyfills();
+    config = config || {};
+    initConfigDefaults();
+    initRequiredPolyfills();
 
-	function initConfigDefaults() {
-		if(config.escapeMode === undefined) {
-			config.escapeMode = true;
-		}
-		config.attributePrefix = config.attributePrefix || "_";
-		config.arrayAccessForm = config.arrayAccessForm || "none";
-		config.emptyNodeForm = config.emptyNodeForm || "text";
-		if(config.enableToStringFunc === undefined) {
-			config.enableToStringFunc = true;
-		}
-		config.arrayAccessFormPaths = config.arrayAccessFormPaths || [];
-		if(config.skipEmptyTextNodesForObj === undefined) {
-			config.skipEmptyTextNodesForObj = true;
-		}
-		if(config.stripWhitespaces === undefined) {
-			config.stripWhitespaces = true;
-		}
-		config.datetimeAccessFormPaths = config.datetimeAccessFormPaths || [];
-	}
+    function initConfigDefaults() {
+        if (config.escapeMode === undefined) {
+            config.escapeMode = true;
+        }
+        config.attributePrefix = config.attributePrefix || "_";
+        config.arrayAccessForm = config.arrayAccessForm || "none";
+        config.emptyNodeForm = config.emptyNodeForm || "text";
+        if (config.enableToStringFunc === undefined) {
+            config.enableToStringFunc = true;
+        }
+        config.arrayAccessFormPaths = config.arrayAccessFormPaths || [];
+        if (config.skipEmptyTextNodesForObj === undefined) {
+            config.skipEmptyTextNodesForObj = true;
+        }
+        if (config.stripWhitespaces === undefined) {
+            config.stripWhitespaces = true;
+        }
+        config.datetimeAccessFormPaths = config.datetimeAccessFormPaths || [];
+    }
 
-	var DOMNodeTypes = {
-		ELEMENT_NODE 	   : 1,
-		TEXT_NODE    	   : 3,
-		CDATA_SECTION_NODE : 4,
-		COMMENT_NODE	   : 8,
-		DOCUMENT_NODE 	   : 9
-	};
+    var DOMNodeTypes = {
+        ELEMENT_NODE: 1,
+        TEXT_NODE: 3,
+        CDATA_SECTION_NODE: 4,
+        COMMENT_NODE: 8,
+        DOCUMENT_NODE: 9
+    };
 
-	function initRequiredPolyfills() {
-		function pad(number) {
-	      var r = String(number);
-	      if ( r.length === 1 ) {
-	        r = '0' + r;
-	      }
-	      return r;
-	    }
-		// Hello IE8-
-		if(typeof String.prototype.trim !== 'function') {
-			String.prototype.trim = function() {
-				return this.replace(/^\s+|^\n+|(\s|\n)+$/g, '');
-			}
-		}
-		if(typeof Date.prototype.toISOString !== 'function') {
-			// Implementation from http://stackoverflow.com/questions/2573521/how-do-i-output-an-iso-8601-formatted-string-in-javascript
-			Date.prototype.toISOString = function() {
-		      return this.getUTCFullYear()
-		        + '-' + pad( this.getUTCMonth() + 1 )
-		        + '-' + pad( this.getUTCDate() )
-		        + 'T' + pad( this.getUTCHours() )
-		        + ':' + pad( this.getUTCMinutes() )
-		        + ':' + pad( this.getUTCSeconds() )
-		        + '.' + String( (this.getUTCMilliseconds()/1000).toFixed(3) ).slice( 2, 5 )
-		        + 'Z';
-		    };
-		}
-	}
+    function initRequiredPolyfills() {
+        function pad(number) {
+            var r = String(number);
+            if (r.length === 1) {
+                r = '0' + r;
+            }
+            return r;
+        }
+        // Hello IE8-
+        if (typeof String.prototype.trim !== 'function') {
+            String.prototype.trim = function () {
+                return this.replace(/^\s+|^\n+|(\s|\n)+$/g, '');
+            }
+        }
+        if (typeof Date.prototype.toISOString !== 'function') {
+            // Implementation from http://stackoverflow.com/questions/2573521/how-do-i-output-an-iso-8601-formatted-string-in-javascript
+            Date.prototype.toISOString = function () {
+                return this.getUTCFullYear()
+                    + '-' + pad(this.getUTCMonth() + 1)
+                    + '-' + pad(this.getUTCDate())
+                    + 'T' + pad(this.getUTCHours())
+                    + ':' + pad(this.getUTCMinutes())
+                    + ':' + pad(this.getUTCSeconds())
+                    + '.' + String((this.getUTCMilliseconds() / 1000).toFixed(3)).slice(2, 5)
+                    + 'Z';
+            };
+        }
+    }
 
-	function getNodeLocalName( node ) {
-		var nodeLocalName = node.localName;
-		if(nodeLocalName == null) // Yeah, this is IE!!
-			nodeLocalName = node.baseName;
-		if(nodeLocalName == null || nodeLocalName=="") // =="" is IE too
-			nodeLocalName = node.nodeName;
-		return nodeLocalName;
-	}
+    function getNodeLocalName(node) {
+        var nodeLocalName = node.localName;
+        if (nodeLocalName == null) // Yeah, this is IE!!
+            nodeLocalName = node.baseName;
+        if (nodeLocalName == null || nodeLocalName == "") // =="" is IE too
+            nodeLocalName = node.nodeName;
+        return nodeLocalName;
+    }
 
-	function getNodePrefix(node) {
-		return node.prefix;
-	}
+    function getNodePrefix(node) {
+        return node.prefix;
+    }
 
-	function escapeXmlChars(str) {
-		if(typeof(str) == "string")
-			return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/\//g, '&#x2F;');
-		else
-			return str;
-	}
+    function escapeXmlChars(str) {
+        if (typeof (str) == "string")
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/\//g, '&#x2F;');
+        else
+            return str;
+    }
 
-	function unescapeXmlChars(str) {
-		return str.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#x2F;/g, '\/');
-	}
+    function unescapeXmlChars(str) {
+        return str.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#x2F;/g, '\/');
+    }
 
-	function toArrayAccessForm(obj, childName, path) {
-		switch(config.arrayAccessForm) {
-		case "property":
-			if(!(obj[childName] instanceof Array))
-				obj[childName+"_asArray"] = [obj[childName]];
-			else
-				obj[childName+"_asArray"] = obj[childName];
-			break;
-		/*case "none":
-			break;*/
-		}
+    function toArrayAccessForm(obj, childName, path) {
+        switch (config.arrayAccessForm) {
+            case "property":
+                if (!(obj[childName] instanceof Array))
+                    obj[childName + "_asArray"] = [obj[childName]];
+                else
+                    obj[childName + "_asArray"] = obj[childName];
+                break;
+            /*case "none":
+                break;*/
+        }
 
-		if(!(obj[childName] instanceof Array) && config.arrayAccessFormPaths.length > 0) {
-			var idx = 0;
-			for(; idx < config.arrayAccessFormPaths.length; idx++) {
-				var arrayPath = config.arrayAccessFormPaths[idx];
-				if( typeof arrayPath === "string" ) {
-					if(arrayPath == path)
-						break;
-				}
-				else
-				if( arrayPath instanceof RegExp) {
-					if(arrayPath.test(path))
-						break;
-				}
-				else
-				if( typeof arrayPath === "function") {
-					if(arrayPath(obj, childName, path))
-						break;
-				}
-			}
-			if(idx!=config.arrayAccessFormPaths.length) {
-				obj[childName] = [obj[childName]];
-			}
-		}
-	}
+        if (!(obj[childName] instanceof Array) && config.arrayAccessFormPaths.length > 0) {
+            var idx = 0;
+            for (; idx < config.arrayAccessFormPaths.length; idx++) {
+                var arrayPath = config.arrayAccessFormPaths[idx];
+                if (typeof arrayPath === "string") {
+                    if (arrayPath == path)
+                        break;
+                }
+                else
+                    if (arrayPath instanceof RegExp) {
+                        if (arrayPath.test(path))
+                            break;
+                    }
+                    else
+                        if (typeof arrayPath === "function") {
+                            if (arrayPath(obj, childName, path))
+                                break;
+                        }
+            }
+            if (idx != config.arrayAccessFormPaths.length) {
+                obj[childName] = [obj[childName]];
+            }
+        }
+    }
 
-	function fromXmlDateTime(prop) {
-		// Implementation based up on http://stackoverflow.com/questions/8178598/xml-datetime-to-javascript-date-object
-		// Improved to support full spec and optional parts
-		var bits = prop.split(/[-T:+Z]/g);
+    function fromXmlDateTime(prop) {
+        // Implementation based up on http://stackoverflow.com/questions/8178598/xml-datetime-to-javascript-date-object
+        // Improved to support full spec and optional parts
+        var bits = prop.split(/[-T:+Z]/g);
 
-		var d = new Date(bits[0], bits[1]-1, bits[2]);
-		var secondBits = bits[5].split("\.");
-		d.setHours(bits[3], bits[4], secondBits[0]);
-		if(secondBits.length>1)
-			d.setMilliseconds(secondBits[1]);
+        var d = new Date(bits[0], bits[1] - 1, bits[2]);
+        var secondBits = bits[5].split("\.");
+        d.setHours(bits[3], bits[4], secondBits[0]);
+        if (secondBits.length > 1)
+            d.setMilliseconds(secondBits[1]);
 
-		// Get supplied time zone offset in minutes
-		if(bits[6] && bits[7]) {
-			var offsetMinutes = bits[6] * 60 + Number(bits[7]);
-			var sign = /\d\d-\d\d:\d\d$/.test(prop)? '-' : '+';
+        // Get supplied time zone offset in minutes
+        if (bits[6] && bits[7]) {
+            var offsetMinutes = bits[6] * 60 + Number(bits[7]);
+            var sign = /\d\d-\d\d:\d\d$/.test(prop) ? '-' : '+';
 
-			// Apply the sign
-			offsetMinutes = 0 + (sign == '-'? -1 * offsetMinutes : offsetMinutes);
+            // Apply the sign
+            offsetMinutes = 0 + (sign == '-' ? -1 * offsetMinutes : offsetMinutes);
 
-			// Apply offset and local timezone
-			d.setMinutes(d.getMinutes() - offsetMinutes - d.getTimezoneOffset())
-		}
-		else
-			if(prop.indexOf("Z", prop.length - 1) !== -1) {
-				d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()));
-			}
+            // Apply offset and local timezone
+            d.setMinutes(d.getMinutes() - offsetMinutes - d.getTimezoneOffset())
+        }
+        else
+            if (prop.indexOf("Z", prop.length - 1) !== -1) {
+                d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()));
+            }
 
-		// d is now a local time equivalent to the supplied time
-		return d;
-	}
+        // d is now a local time equivalent to the supplied time
+        return d;
+    }
 
-	function checkFromXmlDateTimePaths(value, childName, fullPath) {
-		if(config.datetimeAccessFormPaths.length > 0) {
-			var path = fullPath.split("\.#")[0];
-			var idx = 0;
-			for(; idx < config.datetimeAccessFormPaths.length; idx++) {
-				var dtPath = config.datetimeAccessFormPaths[idx];
-				if( typeof dtPath === "string" ) {
-					if(dtPath == path)
-						break;
-				}
-				else
-				if( dtPath instanceof RegExp) {
-					if(dtPath.test(path))
-						break;
-				}
-				else
-				if( typeof dtPath === "function") {
-					if(dtPath(obj, childName, path))
-						break;
-				}
-			}
-			if(idx!=config.datetimeAccessFormPaths.length) {
-				return fromXmlDateTime(value);
-			}
-			else
-				return value;
-		}
-		else
-			return value;
-	}
+    function checkFromXmlDateTimePaths(value, childName, fullPath) {
+        if (config.datetimeAccessFormPaths.length > 0) {
+            var path = fullPath.split("\.#")[0];
+            var idx = 0;
+            for (; idx < config.datetimeAccessFormPaths.length; idx++) {
+                var dtPath = config.datetimeAccessFormPaths[idx];
+                if (typeof dtPath === "string") {
+                    if (dtPath == path)
+                        break;
+                }
+                else
+                    if (dtPath instanceof RegExp) {
+                        if (dtPath.test(path))
+                            break;
+                    }
+                    else
+                        if (typeof dtPath === "function") {
+                            if (dtPath(obj, childName, path))
+                                break;
+                        }
+            }
+            if (idx != config.datetimeAccessFormPaths.length) {
+                return fromXmlDateTime(value);
+            }
+            else
+                return value;
+        }
+        else
+            return value;
+    }
 
-	function parseDOMChildren( node, path ) {
-		if(node.nodeType == DOMNodeTypes.DOCUMENT_NODE) {
-			var result = new Object;
-			var nodeChildren = node.childNodes;
-			// Alternative for firstElementChild which is not supported in some environments
-			for(var cidx=0; cidx <nodeChildren.length; cidx++) {
-				var child = nodeChildren.item(cidx);
-				if(child.nodeType == DOMNodeTypes.ELEMENT_NODE) {
-					var childName = getNodeLocalName(child);
-					result[childName] = parseDOMChildren(child, childName);
-				}
-			}
-			return result;
-		}
-		else
-		if(node.nodeType == DOMNodeTypes.ELEMENT_NODE) {
-			var result = new Object;
-			result.__cnt=0;
+    function parseDOMChildren(node, path) {
+        if (node.nodeType == DOMNodeTypes.DOCUMENT_NODE) {
+            var result = new Object;
+            var nodeChildren = node.childNodes;
+            // Alternative for firstElementChild which is not supported in some environments
+            for (var cidx = 0; cidx < nodeChildren.length; cidx++) {
+                var child = nodeChildren.item(cidx);
+                if (child.nodeType == DOMNodeTypes.ELEMENT_NODE) {
+                    var childName = getNodeLocalName(child);
+                    result[childName] = parseDOMChildren(child, childName);
+                }
+            }
+            return result;
+        }
+        else
+            if (node.nodeType == DOMNodeTypes.ELEMENT_NODE) {
+                var result = new Object;
+                result.__cnt = 0;
 
-			var nodeChildren = node.childNodes;
+                var nodeChildren = node.childNodes;
 
-			// Children nodes
-			for(var cidx=0; cidx <nodeChildren.length; cidx++) {
-				var child = nodeChildren.item(cidx); // nodeChildren[cidx];
-				var childName = getNodeLocalName(child);
+                // Children nodes
+                for (var cidx = 0; cidx < nodeChildren.length; cidx++) {
+                    var child = nodeChildren.item(cidx); // nodeChildren[cidx];
+                    var childName = getNodeLocalName(child);
 
-				if(child.nodeType!= DOMNodeTypes.COMMENT_NODE) {
-					result.__cnt++;
-					if(result[childName] == null) {
-						result[childName] = parseDOMChildren(child, path+"."+childName);
-						toArrayAccessForm(result, childName, path+"."+childName);
-					}
-					else {
-						if(result[childName] != null) {
-							if( !(result[childName] instanceof Array)) {
-								result[childName] = [result[childName]];
-								toArrayAccessForm(result, childName, path+"."+childName);
-							}
-						}
-						(result[childName])[result[childName].length] = parseDOMChildren(child, path+"."+childName);
-					}
-				}
-			}
+                    if (child.nodeType != DOMNodeTypes.COMMENT_NODE) {
+                        result.__cnt++;
+                        if (result[childName] == null) {
+                            result[childName] = parseDOMChildren(child, path + "." + childName);
+                            toArrayAccessForm(result, childName, path + "." + childName);
+                        }
+                        else {
+                            if (result[childName] != null) {
+                                if (!(result[childName] instanceof Array)) {
+                                    result[childName] = [result[childName]];
+                                    toArrayAccessForm(result, childName, path + "." + childName);
+                                }
+                            }
+                            (result[childName])[result[childName].length] = parseDOMChildren(child, path + "." + childName);
+                        }
+                    }
+                }
 
-			// Attributes
-			for(var aidx=0; aidx <node.attributes.length; aidx++) {
-				var attr = node.attributes.item(aidx); // [aidx];
-				result.__cnt++;
-				result[config.attributePrefix+attr.name]=attr.value;
-			}
+                // Attributes
+                for (var aidx = 0; aidx < node.attributes.length; aidx++) {
+                    var attr = node.attributes.item(aidx); // [aidx];
+                    result.__cnt++;
+                    result[config.attributePrefix + attr.name] = attr.value;
+                }
 
-			// Node namespace prefix
-			var nodePrefix = getNodePrefix(node);
-			if(nodePrefix!=null && nodePrefix!="") {
-				result.__cnt++;
-				result.__prefix=nodePrefix;
-			}
+                // Node namespace prefix
+                var nodePrefix = getNodePrefix(node);
+                if (nodePrefix != null && nodePrefix != "") {
+                    result.__cnt++;
+                    result.__prefix = nodePrefix;
+                }
 
-			if(result["#text"]!=null) {
-				result.__text = result["#text"];
-				if(result.__text instanceof Array) {
-					result.__text = result.__text.join("\n");
-				}
-				if(config.escapeMode)
-					result.__text = unescapeXmlChars(result.__text);
-				if(config.stripWhitespaces)
-					result.__text = result.__text.trim();
-				delete result["#text"];
-				if(config.arrayAccessForm=="property")
-					delete result["#text_asArray"];
-				result.__text = checkFromXmlDateTimePaths(result.__text, childName, path+"."+childName);
-			}
-			if(result["#cdata-section"]!=null) {
-				result.__cdata = result["#cdata-section"];
-				delete result["#cdata-section"];
-				if(config.arrayAccessForm=="property")
-					delete result["#cdata-section_asArray"];
-			}
+                if (result["#text"] != null) {
+                    result.__text = result["#text"];
+                    if (result.__text instanceof Array) {
+                        result.__text = result.__text.join("\n");
+                    }
+                    if (config.escapeMode)
+                        result.__text = unescapeXmlChars(result.__text);
+                    if (config.stripWhitespaces)
+                        result.__text = result.__text.trim();
+                    delete result["#text"];
+                    if (config.arrayAccessForm == "property")
+                        delete result["#text_asArray"];
+                    result.__text = checkFromXmlDateTimePaths(result.__text, childName, path + "." + childName);
+                }
+                if (result["#cdata-section"] != null) {
+                    result.__cdata = result["#cdata-section"];
+                    delete result["#cdata-section"];
+                    if (config.arrayAccessForm == "property")
+                        delete result["#cdata-section_asArray"];
+                }
 
-			if( result.__cnt == 1 && result.__text!=null  ) {
-				result = result.__text;
-			}
-			else
-			if( result.__cnt == 0 && config.emptyNodeForm=="text" ) {
-				result = '';
-			}
-			else
-			if ( result.__cnt > 1 && result.__text!=null && config.skipEmptyTextNodesForObj) {
-				if( (config.stripWhitespaces && result.__text=="") || (result.__text.trim()=="")) {
-					delete result.__text;
-				}
-			}
-			delete result.__cnt;
+                if (result.__cnt == 1 && result.__text != null) {
+                    result = result.__text;
+                }
+                else
+                    if (result.__cnt == 0 && config.emptyNodeForm == "text") {
+                        result = '';
+                    }
+                    else
+                        if (result.__cnt > 1 && result.__text != null && config.skipEmptyTextNodesForObj) {
+                            if ((config.stripWhitespaces && result.__text == "") || (result.__text.trim() == "")) {
+                                delete result.__text;
+                            }
+                        }
+                delete result.__cnt;
 
-			if( config.enableToStringFunc && (result.__text!=null || result.__cdata!=null )) {
-				result.toString = function() {
-					return (this.__text!=null? this.__text:'')+( this.__cdata!=null ? this.__cdata:'');
-				};
-			}
+                if (config.enableToStringFunc && (result.__text != null || result.__cdata != null)) {
+                    result.toString = function () {
+                        return (this.__text != null ? this.__text : '') + (this.__cdata != null ? this.__cdata : '');
+                    };
+                }
 
-			return result;
-		}
-		else
-		if(node.nodeType == DOMNodeTypes.TEXT_NODE || node.nodeType == DOMNodeTypes.CDATA_SECTION_NODE) {
-			return node.nodeValue;
-		}
-	}
+                return result;
+            }
+            else
+                if (node.nodeType == DOMNodeTypes.TEXT_NODE || node.nodeType == DOMNodeTypes.CDATA_SECTION_NODE) {
+                    return node.nodeValue;
+                }
+    }
 
-	function startTag(jsonObj, element, attrList, closed) {
-		var resultStr = "<"+ ( (jsonObj!=null && jsonObj.__prefix!=null)? (jsonObj.__prefix+":"):"") + element;
-		if(attrList!=null) {
-			for(var aidx = 0; aidx < attrList.length; aidx++) {
-				var attrName = attrList[aidx];
-				var attrVal = jsonObj[attrName];
-				if(config.escapeMode)
-					attrVal=escapeXmlChars(attrVal);
-				resultStr+=" "+attrName.substr(config.attributePrefix.length)+"='"+attrVal+"'";
-			}
-		}
-		if(!closed)
-			resultStr+=">";
-		else
-			resultStr+="/>";
-		return resultStr;
-	}
+    function startTag(jsonObj, element, attrList, closed) {
+        var resultStr = "<" + ((jsonObj != null && jsonObj.__prefix != null) ? (jsonObj.__prefix + ":") : "") + element;
+        if (attrList != null) {
+            for (var aidx = 0; aidx < attrList.length; aidx++) {
+                var attrName = attrList[aidx];
+                var attrVal = jsonObj[attrName];
+                if (config.escapeMode)
+                    attrVal = escapeXmlChars(attrVal);
+                resultStr += " " + attrName.substr(config.attributePrefix.length) + "='" + attrVal + "'";
+            }
+        }
+        if (!closed)
+            resultStr += ">";
+        else
+            resultStr += "/>";
+        return resultStr;
+    }
 
-	function endTag(jsonObj,elementName) {
-		return "</"+ (jsonObj.__prefix!=null? (jsonObj.__prefix+":"):"")+elementName+">";
-	}
+    function endTag(jsonObj, elementName) {
+        return "</" + (jsonObj.__prefix != null ? (jsonObj.__prefix + ":") : "") + elementName + ">";
+    }
 
-	function endsWith(str, suffix) {
-	    return str.indexOf(suffix, str.length - suffix.length) !== -1;
-	}
+    function endsWith(str, suffix) {
+        return str.indexOf(suffix, str.length - suffix.length) !== -1;
+    }
 
-	function jsonXmlSpecialElem ( jsonObj, jsonObjField ) {
-		if((config.arrayAccessForm=="property" && endsWith(jsonObjField.toString(),("_asArray")))
-				|| jsonObjField.toString().indexOf(config.attributePrefix)==0
-				|| jsonObjField.toString().indexOf("__")==0
-				|| (jsonObj[jsonObjField] instanceof Function) )
-			return true;
-		else
-			return false;
-	}
+    function jsonXmlSpecialElem(jsonObj, jsonObjField) {
+        if ((config.arrayAccessForm == "property" && endsWith(jsonObjField.toString(), ("_asArray")))
+            || jsonObjField.toString().indexOf(config.attributePrefix) == 0
+            || jsonObjField.toString().indexOf("__") == 0
+            || (jsonObj[jsonObjField] instanceof Function))
+            return true;
+        else
+            return false;
+    }
 
-	function jsonXmlElemCount ( jsonObj ) {
-		var elementsCnt = 0;
-		if(jsonObj instanceof Object ) {
-			for( var it in jsonObj  ) {
-				if(jsonXmlSpecialElem ( jsonObj, it) )
-					continue;
-				elementsCnt++;
-			}
-		}
-		return elementsCnt;
-	}
+    function jsonXmlElemCount(jsonObj) {
+        var elementsCnt = 0;
+        if (jsonObj instanceof Object) {
+            for (var it in jsonObj) {
+                if (jsonXmlSpecialElem(jsonObj, it))
+                    continue;
+                elementsCnt++;
+            }
+        }
+        return elementsCnt;
+    }
 
-	function parseJSONAttributes ( jsonObj ) {
-		var attrList = [];
-		if(jsonObj instanceof Object ) {
-			for( var ait in jsonObj  ) {
-				if(ait.toString().indexOf("__")== -1 && ait.toString().indexOf(config.attributePrefix)==0) {
-					attrList.push(ait);
-				}
-			}
-		}
-		return attrList;
-	}
+    function parseJSONAttributes(jsonObj) {
+        var attrList = [];
+        if (jsonObj instanceof Object) {
+            for (var ait in jsonObj) {
+                if (ait.toString().indexOf("__") == -1 && ait.toString().indexOf(config.attributePrefix) == 0) {
+                    attrList.push(ait);
+                }
+            }
+        }
+        return attrList;
+    }
 
-	function parseJSONTextAttrs ( jsonTxtObj ) {
-		var result ="";
+    function parseJSONTextAttrs(jsonTxtObj) {
+        var result = "";
 
-		if(jsonTxtObj.__cdata!=null) {
-			result+="<![CDATA["+jsonTxtObj.__cdata+"]]>";
-		}
+        if (jsonTxtObj.__cdata != null) {
+            result += "<![CDATA[" + jsonTxtObj.__cdata + "]]>";
+        }
 
-		if(jsonTxtObj.__text!=null) {
-			if(config.escapeMode)
-				result+=escapeXmlChars(jsonTxtObj.__text);
-			else
-				result+=jsonTxtObj.__text;
-		}
-		return result;
-	}
+        if (jsonTxtObj.__text != null) {
+            if (config.escapeMode)
+                result += escapeXmlChars(jsonTxtObj.__text);
+            else
+                result += jsonTxtObj.__text;
+        }
+        return result;
+    }
 
-	function parseJSONTextObject ( jsonTxtObj ) {
-		var result ="";
+    function parseJSONTextObject(jsonTxtObj) {
+        var result = "";
 
-		if( jsonTxtObj instanceof Object ) {
-			result+=parseJSONTextAttrs ( jsonTxtObj );
-		}
-		else
-			if(jsonTxtObj!=null) {
-				if(config.escapeMode)
-					result+=escapeXmlChars(jsonTxtObj);
-				else
-					result+=jsonTxtObj;
-			}
+        if (jsonTxtObj instanceof Object) {
+            result += parseJSONTextAttrs(jsonTxtObj);
+        }
+        else
+            if (jsonTxtObj != null) {
+                if (config.escapeMode)
+                    result += escapeXmlChars(jsonTxtObj);
+                else
+                    result += jsonTxtObj;
+            }
 
-		return result;
-	}
+        return result;
+    }
 
-	function parseJSONArray ( jsonArrRoot, jsonArrObj, attrList ) {
-		var result = "";
-		if(jsonArrRoot.length == 0) {
-			result+=startTag(jsonArrRoot, jsonArrObj, attrList, true);
-		}
-		else {
-			for(var arIdx = 0; arIdx < jsonArrRoot.length; arIdx++) {
-				result+=startTag(jsonArrRoot[arIdx], jsonArrObj, parseJSONAttributes(jsonArrRoot[arIdx]), false);
-				result+=parseJSONObject(jsonArrRoot[arIdx]);
-				result+=endTag(jsonArrRoot[arIdx],jsonArrObj);
-			}
-		}
-		return result;
-	}
+    function parseJSONArray(jsonArrRoot, jsonArrObj, attrList) {
+        var result = "";
+        if (jsonArrRoot.length == 0) {
+            result += startTag(jsonArrRoot, jsonArrObj, attrList, true);
+        }
+        else {
+            for (var arIdx = 0; arIdx < jsonArrRoot.length; arIdx++) {
+                result += startTag(jsonArrRoot[arIdx], jsonArrObj, parseJSONAttributes(jsonArrRoot[arIdx]), false);
+                result += parseJSONObject(jsonArrRoot[arIdx]);
+                result += endTag(jsonArrRoot[arIdx], jsonArrObj);
+            }
+        }
+        return result;
+    }
 
-	function parseJSONObject ( jsonObj ) {
-		var result = "";
+    function parseJSONObject(jsonObj) {
+        var result = "";
 
-		var elementsCnt = jsonXmlElemCount ( jsonObj );
+        var elementsCnt = jsonXmlElemCount(jsonObj);
 
-		if(elementsCnt > 0) {
-			for( var it in jsonObj ) {
+        if (elementsCnt > 0) {
+            for (var it in jsonObj) {
 
-				if(jsonXmlSpecialElem ( jsonObj, it) )
-					continue;
+                if (jsonXmlSpecialElem(jsonObj, it))
+                    continue;
 
-				var subObj = jsonObj[it];
+                var subObj = jsonObj[it];
 
-				var attrList = parseJSONAttributes( subObj )
+                var attrList = parseJSONAttributes(subObj)
 
-				if(subObj == null || subObj == undefined) {
-					result+=startTag(subObj, it, attrList, true);
-				}
-				else
-				if(subObj instanceof Object) {
+                if (subObj == null || subObj == undefined) {
+                    result += startTag(subObj, it, attrList, true);
+                }
+                else
+                    if (subObj instanceof Object) {
 
-					if(subObj instanceof Array) {
-						result+=parseJSONArray( subObj, it, attrList );
-					}
-					else if(subObj instanceof Date) {
-						result+=startTag(subObj, it, attrList, false);
-						result+=subObj.toISOString();
-						result+=endTag(subObj,it);
-					}
-					else {
-						var subObjElementsCnt = jsonXmlElemCount ( subObj );
-						if(subObjElementsCnt > 0 || subObj.__text!=null || subObj.__cdata!=null) {
-							result+=startTag(subObj, it, attrList, false);
-							result+=parseJSONObject(subObj);
-							result+=endTag(subObj,it);
-						}
-						else {
-							result+=startTag(subObj, it, attrList, true);
-						}
-					}
-				}
-				else {
-					result+=startTag(subObj, it, attrList, false);
-					result+=parseJSONTextObject(subObj);
-					result+=endTag(subObj,it);
-				}
-			}
-		}
-		result+=parseJSONTextObject(jsonObj);
+                        if (subObj instanceof Array) {
+                            result += parseJSONArray(subObj, it, attrList);
+                        }
+                        else if (subObj instanceof Date) {
+                            result += startTag(subObj, it, attrList, false);
+                            result += subObj.toISOString();
+                            result += endTag(subObj, it);
+                        }
+                        else {
+                            var subObjElementsCnt = jsonXmlElemCount(subObj);
+                            if (subObjElementsCnt > 0 || subObj.__text != null || subObj.__cdata != null) {
+                                result += startTag(subObj, it, attrList, false);
+                                result += parseJSONObject(subObj);
+                                result += endTag(subObj, it);
+                            }
+                            else {
+                                result += startTag(subObj, it, attrList, true);
+                            }
+                        }
+                    }
+                    else {
+                        result += startTag(subObj, it, attrList, false);
+                        result += parseJSONTextObject(subObj);
+                        result += endTag(subObj, it);
+                    }
+            }
+        }
+        result += parseJSONTextObject(jsonObj);
 
-		return result;
-	}
+        return result;
+    }
 
-	this.parseXmlString = function(xmlDocStr) {
-		var isIEParser = window.ActiveXObject || "ActiveXObject" in window;
-		if (xmlDocStr === undefined) {
-			return null;
-		}
-		var xmlDoc;
-		if (window.DOMParser) {
-			var parser=new window.DOMParser();
-			var parsererrorNS = null;
-			// IE9+ now is here
-			if(!isIEParser) {
-				try {
-					parsererrorNS = parser.parseFromString("INVALID", "text/xml").childNodes[0].namespaceURI;
-				}
-				catch(err) {
-					parsererrorNS = null;
-				}
-			}
-			try {
-				xmlDoc = parser.parseFromString( xmlDocStr, "text/xml" );
-				if( parsererrorNS!= null && xmlDoc.getElementsByTagNameNS(parsererrorNS, "parsererror").length > 0) {
-					//throw new Error('Error parsing XML: '+xmlDocStr);
-					xmlDoc = null;
-				}
-			}
-			catch(err) {
-				xmlDoc = null;
-			}
-		}
-		else {
-			// IE :(
-			if(xmlDocStr.indexOf("<?")==0) {
-				xmlDocStr = xmlDocStr.substr( xmlDocStr.indexOf("?>") + 2 );
-			}
-			xmlDoc=new ActiveXObject("Microsoft.XMLDOM");
-			xmlDoc.async="false";
-			xmlDoc.loadXML(xmlDocStr);
-		}
-		return xmlDoc;
-	};
+    this.parseXmlString = function (xmlDocStr) {
+        var isIEParser = window.ActiveXObject || "ActiveXObject" in window;
+        if (xmlDocStr === undefined) {
+            return null;
+        }
+        var xmlDoc;
+        if (window.DOMParser) {
+            var parser = new window.DOMParser();
+            var parsererrorNS = null;
+            // IE9+ now is here
+            if (!isIEParser) {
+                try {
+                    parsererrorNS = parser.parseFromString("INVALID", "text/xml").childNodes[0].namespaceURI;
+                }
+                catch (err) {
+                    parsererrorNS = null;
+                }
+            }
+            try {
+                xmlDoc = parser.parseFromString(xmlDocStr, "text/xml");
+                if (parsererrorNS != null && xmlDoc.getElementsByTagNameNS(parsererrorNS, "parsererror").length > 0) {
+                    //throw new Error('Error parsing XML: '+xmlDocStr);
+                    xmlDoc = null;
+                }
+            }
+            catch (err) {
+                xmlDoc = null;
+            }
+        }
+        else {
+            // IE :(
+            if (xmlDocStr.indexOf("<?") == 0) {
+                xmlDocStr = xmlDocStr.substr(xmlDocStr.indexOf("?>") + 2);
+            }
+            xmlDoc = new ActiveXObject("Microsoft.XMLDOM");
+            xmlDoc.async = "false";
+            xmlDoc.loadXML(xmlDocStr);
+        }
+        return xmlDoc;
+    };
 
-	this.asArray = function(prop) {
-		if(prop instanceof Array)
-			return prop;
-		else
-			return [prop];
-	};
+    this.asArray = function (prop) {
+        if (prop instanceof Array)
+            return prop;
+        else
+            return [prop];
+    };
 
-	this.toXmlDateTime = function(dt) {
-		if(dt instanceof Date)
-			return dt.toISOString();
-		else
-		if(typeof(dt) === 'number' )
-			return new Date(dt).toISOString();
-		else
-			return null;
-	};
+    this.toXmlDateTime = function (dt) {
+        if (dt instanceof Date)
+            return dt.toISOString();
+        else
+            if (typeof (dt) === 'number')
+                return new Date(dt).toISOString();
+            else
+                return null;
+    };
 
-	this.asDateTime = function(prop) {
-		if(typeof(prop) == "string") {
-			return fromXmlDateTime(prop);
-		}
-		else
-			return prop;
-	};
+    this.asDateTime = function (prop) {
+        if (typeof (prop) == "string") {
+            return fromXmlDateTime(prop);
+        }
+        else
+            return prop;
+    };
 
-	this.xml2json = function (xmlDoc) {
-		return parseDOMChildren ( xmlDoc );
-	};
+    this.xml2json = function (xmlDoc) {
+        return parseDOMChildren(xmlDoc);
+    };
 
-	this.xml_str2json = function (xmlDocStr) {
-		var xmlDoc = this.parseXmlString(xmlDocStr);
-		if(xmlDoc!=null)
-			return this.xml2json(xmlDoc);
-		else
-			return null;
-	};
+    this.xml_str2json = function (xmlDocStr) {
+        var xmlDoc = this.parseXmlString(xmlDocStr);
+        if (xmlDoc != null)
+            return this.xml2json(xmlDoc);
+        else
+            return null;
+    };
 
-	this.json2xml_str = function (jsonObj) {
-		return parseJSONObject ( jsonObj );
-	};
+    this.json2xml_str = function (jsonObj) {
+        return parseJSONObject(jsonObj);
+    };
 
-	this.json2xml = function (jsonObj) {
-		var xmlDocStr = this.json2xml_str (jsonObj);
-		return this.parseXmlString(xmlDocStr);
-	};
+    this.json2xml = function (jsonObj) {
+        var xmlDocStr = this.json2xml_str(jsonObj);
+        return this.parseXmlString(xmlDocStr);
+    };
 
-	this.getVersion = function () {
-		return VERSION;
-	};
+    this.getVersion = function () {
+        return VERSION;
+    };
 
 }
 
 //depends on underscore
-;(function () {
+; (function () {
     'use strict';
 
     var root = this;
@@ -921,15 +917,14 @@ function X2JS(config) {
             nlRec.setFieldValue(key, value);
         });
     };
-
+// AA - Se la SS che chiama lo script è vuota, questa è la funzione che va in errore
     _NS.fetchAllSearchResults = function (oSearch, schedScriptHandler) {
         var oaResults = [];
         var oaTmpResults = [];
         var oResultSet = oSearch.runSearch();
-
+        // nlapiLogExecution('DEBUG', 'run search', oSearch);
         var nTotPagineEstratte = 0;
-        do
-        {
+        do {
             oaTmpResults = oResultSet.getResults(nTotPagineEstratte * 1000,
                 (nTotPagineEstratte + 1) * 1000);
 
@@ -940,7 +935,7 @@ function X2JS(config) {
             oaResults = oaResults.concat(oaTmpResults);
             nTotPagineEstratte++;
 
-            if (typeof(schedScriptHandler) != 'undefined') {
+            if (typeof (schedScriptHandler) != 'undefined') {
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
             }
 
@@ -980,26 +975,26 @@ function X2JS(config) {
 define('IL_SequenceNumber', ['module'],
     function (module) {
 
-        _paddd = function(n, width, z){
+        _paddd = function (n, width, z) {
             z = z || '0';
             n = n + '';
             return n.length >= width ? n : new Array(width - n.length + 1).join(z) + n;
         };
 
-         var randomString = function(len, an) {
+        var randomString = function (len, an) {
             an = an && an.toLowerCase();
             var str = "",
-            i = 0,
-            min = an == "a" ? 10 : 0,
-            max = an == "n" ? 10 : 62;
+                i = 0,
+                min = an == "a" ? 10 : 0,
+                max = an == "n" ? 10 : 62;
             for (; i++ < len;) {
-            var r = Math.random() * (max - min) + min << 0;
-            str += String.fromCharCode(r += r > 9 ? r < 36 ? 55 : 61 : 48);
+                var r = Math.random() * (max - min) + min << 0;
+                str += String.fromCharCode(r += r > 9 ? r < 36 ? 55 : 61 : 48);
             }
             return str;
         }
-        
-        var generateSequentialUniqueFileCode = function() {
+
+        var generateSequentialUniqueFileCode = function () {
             var isErrorSequentialUniqueFileCode = false;
             var counterAttemptSequentialUniqueFileCode = 0;
             do {
@@ -1019,14 +1014,14 @@ define('IL_SequenceNumber', ['module'],
                 }
             } while (isErrorSequentialUniqueFileCode && counterAttemptSequentialUniqueFileCode <= 10);
         }
-  
 
-        return{
+
+        return {
             generateSequentialUniqueFileCode: generateSequentialUniqueFileCode,
-            paddd : function(n, width, z){
+            paddd: function (n, width, z) {
                 _paddd(n, width, z)
             },
-            getAndCreateSequenceNumber : function(recordId, savedSearchId, padNumber){
+            getAndCreateSequenceNumber: function (recordId, savedSearchId, padNumber) {
                 var NewRec = nlapiCreateRecord(recordId);
                 var tries = 0;
                 var padincrementedNumber = 0;
@@ -1039,17 +1034,17 @@ define('IL_SequenceNumber', ['module'],
                         var LastNumberRes = nlapiLoadSearch(null, savedSearchId, null, null);
                         var resultSet = LastNumberRes.runSearch();
                         var LastNumberSrc = resultSet.getResults(0, 10);
-                        if (LastNumberSrc){
-                            LastNumber = LastNumberSrc[0].getValue('externalid',null,'max');
+                        if (LastNumberSrc) {
+                            LastNumber = LastNumberSrc[0].getValue('externalid', null, 'max');
                         }
-                        if (!LastNumber){
+                        if (!LastNumber) {
                             LastNumber = 0;
                         }
 
-                        if(!padNumber || isNaN(parseInt(padNumber, 10))) {
+                        if (!padNumber || isNaN(parseInt(padNumber, 10))) {
                             padNumber = 1;
                         }
-                        incrementedNumber = parseInt(LastNumber,10) + 1;
+                        incrementedNumber = parseInt(LastNumber, 10) + 1;
                         padincrementedNumber = _paddd(incrementedNumber, padNumber);
                         nlapiLogExecution('DEBUG', 'getAndCreateSequenceNumber', 'recordId: ' + recordId + ' - LastNumber: ' + LastNumber + ' - padincrementedNumber: ' + padincrementedNumber);
 
@@ -1057,16 +1052,16 @@ define('IL_SequenceNumber', ['module'],
                         NewRec.setFieldValue('externalid', padincrementedNumber);
                         id = nlapiSubmitRecord(NewRec);
                     }
-                    catch(exc){
+                    catch (exc) {
                         padincrementedNumber = 0;
                         nlapiLogExecution('DEBUG', 'getAndCreateSequenceNumber', 'isError - exc: ' + exc);
                         isError = true;
                     }
-                }while(isError && tries < 10);
+                } while (isError && tries < 10);
 
-                if(padincrementedNumber != 0){
+                if (padincrementedNumber != 0) {
                     return padincrementedNumber;
-                }else{
+                } else {
                     throw 'DUPLICATE_NUMBER: in function getAndCreateSequenceNumber, ' + recordId;
                 }
             }
@@ -1083,8 +1078,7 @@ define('CLU_Searches_v3', ['module'],
             oSearch = null;
 
             var nTotPagineEstratte = 0;
-            do
-            {
+            do {
                 if (enableLogs) {
                     nlapiLogExecution('AUDIT', module.id + ' - [getAllResultsFromASearch]', 'Start Getting results for page: ' + nTotPagineEstratte);
                 }
@@ -1097,7 +1091,7 @@ define('CLU_Searches_v3', ['module'],
 
                 oaResults = oaResults.concat(oaTmpResults);
                 nTotPagineEstratte++;
-                if (typeof(schedScriptHandler) != 'undefined' && schedScriptHandler != null) {
+                if (typeof (schedScriptHandler) != 'undefined' && schedScriptHandler != null) {
                     schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                 }
                 if (enableLogs) {
@@ -1131,7 +1125,7 @@ define('CLU_Searches_v3', ['module'],
                 throw 'function _getResults error: ssid parameter and (cols or rectype) are not defined'
             } else {
                 var logLevel = 'DEBUG';
-                if(enableLogs){
+                if (enableLogs) {
                     logLevel = 'AUDIT'
                 }
                 if (searchid) {
@@ -1179,7 +1173,7 @@ define('CLU_Searches_v3', ['module'],
                     Srch.addFilters(SearchFilters);
                 }
                 else {
-                    if (SearchFilters instanceof nlobjSearchFilter){
+                    if (SearchFilters instanceof nlobjSearchFilter) {
                         Srch.addFilters([SearchFilters]);
                     }
                     if (typeof SearchFilters.expr != 'undefined') {
@@ -1201,7 +1195,7 @@ define('CLU_Searches_v3', ['module'],
                             ClonedSrch.addFilters(SearchFilters);
                         }
                         else {
-                            if (SearchFilters instanceof nlobjSearchFilter){
+                            if (SearchFilters instanceof nlobjSearchFilter) {
                                 ClonedSrch.addFilters([SearchFilters]);
                             }
                             if (typeof SearchFilters.expr != 'undefined') {
@@ -1344,7 +1338,7 @@ define('CLU_SublistUtil_v1', ['module'], function (module) {
         var sublistflds = rec.getAllLineItemFields(sublistId);
         var lineCount = rec.getLineItemCount(sublistId);
 
-        if(enableLogs) {
+        if (enableLogs) {
             nlapiLogExecution('DEBUG', module.id + ' - [_getSublist]', 'ReducedFieldsSetParam: ' + JSON.stringify(ReducedFieldsSetParam));
         }
 
@@ -1376,7 +1370,7 @@ define('CLU_SublistUtil_v1', ['module'], function (module) {
             for (var i = 0; i < ReducedFieldsSet.length; i++) {
                 if (ReducedFieldsSet[i] != 'recordischanged') {
                     var FieldValue = rec.getLineItemValue(sublistId, ReducedFieldsSet[i], j);
-                    if(enableLogs) {
+                    if (enableLogs) {
                         nlapiLogExecution('DEBUG', module.id + ' - [_getSublist]', 'FieldValue: ' + FieldValue);
                         nlapiLogExecution('DEBUG', module.id + ' - [_getSublist]', 'ReducedFieldsSet[i]: ' + ReducedFieldsSet[i]);
                     }
@@ -1439,16 +1433,16 @@ define('CLU_SublistUtil_v1', ['module'], function (module) {
 
 
 define('CLU_TemplateProvider_v2', ['module'],
-    function(module) {
-        var _getTemplateFromName = function(fileName){
-            var templateFileSrch =  nlapiSearchRecord('file', null, [
-                    new nlobjSearchFilter("name", null, "is", fileName)
-                ],
+    function (module) {
+        var _getTemplateFromName = function (fileName) {
+            var templateFileSrch = nlapiSearchRecord('file', null, [
+                new nlobjSearchFilter("name", null, "is", fileName)
+            ],
                 [
                     new nlobjSearchColumn('folder'), new nlobjSearchColumn('name')
                 ]);
 
-            if (!templateFileSrch){
+            if (!templateFileSrch) {
                 throw 'Impossibile trovare il layout ' + fileName + ', contattare l\'assistenza.'
             }
 
@@ -1457,7 +1451,7 @@ define('CLU_TemplateProvider_v2', ['module'],
             return nlapiLoadFile(templateFileId).getValue();
         };
 
-        var _getTemplateFromId = function(templateFileId){
+        var _getTemplateFromId = function (templateFileId) {
 
             return nlapiLoadFile(templateFileId).getValue();
         };
@@ -1567,7 +1561,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                     new nlobjSearchFilter('internalid', null, 'anyof', transactionId),
                     new nlobjSearchFilter('mainline', null, 'is', 'T')
                 ],
-                cols: [{name: 'type'}, {name: 'internalid'}]
+                cols: [{ name: 'type' }, { name: 'internalid' }]
             });
 
 
@@ -1577,7 +1571,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 tranDate = nlapiStringToDate(tranDate);
                 var tranYear = tranDate.getFullYear();
                 is2022Einv = tranYear > 2021;
-            }catch(exc){
+            } catch (exc) {
                 nlapiLogExecution('ERROR', 'isEinv2022', 'An error occured while get transaction date - exc: ' + exc.toString());
             }
 
@@ -1739,7 +1733,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                     DatiRiepilogoFromTaxLines[RiepilogoIvaKey].Imposta = 0;
                     DatiRiepilogoFromTaxLines[RiepilogoIvaKey].RiferimentoNormativo = [];
                 }
-                
+
                 if (DatiRiepilogoFromTaxLines[RiepilogoIvaKey]) {
                     if ((DatiRiepilogoFromTaxLines[RiepilogoIvaKey].RiferimentoNormativo).indexOf(TaxRiferimentoNormativo) == -1) {
                         DatiRiepilogoFromTaxLines[RiepilogoIvaKey].RiferimentoNormativo.push(TaxRiferimentoNormativo);
@@ -1769,30 +1763,30 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 mapOnFieldId: 'NumeroLinea',
                 formatAs: 'IntNumber'
             },
-                {nsFieldId: 'item_type', mapOnFieldId: '_ItemType'},
-                {nsFieldId: 'taxItem_custrecord_clu_il_natura', mapOnFieldId: 'NaturaId', formatAs: 'IntNumber'},
-                {nsFieldId: 'taxItem_custrecord_clu_il18', mapOnFieldId: 'isCashBasis', formatAs: 'Boolean'},
-                {nsFieldId: 'taxItem_custrecord_clu_il19', mapOnFieldId: 'isSplitPayment', formatAs: 'Boolean'},
-                {nsFieldId: 'taxItem_custrecord_il_tax_code_is_invcont', mapOnFieldId: 'isInvcont', formatAs: 'Boolean'},
-                {
-                    nsFieldId: 'taxItem_custrecord_clu_il_natura_text',
-                    mapOnFieldId: 'Natura',
-                    evaluateByCallback: function (SublistLine) {
+            { nsFieldId: 'item_type', mapOnFieldId: '_ItemType' },
+            { nsFieldId: 'taxItem_custrecord_clu_il_natura', mapOnFieldId: 'NaturaId', formatAs: 'IntNumber' },
+            { nsFieldId: 'taxItem_custrecord_clu_il18', mapOnFieldId: 'isCashBasis', formatAs: 'Boolean' },
+            { nsFieldId: 'taxItem_custrecord_clu_il19', mapOnFieldId: 'isSplitPayment', formatAs: 'Boolean' },
+            { nsFieldId: 'taxItem_custrecord_il_tax_code_is_invcont', mapOnFieldId: 'isInvcont', formatAs: 'Boolean' },
+            {
+                nsFieldId: 'taxItem_custrecord_clu_il_natura_text',
+                mapOnFieldId: 'Natura',
+                evaluateByCallback: function (SublistLine) {
 
-                        var NaturaId = SublistLine.NaturaId;
+                    var NaturaId = SublistLine.NaturaId;
 
-                        if (NaturaId) {
-                            if (NaturaId > 0) {
-                                return NATURA_CODES[NaturaId];
-                            } else {
-                                return ''
-                            }
+                    if (NaturaId) {
+                        if (NaturaId > 0) {
+                            return NATURA_CODES[NaturaId];
                         } else {
                             return ''
                         }
-
+                    } else {
+                        return ''
                     }
+
                 }
+            }
             ]; // capire cosa sia da indicare nel documento
             // 2) ESTRAZIONE CAMPI DEL TRACCIATO CHE NON SONO DISPONIBILI SU TRANSAZIONE MA DEVONO ESSERE ESRTATTI DA RICERCA
 
@@ -1817,7 +1811,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             var imponibileImporto = 0;
             var itemSublGrpByTaxId = {};
             var isOW = (nlapiGetContext().getSetting('FEATURE', 'SUBSIDIARIES') == 'T');
-            if(is2022Einv) {//if 2022
+            if (is2022Einv) {//if 2022
                 _.each(ItemsSublist, function (elem) {
                     var taxCodeId = elem._TaxCodeId;
                     if (typeof (itemSublGrpByTaxId[taxCodeId]) == 'undefined') {
@@ -1881,7 +1875,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             // RITENUTA ACCONTO
             //if 2022 -- not useful here
             var isMulticurrency = (nlapiGetContext().getSetting('FEATURE', 'MULTICURRENCY') === 'T');
-            if(isMulticurrency) {
+            if (isMulticurrency) {
                 var currencyId = TransactionRecord.getFieldValue('currency');
                 var currencyText = nlapiLookupField('currency', currencyId, 'symbol');
                 Documento.DatiGeneraliDocumento.Divisa = currencyText;
@@ -2079,7 +2073,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                     };
                 }
                 //if 2022
-                if(is2022Einv) {
+                if (is2022Einv) {
                     var imposta = ((parseFloat(DatiRiepilogoObj.ImponibileImporto) * parseFloat(DatiRiepilogoObj.AliquotaIVA)) / 100);
                     if (isNaN(imposta)) {
                         imposta = 0;
@@ -2142,7 +2136,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
 
                 var prezzoUnitario = Documento.DatiGeneraliDocumento._HandlingCost;
                 //if 2022
-                if(is2022Einv) {
+                if (is2022Einv) {
                     if (prezzoUnitario != '') {
                         prezzoUnitario = parseFloat(prezzoUnitario) * parseFloat(exchangeRate);
                         prezzoUnitario = prezzoUnitario.toFixed(2);
@@ -2184,7 +2178,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
 
                 var prezzoUnitario = Documento.DatiGeneraliDocumento._ShippingCost;
                 //if 2022
-                if(is2022Einv) {
+                if (is2022Einv) {
                     if (prezzoUnitario != '') {
                         prezzoUnitario = parseFloat(prezzoUnitario) * parseFloat(exchangeRate);
                         prezzoUnitario = prezzoUnitario.toFixed(2);
@@ -2310,10 +2304,10 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                         if (typeof LocalConfig.OverrideRiferimentoNumeroLinea_DDT != 'undefined') {
                             if (LocalConfig.OverrideRiferimentoNumeroLinea_DDT) {
                                 if (LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT
-                                    && typeof LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT != 'undefined'){
+                                    && typeof LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT != 'undefined') {
                                     Linea.NumeroLinea = CurrentSublistLine.IdFieldRiferimentoNumeroLinea_DDT;
                                 } else {
-                                    Linea.NumeroLinea =  DettaglioLinee.length+1;
+                                    Linea.NumeroLinea = DettaglioLinee.length + 1;
                                 }
                             }
                         } else {
@@ -2423,30 +2417,30 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                     Linea.RiferimentoAmministrazione = CurrentSublistLine.RiferimentoAmministrazione;
                 }
                 // AA - Aggiungo il nuovo campo sulla linea:
-                
+
                 if (CurrentSublistLine.custcol_ccs_valuta_sapi) {
                     Linea.ValutaCalcolata = parseFloat(CurrentSublistLine.custcol_ccs_valuta_sapi).toFixed(2);
                 }
+
+                /*
+                                Linea.AltriDatiGestionali = [];
+                                // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
                 
-/*
-                Linea.AltriDatiGestionali = [];
-                // AA: setto il valore dei campi all'interno di AltriDatiGestionali a prescindere da tutte le condizioni esterne
-
-                var singleElement = {};
-                singleElement.TipoDato = '';
-                singleElement.RiferimentoTesto = '';
-                singleElement.RiferimentoNumero = 0.00;
-                Linea.AltriDatiGestionali.push(singleElement);
-
-                // --------------------------------------------- //
-*/
+                                var singleElement = {};
+                                singleElement.TipoDato = '';
+                                singleElement.RiferimentoTesto = '';
+                                singleElement.RiferimentoNumero = 0.00;
+                                Linea.AltriDatiGestionali.push(singleElement);
+                
+                                // --------------------------------------------- //
+                */
                 if (CurrentSublistLine._CentroDiCosto) {
                     var singleElement = {};
                     singleElement.TipoDato = 'CentroCost';
                     singleElement.RiferimentoTesto = CurrentSublistLine._CentroDiCosto.substr(0, 60);
                     Linea.AltriDatiGestionali.push(singleElement);
                 }
-                
+
                 if (CurrentSublistLine.isInvcont) {
                     var singleElement = {};
                     singleElement.TipoDato = 'INVCONT';
@@ -2487,36 +2481,36 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
         var _getItemsSublistConfig = function () {
 
             var ItemsSublistConfig = [
-                {nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber'},
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'taxcode_display', mapOnFieldId: '_TaxCodeName'},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true}, // da capire con Fabio Rosso cosa mappare in questo campo oppure da rimuovere
-                {nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore'},
-                {nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item'},
-                {nsFieldId: 'description', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item Description'}, // forse è più corretto 'item_display'
-                {nsFieldId: 'quantity', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: 'units_display', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo'},
-                {nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo'},
-                {nsFieldId: 'rate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo', defValue: 0}, // da mappare dopo ricerca con amount Discount
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
+                { nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber' },
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'taxcode_display', mapOnFieldId: '_TaxCodeName' },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true }, // da capire con Fabio Rosso cosa mappare in questo campo oppure da rimuovere
+                { nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore' },
+                { nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item' },
+                { nsFieldId: 'description', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item Description' }, // forse è più corretto 'item_display'
+                { nsFieldId: 'quantity', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: 'units_display', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo' },
+                { nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo' },
+                { nsFieldId: 'rate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo', defValue: 0 }, // da mappare dopo ricerca con amount Discount
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
                 //{nsFieldId: null, mapOnFieldId: 'RiferimentoAmministrazione'}, // da capire con Fabio Rosso cosa mappare in questo campo oppure da rimuovere
-                {nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali'},
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'},
-                {nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber'},
-                {nsFieldId: 'custcol_il_ei_is_stamp', mapOnFieldId: '_isStamp'},
-                {nsFieldId: 'custcol_il_ei_spesa_accessoria', mapOnFieldId: '_isSpesaAccessoria'},
-                {nsFieldId: 'custcol_il_ei_is_premio', mapOnFieldId: '_isPremio'},
-                {nsFieldId: 'custcol_il_ei_is_abbuono', mapOnFieldId: '_isAbbuono'},
-                {nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean'},
-                {nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean'},
+                { nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali' },
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' },
+                { nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber' },
+                { nsFieldId: 'custcol_il_ei_is_stamp', mapOnFieldId: '_isStamp' },
+                { nsFieldId: 'custcol_il_ei_spesa_accessoria', mapOnFieldId: '_isSpesaAccessoria' },
+                { nsFieldId: 'custcol_il_ei_is_premio', mapOnFieldId: '_isPremio' },
+                { nsFieldId: 'custcol_il_ei_is_abbuono', mapOnFieldId: '_isAbbuono' },
+                { nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean' },
+                { nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean' },
                 // AA: aggiungo il mio campo custom nella mappatura della sublist:
-                {nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'ValutaCalcolata', formatAs: 'FloatNumber'}
+                { nsFieldId: 'custcol_ccs_valuta_sapi', mapOnFieldId: 'ValutaCalcolata', formatAs: 'FloatNumber' }
 
             ];
 
@@ -2567,86 +2561,86 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
         };
         var _getBillableItemsSublistConfig = function () {
             return [
-                {nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber'},
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore'},
-                {nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Item'},
-                {nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Item Description'}, // forse è più corretto 'item_display'
-                {nsFieldId: 'itemcostcount', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: 'unitdisp', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo'},
-                {nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo'},
-                {nsFieldId: 'cost', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo'}, // da mappare dopo ricerca con amount Discount
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
+                { nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber' },
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore' },
+                { nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Item' },
+                { nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Item Description' }, // forse è più corretto 'item_display'
+                { nsFieldId: 'itemcostcount', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: 'unitdisp', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo' },
+                { nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo' },
+                { nsFieldId: 'cost', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo' }, // da mappare dopo ricerca con amount Discount
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
                 //{nsFieldId: null, mapOnFieldId: 'RiferimentoAmministrazione'}, // da estrarre da ricerca su tax codes
-                {nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali'},
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'},
-                {nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber'},
-                {nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean'},
-                {nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean'}
+                { nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali' },
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' },
+                { nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber' },
+                { nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean' },
+                { nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean' }
             ];
         };
         var _getBillableExpensesSublistConfig = function () {
             return [
-                {nsFieldId: null, mapOnFieldId: '_ItemId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore'},
-                {nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Expense'},
-                {nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Expense Description'}, // forse è più corretto 'item_display'
-                {nsFieldId: 'UnmappedQty', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: null, mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo'},
-                {nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo'},
-                {nsFieldId: 'UnmappedRate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo'}, // da mappare dopo ricerca con amount Discount
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
+                { nsFieldId: null, mapOnFieldId: '_ItemId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore' },
+                { nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Expense' },
+                { nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Expense Description' }, // forse è più corretto 'item_display'
+                { nsFieldId: 'UnmappedQty', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: null, mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo' },
+                { nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo' },
+                { nsFieldId: 'UnmappedRate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo' }, // da mappare dopo ricerca con amount Discount
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
                 //{nsFieldId: null, mapOnFieldId: 'RiferimentoAmministrazione'}, // da estrarre da ricerca su tax codes
-                {nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali'},
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'},
-                {nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber'},
-                {nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean'},
-                {nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean'}
+                { nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali' },
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' },
+                { nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber' },
+                { nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean' },
+                { nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean' }
             ];
         };
         var _getBillableTimeSublistConfig = function () {
             return [
-                {nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber'},
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore'},
-                {nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Time'},
-                {nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Time Description'}, // forse è più corretto 'item_display'
-                {nsFieldId: 'quantity', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: null, mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo'},
-                {nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo'},
-                {nsFieldId: 'rate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo'}, // da mappare dopo ricerca con amount Discount
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
+                { nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber' },
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: 'UndefinedNodeAsDefault', mapOnFieldId: 'TipoCessionePrestazione', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore' },
+                { nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Time' },
+                { nsFieldId: 'memo', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Billable Time Description' }, // forse è più corretto 'item_display'
+                { nsFieldId: 'quantity', mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: null, mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo' },
+                { nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo' },
+                { nsFieldId: 'rate', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo' }, // da mappare dopo ricerca con amount Discount
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
                 //{nsFieldId: null, mapOnFieldId: 'RiferimentoAmministrazione'}, // da estrarre da ricerca su tax codes
-                {nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali'},
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'},
-                {nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber'},
-                {nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean'},
-                {nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean'}
+                { nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali' },
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' },
+                { nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber' },
+                { nsFieldId: 'custcol_4601_witaxapplies', mapOnFieldId: '_IsWHTLine', formatAs: 'Boolean' },
+                { nsFieldId: 'apply', mapOnFieldId: '_IsApplied', formatAs: 'Boolean' }
             ];
         };
         // ++++++++ FUNZIONI DI MAPPATURA SUBLISTS
@@ -2815,7 +2809,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 tranDate = nlapiStringToDate(tranDate);
                 var tranYear = tranDate.getFullYear();
                 is2022Einv = tranYear > 2021;
-            }catch(exc){
+            } catch (exc) {
                 nlapiLogExecution('ERROR', 'isEinv2022', 'An error occured while get transaction date - exc: ' + exc.toString());
             }
 
@@ -2881,16 +2875,16 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
 
                 if (!currentSublistLine.PrezzoUnitario) {
                     //if 2022
-                    if(is2022Einv) {
+                    if (is2022Einv) {
                         var tempPrezzoTotale = currentSublistLine.PrezzoTotale * parseFloat(exchangeRate);
                         currentSublistLine.PrezzoUnitario = tempPrezzoTotale / currentSublistLine.Quantita;
-                    }else{
+                    } else {
                         currentSublistLine.PrezzoUnitario = currentSublistLine.PrezzoTotale / currentSublistLine.Quantita;
                     }//end if 2022
-                    currentSublistLine.PrezzoUnitario = round_number(currentSublistLine.PrezzoUnitario,8);
-                }else{
+                    currentSublistLine.PrezzoUnitario = round_number(currentSublistLine.PrezzoUnitario, 8);
+                } else {
                     //if 2022
-                    if(is2022Einv) {
+                    if (is2022Einv) {
                         var tempPrezzoUnitario = currentSublistLine.PrezzoUnitario * parseFloat(exchangeRate);
                         currentSublistLine.PrezzoUnitario = round_number(tempPrezzoUnitario, 8);
                     }
@@ -2898,7 +2892,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
                 }
 
                 //if 2022
-                if(is2022Einv) {
+                if (is2022Einv) {
                     var tempPrezzoTotale = currentSublistLine.PrezzoTotale * parseFloat(exchangeRate);
                     currentSublistLine.PrezzoTotale = round_number(tempPrezzoTotale, 8);
                 }
@@ -3015,7 +3009,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             try {
                 var tranYear = parseInt(DatiGeneraliDocumento.Data.split('-')[0], 10);
                 is2022Einv = tranYear > 2021;
-            }catch(exc){
+            } catch (exc) {
                 nlapiLogExecution('ERROR', 'isEinv2022', 'An error occured while get transaction date - exc: ' + exc.toString());
             }
 
@@ -3039,7 +3033,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             var Imposta = DatiGeneraliDocumento._HandlingTaxAmount;
             var Imponibile = DatiGeneraliDocumento._HandlingCost;
             //if 2022
-            if(is2022Einv) {
+            if (is2022Einv) {
                 Imponibile = parseFloat(Imponibile) * parseFloat(exchangeRate);
                 Imponibile = parseFloat(Imponibile.toFixed(2));
             }
@@ -3058,7 +3052,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             try {
                 var tranYear = parseInt(DatiGeneraliDocumento.Data.split('-')[0], 10);
                 is2022Einv = tranYear > 2021;
-            }catch(exc){
+            } catch (exc) {
                 nlapiLogExecution('ERROR', 'isEinv2022', 'An error occured while get transaction date - exc: ' + exc.toString());
             }
             var RiepilogoIvaKey = _getRiepilogoIvaKeyFromCurrentLine(CurrentTaxCodeAliquota, DatiGeneraliDocumento._ShippingTaxCodeNatura);
@@ -3083,7 +3077,7 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
             var Imponibile = DatiGeneraliDocumento._ShippingCost;
 
             //if 2022
-            if(is2022Einv) {
+            if (is2022Einv) {
                 Imponibile = parseFloat(Imponibile) * parseFloat(exchangeRate);
                 Imponibile = parseFloat(Imponibile.toFixed(2));
             }
@@ -3258,7 +3252,8 @@ define('IL_EdocumentNumbersExtractor', ['module', 'CLU_Searches_v3', 'CLU_Sublis
         }
     }
 );
-
+// Sembra che la definizione o nome della funzione sia il primo valore del Define ('IL_EInvoiceModel') e gli altri siano la definizione delle variabili.
+// Quindi sembra che ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor', 'module'] corrispondano a (sequenceNumber, eDocumentNumbersExtractor, module)
 define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor', 'module'],
     function (sequenceNumber, eDocumentNumbersExtractor, module) {
 
@@ -3268,27 +3263,29 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
         var uniqueTransactionLine = {};
 
         var isGruppoIva = false;
-
+        nlapiLogExecution('DEBUG', 'IL_EInvoiceModel', 'Ho trovato la funzione');
         var accountNumber = nlapiGetContext().getCompany();
-
+        nlapiLogExecution('DEBUG', 'accountNumber', accountNumber);
         if (accountNumber == '5076993' || accountNumber.indexOf('5076993_') >= 0) {
             //isGruppoIva = true;
         }
-
+        
         var _getTranObjFromRecord2021 = function (Config, tran, subRec, schedScriptHandler) {
             extTran = tran;
             //TODO: aggiungere checkbox nel fw-config per determinare se la fattura PA è attiva o no
             //var ExcludeHandlingCostLines = false;
 
-            //nlapiLogExecution('DEBUG', '_getTranObjFromRecord', 'START');
-            //nlapiLogExecution('AUDIT', '_getTranObjFromRecord', 'Transcation\'s id: ' + tran.transaction.Internalid);
+            nlapiLogExecution('DEBUG', '_getTranObjFromRecord', 'START');
+            nlapiLogExecution('AUDIT', '_getTranObjFromRecord', 'Transcation\'s id: ' + tran.transaction.Internalid);
             var currentTransaction;
+            nlapiLogExecution('DEBUG', 'tran.transaction.TipoDocumento:', tran.transaction.TipoDocumento);
             if (tran.transaction.TipoDocumento == 'CustInvc') {
                 currentTransaction = nlapiLoadRecord('invoice', tran.transaction.Internalid);
             } else {
+                // nlapiLogExecution('DEBUG', 'tran.transaction.TipoDocumento:', '!= CustInvc');
                 currentTransaction = nlapiLoadRecord('creditmemo', tran.transaction.Internalid);
             }
-
+            nlapiLogExecution('DEBUG', 'currentTransaction:', currentTransaction);
             var isDebug = false;
 
             var OverrideRiferimentoNumeroLinea = false;
@@ -3500,7 +3497,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 tran.customer.PECDestinatario = customerRec.getFieldValue('custentity_clu_il_pec') || '';
                 tran.customer.VatRegNumber = customerRec.getFieldValue('vatregnumber') || '';
                 tran.customer.IsPerson = customerRec.getFieldValue('isperson') || '';
-                tran.customer.IdPaese =  customerRec.getFieldValue('billcountry') || tran.transaction.BillCountry || '';
+                tran.customer.IdPaese = customerRec.getFieldValue('billcountry') || tran.transaction.BillCountry || '';
                 tran.customer.InternalId = customerRec.getId();
                 tran.customer.CodiceFiscale = customerRec.getFieldValue('custentity_clu_il1') ? customerRec.getFieldValue('custentity_clu_il1').toUpperCase() : '';
                 tran.customer.Denominazione = customerRec.getFieldValue('companyname') || '';
@@ -3558,12 +3555,12 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 tranObj.FatturaElettronicaHeader.DatiTrasmissione.CodiceDestinatario = formatoTrasmissione == "FPA12" ? tran.transaction.IPACode : tran.transaction.SDICode;
                 tranObj.FatturaElettronicaHeader.DatiTrasmissione.required = ["ProgressivoInvio", "FormatoTrasmissione", "CodiceDestinatario"];
 
-                if(tran.subsidiary.Telefono || tran.subsidiary.Email){
+                if (tran.subsidiary.Telefono || tran.subsidiary.Email) {
                     tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente = {};
-                    if(tran.subsidiary.Telefono){
+                    if (tran.subsidiary.Telefono) {
                         tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente.Telefono = tran.subsidiary.Telefono;
                     }
-                    if(tran.subsidiary.Email){
+                    if (tran.subsidiary.Email) {
                         tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente.Email = tran.subsidiary.Email;
                     }
                 }
@@ -3678,19 +3675,19 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 if (isAutofattura) {
                     tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.Indirizzo = fornitoreAutofattura['address.address1'];
                     tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.Comune = fornitoreAutofattura['address.city'];
-                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT"){
+                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT") {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.CAP = fornitoreAutofattura['address.zipcode'];
                     } else {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.CAP = '00000';
                     }
-                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT"){
+                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT") {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.Provincia;
                     } else {
                         delete tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede['Provincia'];
                     }
                     tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.Nazione = fornitoreAutofattura['address.country'];
                     tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.required = ["Indirizzo", "CAP", "Comune", "Nazione"];
-                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT"){
+                    if (fornitoreAutofattura && fornitoreAutofattura['address.country'] == "IT") {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Sede.required.push("Provincia");
                     }
                 }
@@ -3718,13 +3715,13 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
 
                 if (!isAutofattura && (tran.subsidiary.Telefono || tran.subsidiary.Fax || tran.subsidiary.Email)) {
                     tranObj.FatturaElettronicaHeader.CedentePrestatore.Contatti = {};
-                    if(tran.subsidiary.Telefono){
+                    if (tran.subsidiary.Telefono) {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Contatti.Telefono = tran.subsidiary.Telefono;
                     }
-                    if(tran.subsidiary.Fax){
+                    if (tran.subsidiary.Fax) {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Contatti.Fax = tran.subsidiary.Fax;
                     }
-                    if(tran.subsidiary.Email){
+                    if (tran.subsidiary.Email) {
                         tranObj.FatturaElettronicaHeader.CedentePrestatore.Contatti.Email = tran.subsidiary.Email;
                     }
                     // if (tran.subsidiary.RiferimentoAmministrazione) {
@@ -3783,7 +3780,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 tranObj.FatturaElettronicaHeader.CessionarioCommittente.DatiAnagrafici = {};
                 tranObj.FatturaElettronicaHeader.CessionarioCommittente.DatiAnagrafici.required = [];
                 var skipIdPaeseIdCodice = false;
-                if(tran.customer.IdPaese == "IT") {
+                if (tran.customer.IdPaese == "IT") {
                     if (VatRegNumber.indexOf('8') == 0 || VatRegNumber.indexOf('9') == 0) {
                         skipIdPaeseIdCodice = true;
                     }
@@ -3855,7 +3852,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                     var FiscalRepresVATRegNumb = tran.customer.FiscalRepresVATRegNumb;
                     tranObj.FatturaElettronicaHeader.CessionarioCommittente.RappresentanteFiscale = {};
                     tranObj.FatturaElettronicaHeader.CessionarioCommittente.RappresentanteFiscale.IdFiscaleIVA = {};
-                    tranObj.FatturaElettronicaHeader.CessionarioCommittente.RappresentanteFiscale.IdFiscaleIVA.IdPaese = FiscalRepresVATRegNumb.substring(0,2);
+                    tranObj.FatturaElettronicaHeader.CessionarioCommittente.RappresentanteFiscale.IdFiscaleIVA.IdPaese = FiscalRepresVATRegNumb.substring(0, 2);
 
                     FiscalRepresVATRegNumb = FiscalRepresVATRegNumb ? FiscalRepresVATRegNumb.replace(/^\D{0,2}/g, '') : '';
 
@@ -3906,7 +3903,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
 
                 /******************************************/
                 //IAL3STD-561 FT a privato estero
-                if(tranObj.FatturaElettronicaHeader.CessionarioCommittente.Sede.Nazione != 'IT' && !isAutofattura){
+                if (tranObj.FatturaElettronicaHeader.CessionarioCommittente.Sede.Nazione != 'IT' && !isAutofattura) {
                     var fiscalCode = tran.customer.CodiceFiscale;
                     var paddedCodiceFiscale = '';
                     if (fiscalCode) {
@@ -4015,10 +4012,10 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 //#SALVOFIX
                 var tipoDocumento = "";
                 var regexGetTipoDocumento = /^[^\s]+/g;
-                if(tran.transaction.TipoDocumentoAutofattura && typeof tran.transaction.TipoDocumentoAutofattura != "undefined"){
+                if (tran.transaction.TipoDocumentoAutofattura && typeof tran.transaction.TipoDocumentoAutofattura != "undefined") {
                     tipoDocumento = tran.transaction.TipoDocumentoAutofattura.match(regexGetTipoDocumento);
                 }
-                if(tipoDocumento) {
+                if (tipoDocumento) {
                     tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.TipoDocumento = tipoDocumento;
                 } else if (tran.transaction.TipoDocumento == "CustInvc") {
                     //Invoice
@@ -4043,7 +4040,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 try {
                     var tranYear = parseInt(tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Data.split('-')[0], 10);
                     is2022Einv = tranYear > 2021;
-                }catch(exc){
+                } catch (exc) {
                     nlapiLogExecution('ERROR', 'isEinv2022', 'An error occured while get transaction date - exc: ' + exc.toString());
                 }
 
@@ -4157,8 +4154,8 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 }
 
                 tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale = tran.transaction.TipoDocumento == 'CustInvc' ? 'Fattura' + " - " + tran.transaction.Causale : 'Nota di credito' + " - " + tran.transaction.Causale;
-                if(tran.transaction.TipoDocumentoAutofattura && (tran.transaction.TipoDocumentoAutofattura.indexOf("TD20 Autofattura per regolarizzazione") == 0)){
-                    tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale = tran.transaction.CausaleAutofattura.replace('’','\'');
+                if (tran.transaction.TipoDocumentoAutofattura && (tran.transaction.TipoDocumentoAutofattura.indexOf("TD20 Autofattura per regolarizzazione") == 0)) {
+                    tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale = tran.transaction.CausaleAutofattura.replace('’', '\'');
                 }
 
                 tran.transaction.otherRefNum = nlapiLookupField(tran.transaction.TipoDocumento == 'CustInvc' ? 'invoice' : 'creditmemo', tran.transaction.Internalid, 'otherrefnum');
@@ -4413,14 +4410,14 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                         var protNs = letterOfIntentData[0].getValue('custrecord_clu_lint_second_block_prot_n', 'custbody_clu_lint_letterofintent');
                         var date = letterOfIntentData[0].getValue('custrecord_clu_lint_data_protocoll_telem', 'custbody_clu_lint_letterofintent');
 
-                        if(is2022Einv){//if 2022
+                        if (is2022Einv) {//if 2022
                             var _LetteraIntento = {};
                             _LetteraIntento.TipoDato = 'INTENTO';
                             _LetteraIntento.RiferimentoTesto = (protN ? protN : '') + "-" + (protNs ? protNs : '');
                             _LetteraIntento.RiferimentoData = date ? _formatDate(date, 'Data Protocollo Telematico') : '';
                             datiTransazione.Documento.DettaglioLinee[0].AltriDatiGestionali.push(_LetteraIntento);
                             newCausale = "Dichiar. intento prot. " + (protN ? protN : '') + "-" + (protNs ? protNs : '');
-                        }else{
+                        } else {
                             var _LetteraIntento = {};
                             _LetteraIntento.TipoDato = 'D.Intento';
                             _LetteraIntento.RiferimentoTesto = 'Dichiarazione di Intento';
@@ -4435,7 +4432,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                     //nlapiLogExecution('DEBUG', 'exception', 'Manca il bundle della lettera di intenti.');
                 }
                 // ++++++++ Recupero le informazioni relative alla lettera di intenti...
-                if(newCausale != '') {
+                if (newCausale != '') {
                     var causale = tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale.replace('Fattura - ', '').replace('Nota di credito - ', '');
                     causale = causale + ' - ' + newCausale;
                     tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento['Causale'] = causale;
@@ -4450,7 +4447,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 if (is2022Einv && currency != 'EUR') {//if 2022
                     for (var i = 0; i < tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee.length; i++) {
                         exchRate = parseFloat(exchRate);
-                        if(exchRate == 1){
+                        if (exchRate == 1) {
                             exchRate = exchRate.toFixed(8);
                         }
                         var altriDatiGestione = {};
@@ -4459,11 +4456,11 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                         altriDatiGestione.RiferimentoNumero = exchRate;
                         altriDatiGestione.RiferimentoData = tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Data;
 
-                        if(tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali) {
+                        if (tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali) {
                             if (!Array.isArray(tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali)) {
                                 tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali = [tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali];
                             }
-                        }else{
+                        } else {
                             tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali = [];
                         }
                         tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali.push(altriDatiGestione);
@@ -4775,31 +4772,32 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
                 valid: true
             };
         };
-
+    // AA - funzione figlia di IL_EInvoiceModel che viene richiamata per creare la fattura elettronica:
         var _getXMLEInvoice = function (idTransactionArr, schedScriptHandler) {
 
             var Config = eDocumentNumbersExtractor.LoadConfigFileIfExistent();
-            //nlapiLogExecution('DEBUG', 'Config', JSON.stringify(Config));
+            nlapiLogExecution('DEBUG', 'Config', JSON.stringify(Config));
             var DefaultSSId = 'customsearch_clu_il_einvoice';
 
-            //nlapiLogExecution('DEBUG', 'Config search default', DefaultSSId);
+            nlapiLogExecution('DEBUG', 'Config search default', DefaultSSId);
 
             if (Config) {
 
-                //nlapiLogExecution('DEBUG', 'Config search overrideWithSSID', Config.overrideWithSSID);
+                nlapiLogExecution('DEBUG', 'Config search overrideWithSSID', Config.overrideWithSSID);
 
                 if (typeof Config.overrideWithSSID != 'undefined') {
                     DefaultSSId = Config.overrideWithSSID;
                 }
             }
 
-            //nlapiLogExecution('DEBUG', 'Config search', DefaultSSId);
+            nlapiLogExecution('DEBUG', 'Config search', DefaultSSId);
 
             var src = nlapiLoadSearch(null, DefaultSSId);
             src.addFilter(new nlobjSearchFilter('internalid', null, 'anyof', idTransactionArr));
             var nlSearchResults = _NS.fetchAllSearchResults(src);
+            nlapiLogExecution('DEBUG', 'search results', nlSearchResults);
             var searchResults = _NS.nlSearchResultsToObjectsArray(nlSearchResults, src.getColumns());
-            //nlapiLogExecution('DEBUG', 'searchResults', JSON.stringify(searchResults));
+            // nlapiLogExecution('DEBUG', 'searchResults', JSON.stringify(searchResults));
 
             var transactions = [];
 
@@ -4995,7 +4993,7 @@ define('IL_EInvoiceModel', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtractor',
             return newString
         }
 
-        function orderNodes(payload){
+        function orderNodes(payload) {
             var nodoToOrder = payload.nodoToOrder;
             var keysOrder = payload.keysOrder;
             var currentObj = JSON.parse(JSON.stringify(nodoToOrder));
@@ -5046,21 +5044,21 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // GESTIONE CHE SAREBBE POI DA RIFARE IN ENTRAMBI MODULI
         // MA NEL FRATTEMPO IMPORTANTE E' CHE SIA UGUALE cross modulo
 
-        
-        var getNatures = function(){
-            var customlist_clu_il_naturaSearch = nlapiSearchRecord("customlist_clu_il_natura",null,
+
+        var getNatures = function () {
+            var customlist_clu_il_naturaSearch = nlapiSearchRecord("customlist_clu_il_natura", null,
                 [
-                ], 
+                ],
                 [
-                new nlobjSearchColumn("internalid").setSort(false), 
-                new nlobjSearchColumn("name")
+                    new nlobjSearchColumn("internalid").setSort(false),
+                    new nlobjSearchColumn("name")
                 ]
             );
             customlist_clu_il_naturaSearch
             var nature = {
                 0: ""
             };
-            for(var i= 0; i < customlist_clu_il_naturaSearch.length; i++){
+            for (var i = 0; i < customlist_clu_il_naturaSearch.length; i++) {
                 nature[customlist_clu_il_naturaSearch[i].getValue('internalid')] = customlist_clu_il_naturaSearch[i].getValue('name').split(' ')[0]
             }
             return nature;
@@ -5088,7 +5086,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         var ValueToBeEmailed = null;
 
         // ******** FUNZIONE PER CONVERTIRE LE DATE DI MOTORK (esempio 5/2019)
-        var _castStringToDate = function(stringa, inizio) {
+        var _castStringToDate = function (stringa, inizio) {
             //Il secondo parametro ci indica se il giorno del mese sarà il primo o l'ultimo.
             var dateComponents = stringa.split('/');
             var mese = dateComponents[0];
@@ -5108,7 +5106,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONE PER CONVERTIRE LE DATE DI MOTORK (esempio 5/2019)
 
         // ******** FUNZIONE MAIN
-        var _getDocumentNumericValues = function(currentTransaction, transactionId, isDebug, schedScriptHandler, isRappresentanzaFiscaleConFatturaBivalente){
+        var _getDocumentNumericValues = function (currentTransaction, transactionId, isDebug, schedScriptHandler, isRappresentanzaFiscaleConFatturaBivalente) {
             isDebugGlobal = isDebug;
 
             // get item sublist lines
@@ -5118,7 +5116,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // get multiple shipping routes lines
 
             var Documento = {};
-            if (schedScriptHandler){
+            if (schedScriptHandler) {
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript()
             }
             var transactionTypeSrch = Search.getResults({
@@ -5127,12 +5125,12 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                     new nlobjSearchFilter('internalid', null, 'anyof', transactionId),
                     new nlobjSearchFilter('mainline', null, 'is', 'T')
                 ],
-                cols: [{name: 'type'}, {name: 'internalid'}]
+                cols: [{ name: 'type' }, { name: 'internalid' }]
             });
 
             var transactionType = transactionTypeSrch[0].type;
 
-            switch(transactionType){
+            switch (transactionType) {
                 case 'CustInvc':
                     transactionTypeInternal = 'invoice';
                     break;
@@ -5154,17 +5152,17 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             }
 
             // 1) ESTRAIAMO TUTTI I VALORI DELLE POSSIBILI SUBLIST DI UN DOCUMENTO
-            if (schedScriptHandler){
+            if (schedScriptHandler) {
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript()
             }
             var TransactionRecord;
-            if (!currentTransaction){
+            if (!currentTransaction) {
                 TransactionRecord = nlapiLoadRecord(transactionTypeInternal, transactionId);
             } else {
                 TransactionRecord = currentTransaction;
             }
             nlapiLogExecution('DEBUG', 'TransactionRecord', JSON.stringify(TransactionRecord));
-            
+
             // gestione config locale ambiente: attualmente utilizzato solo per Mazars / cassa previdenza
             var debugConfig = 1;
             var Config = _LoadConfigFileIfExistent();
@@ -5174,33 +5172,33 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
             nlapiLogExecution('DEBUG', 'LocalConfig in _getDocumentNumericValues', JSON.stringify(Config));
 
-            if (Config){
+            if (Config) {
                 LocalConfig = Config;
 
-                if (LocalConfig){
+                if (LocalConfig) {
                     var debugConfig = 1;
                     var currentSubsidiary = TransactionRecord.getFieldValue('subsidiary');
                     var currentSubsidiaryIsEnabledToLocalConfigOverride = true;
 
-                    if (currentSubsidiary){
-                        if(typeof LocalConfig.enabledSubsidiaries != 'undefined'){
+                    if (currentSubsidiary) {
+                        if (typeof LocalConfig.enabledSubsidiaries != 'undefined') {
                             currentSubsidiaryIsEnabledToLocalConfigOverride = LocalConfig.enabledSubsidiaries.indexOf(currentSubsidiary) > -1;
                         }
                     }
 
-                    if(typeof LocalConfig.cassaPrevidenzaIsEnabled != 'undefined'){
-                        if (LocalConfig.cassaPrevidenzaIsEnabled && currentSubsidiaryIsEnabledToLocalConfigOverride){
+                    if (typeof LocalConfig.cassaPrevidenzaIsEnabled != 'undefined') {
+                        if (LocalConfig.cassaPrevidenzaIsEnabled && currentSubsidiaryIsEnabledToLocalConfigOverride) {
                             cassaPrevidenzaConfig = LocalConfig.cassaPrevidenzaConfig;
 
-                            if (typeof cassaPrevidenzaConfig.idColFieldPerIsSubjectToCassaRow != 'undefined'){
-                                if (typeof cassaPrevidenzaConfig.idColFieldPerIsCassaPrevidenzaRow != 'undefined'){
-                                    if (typeof cassaPrevidenzaConfig.tipoCassa != 'undefined'){
-                                        if (typeof cassaPrevidenzaConfig.AlCassa != 'undefined'){
+                            if (typeof cassaPrevidenzaConfig.idColFieldPerIsSubjectToCassaRow != 'undefined') {
+                                if (typeof cassaPrevidenzaConfig.idColFieldPerIsCassaPrevidenzaRow != 'undefined') {
+                                    if (typeof cassaPrevidenzaConfig.tipoCassa != 'undefined') {
+                                        if (typeof cassaPrevidenzaConfig.AlCassa != 'undefined') {
                                             cassaPrevidenzaIsEnabled = true;
 
                                             // se è mazars, funziona al contrario la determinazione delle linee
                                             // loro checckano quelle escluse dalla cassa previdenza
-                                            if (nlapiGetContext().getCompany().indexOf('3592872') > -1){
+                                            if (nlapiGetContext().getCompany().indexOf('3592872') > -1) {
                                                 cassaPrevidenzaWorkInNegative = true;
                                             }
                                         }
@@ -5209,10 +5207,10 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                             }
                         }
                     }
-                    if (typeof LocalConfig.overridedFields != 'undefined'){
-                        if (typeof  LocalConfig.OverrideRiferimentoAmministrazione != 'undefined'){
-                            if (typeof  LocalConfig.overridedFields.IdFieldOverrideRiferimentoAmministrazione != 'undefined'){
-                                if (LocalConfig.overridedFields.IdFieldOverrideRiferimentoAmministrazione){
+                    if (typeof LocalConfig.overridedFields != 'undefined') {
+                        if (typeof LocalConfig.OverrideRiferimentoAmministrazione != 'undefined') {
+                            if (typeof LocalConfig.overridedFields.IdFieldOverrideRiferimentoAmministrazione != 'undefined') {
+                                if (LocalConfig.overridedFields.IdFieldOverrideRiferimentoAmministrazione) {
                                     OverrideRiferimentoAmministrazione = true;
                                     IdFieldOverrideRiferimentoAmministrazione = LocalConfig.overridedFields.IdFieldOverrideRiferimentoAmministrazione;
                                 }
@@ -5224,12 +5222,12 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
             // ESTRAZIONE E MAPPATURA DELLA SUBLIST ITEM
             var FieldsToExtract_ItemsSublist = _getItemsSublistConfig();
-            var ItemsSublist = _getItemsLinesFromSublistId(TransactionRecord,'item', FieldsToExtract_ItemsSublist);
-            var ItemsSublist_AllCols = _getItemsLinesFromSublistId(TransactionRecord,'item', []);
+            var ItemsSublist = _getItemsLinesFromSublistId(TransactionRecord, 'item', FieldsToExtract_ItemsSublist);
+            var ItemsSublist_AllCols = _getItemsLinesFromSublistId(TransactionRecord, 'item', []);
             //aggiungo il campo di testata da mettere solo negli elementi della ItemsSublist (IdFieldToBeEmailed)
-            if (LocalConfig){
-                if (typeof LocalConfig.IdFieldToBeEmailed != 'undefined'){
-                    _.each(ItemsSublist, function(elem){
+            if (LocalConfig) {
+                if (typeof LocalConfig.IdFieldToBeEmailed != 'undefined') {
+                    _.each(ItemsSublist, function (elem) {
                         elem._ToBeEmailed = TransactionRecord.getFieldValue(LocalConfig.IdFieldToBeEmailed);
                     });
                 }
@@ -5238,19 +5236,19 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             nlapiLogExecution('DEBUG', 'einv 2022', 'ItemsSublist: ' + JSON.stringify(ItemsSublist));
 
             var FieldsToExtract_ExpensesSublist = _getExpenseItemsSublistConfig();
-            var ExpensesSublist = _getItemsLinesFromSublistId(TransactionRecord,'expense', FieldsToExtract_ExpensesSublist);
+            var ExpensesSublist = _getItemsLinesFromSublistId(TransactionRecord, 'expense', FieldsToExtract_ExpensesSublist);
             nlapiLogExecution('DEBUG', 'einv 2022', 'ExpensesSublist: ' + JSON.stringify(ExpensesSublist));
-            
+
             var taxCodesId = [];
-            _.each(ItemsSublist, function(elem){
+            _.each(ItemsSublist, function (elem) {
                 var taxCodeId = elem._TaxCodeId;
-                if (taxCodesId.indexOf(taxCodeId) == -1){
+                if (taxCodesId.indexOf(taxCodeId) == -1) {
                     taxCodesId.push(taxCodeId);
                 }
             });
-            _.each(ExpensesSublist, function(elem){
+            _.each(ExpensesSublist, function (elem) {
                 var taxCodeId = elem._TaxCodeId;
-                if (taxCodesId.indexOf(taxCodeId) == -1){
+                if (taxCodesId.indexOf(taxCodeId) == -1) {
                     taxCodesId.push(taxCodeId);
                 }
             });
@@ -5262,7 +5260,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                     ["internalid", "anyof"].concat(taxCodesId)
                 ],
                 [
-                    new nlobjSearchColumn("internalid"), 
+                    new nlobjSearchColumn("internalid"),
                     new nlobjSearchColumn("parent"),
                     new nlobjSearchColumn("custrecord_il_notional_tax_rate"),
                     new nlobjSearchColumn("custrecord_il_rif_normativa_tax_code")
@@ -5284,16 +5282,16 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
             nlapiLogExecution('DEBUG', 'einv taxCodesObj', 'taxCodesObj: ' + JSON.stringify(taxCodesObj));
             var itemSublGrpByTaxId = {};
-            _.each(ItemsSublist, function(elem){
+            _.each(ItemsSublist, function (elem) {
                 var taxCodeId = elem._TaxCodeId;
                 var taxCodeFlds = taxCodesObj[taxCodeId];
                 nlapiLogExecution('DEBUG', 'einv taxCodeFlds', 'taxCodeFlds: ' + JSON.stringify(taxCodeFlds));
                 var notionalTaxRate = '0.00%';
                 elem.rifNormativo = taxCodeFlds.custrecord_il_rif_normativa_tax_code;
-                if(taxCodeFlds.parent){
+                if (taxCodeFlds.parent) {
                     notionalTaxRate = parseFloat(taxCodeFlds.custrecord_il_notional_tax_rate);
                     elem.AliquotaIVA = notionalTaxRate;
-                    if(typeof(itemSublGrpByTaxId[taxCodeFlds.parent]) == 'undefined'){
+                    if (typeof (itemSublGrpByTaxId[taxCodeFlds.parent]) == 'undefined') {
                         itemSublGrpByTaxId[taxCodeFlds.parent] = {};
                         itemSublGrpByTaxId[taxCodeFlds.parent].amounts = [];
                         itemSublGrpByTaxId[taxCodeFlds.parent].taxRate = 0;
@@ -5303,8 +5301,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
                     elem.NaturaId = null;
                     elem.Natura = '';
-                }else{
-                    if(typeof(itemSublGrpByTaxId[taxCodeId]) == 'undefined'){
+                } else {
+                    if (typeof (itemSublGrpByTaxId[taxCodeId]) == 'undefined') {
                         itemSublGrpByTaxId[taxCodeId] = {};
                         itemSublGrpByTaxId[taxCodeId].amounts = [];
                         itemSublGrpByTaxId[taxCodeId].taxRate = 0;
@@ -5313,16 +5311,16 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                     itemSublGrpByTaxId[taxCodeId].taxRate = parseFloat(elem.AliquotaIVA);
                 }
             });
-            _.each(ExpensesSublist, function(elem){
+            _.each(ExpensesSublist, function (elem) {
                 var taxCodeId = elem._TaxCodeId;
                 var taxCodeFlds = taxCodesObj[taxCodeId];
                 nlapiLogExecution('DEBUG', 'einv taxCodeFlds', 'taxCodeFlds: ' + JSON.stringify(taxCodeFlds));
                 var notionalTaxRate = '0.00%';
                 elem.rifNormativo = taxCodeFlds.custrecord_il_rif_normativa_tax_code;
-                if(taxCodeFlds.parent){
+                if (taxCodeFlds.parent) {
                     notionalTaxRate = parseFloat(taxCodeFlds.custrecord_il_notional_tax_rate);
                     elem.AliquotaIVA = notionalTaxRate;
-                    if(typeof(itemSublGrpByTaxId[taxCodeFlds.parent]) == 'undefined'){
+                    if (typeof (itemSublGrpByTaxId[taxCodeFlds.parent]) == 'undefined') {
                         itemSublGrpByTaxId[taxCodeFlds.parent] = {};
                         itemSublGrpByTaxId[taxCodeFlds.parent].amounts = [];
                         itemSublGrpByTaxId[taxCodeFlds.parent].taxRate = 0;
@@ -5332,8 +5330,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
                     elem.NaturaId = null;
                     elem.Natura = '';
-                }else{
-                    if(typeof(itemSublGrpByTaxId[taxCodeId]) == 'undefined'){
+                } else {
+                    if (typeof (itemSublGrpByTaxId[taxCodeId]) == 'undefined') {
                         itemSublGrpByTaxId[taxCodeId] = {};
                         itemSublGrpByTaxId[taxCodeId].amounts = [];
                         itemSublGrpByTaxId[taxCodeId].taxRate = 0;
@@ -5344,8 +5342,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             });
             nlapiLogExecution('DEBUG', 'einv 2022', 'itemSublGrpByTaxId: ' + JSON.stringify(itemSublGrpByTaxId));
             var imponibileImporto = 0;
-            _.each(itemSublGrpByTaxId, function(taxCodeData, taxCodeId){
-                var amount = _.reduce(taxCodeData.amounts, function(accum, amount){return accum + amount});
+            _.each(itemSublGrpByTaxId, function (taxCodeData, taxCodeId) {
+                var amount = _.reduce(taxCodeData.amounts, function (accum, amount) { return accum + amount });
                 var taxRate = taxCodeData.taxRate;
 
                 imponibileImporto += amount + ((amount * taxRate) / 100);
@@ -5359,7 +5357,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // si appoggia su una ricerca salvata mettendo come unico filtro ID della transazione
             // qualunque colonna aggiunta alla transazione, è una colonna accessibile dalla quale posso prendere valori e aggiungerli alla linea della sublist
             // configurando la variabile FieldsToGetFromSrc
-            if (schedScriptHandler){
+            if (schedScriptHandler) {
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript()
             }
             var transactionDetailsSrch = Search.getResults({
@@ -5369,7 +5367,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 ]
             });
 
-            if (schedScriptHandler){
+            if (schedScriptHandler) {
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript()
             }
             var transactionTaxLinesSrch = Search.getResults({
@@ -5382,8 +5380,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // check if all tax codes with aliquota 0% have mandatory field (natura) valued
             // e per tutti i tax codes prendere is Split / is Cash
             var DatiRiepilogoFromTaxLines = {};
-            _.each(transactionTaxLinesSrch, function(transactionTaxLine){
-                var NaturaId =  transactionTaxLine.taxItem_custrecord_clu_il_natura;
+            _.each(transactionTaxLinesSrch, function (transactionTaxLine) {
+                var NaturaId = transactionTaxLine.taxItem_custrecord_clu_il_natura;
                 var TaxRateString = transactionTaxLine.taxItem_rate;
                 var TaxRiferimentoNormativo = transactionTaxLine.taxItem_custrecord_il_rif_normativa_tax_code;
                 var TaxRate = parseFloat(TaxRateString);
@@ -5393,20 +5391,20 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 var notionalTaxRate = transactionTaxLine.taxItem_custrecord_il_notional_tax_rate;
                 var parentTaxCodeId = transactionTaxLine.taxItem_parent;
 
-                if(notionalTaxRate != ''){
+                if (notionalTaxRate != '') {
                     notionalTaxRate = parseFloat(notionalTaxRate);
                     TaxRate = notionalTaxRate;
-                    if(TaxRate == 0) {
+                    if (TaxRate == 0) {
                         var notionalTaxCodeNature = nlapiLookupField('salestaxitem', parentTaxCodeId, 'custrecord_clu_il_natura');
                         NaturaId = notionalTaxCodeNature;
-                    }else{
+                    } else {
                         NaturaId = null;
                     }
                     TaxId = parentTaxCodeId;
 
                     var amount = 0;
-                    if(itemSublGrpByTaxId[TaxId]){
-                        amount = _.reduce(itemSublGrpByTaxId[TaxId].amounts, function(accum, amount){return accum + amount});
+                    if (itemSublGrpByTaxId[TaxId]) {
+                        amount = _.reduce(itemSublGrpByTaxId[TaxId].amounts, function (accum, amount) { return accum + amount });
                     }
 
                     TaxAmount = (amount * notionalTaxRate) / 100;
@@ -5415,15 +5413,15 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 nlapiLogExecution('DEBUG', 'einv 2022', 'TaxRiferimentoNormativo: ' + TaxRiferimentoNormativo);
 
 
-                if (!(TaxRate > 0) && (!NaturaId || !TaxRiferimentoNormativo)){
-                    throw 'Trovato un tax code con aliquota pari a 0.00 e senza natura o riferimento normativo valorizzati: Tax Code (ID '+ TaxId +') ' + TaxName + ' natura (ID): ' + NaturaId + ' riferimento normativo: ' + TaxRiferimentoNormativo
+                if (!(TaxRate > 0) && (!NaturaId || !TaxRiferimentoNormativo)) {
+                    throw 'Trovato un tax code con aliquota pari a 0.00 e senza natura o riferimento normativo valorizzati: Tax Code (ID ' + TaxId + ') ' + TaxName + ' natura (ID): ' + NaturaId + ' riferimento normativo: ' + TaxRiferimentoNormativo
                 }
 
                 var Natura = NATURA_CODES[NaturaId];
 
                 var RiepilogoIvaKey = _getRiepilogoIvaKeyFromCurrentLine(TaxRate, Natura, TaxId);
 
-                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] == 'undefined'){
+                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] == 'undefined') {
                     DatiRiepilogoFromTaxLines[RiepilogoIvaKey] = {};
                     DatiRiepilogoFromTaxLines[RiepilogoIvaKey].Imposta = 0;
                 }
@@ -5437,8 +5435,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 // il valore è negativo in una invoice e positivo in una credit memo (quindi concetti invertiti).
                 // per questo motivo è lecito cambiare sempre il segno in caso di credit memo
 
-                if (transactionTypeInternal == 'creditmemo' || transactionTypeInternal == 'vendorcredit' ){
-                    TaxAmount = TaxAmount *-1;
+                if (transactionTypeInternal == 'creditmemo' || transactionTypeInternal == 'vendorcredit') {
+                    TaxAmount = TaxAmount * -1;
                 }
 
                 DatiRiepilogoFromTaxLines[RiepilogoIvaKey].Imposta += TaxAmount;
@@ -5449,26 +5447,28 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             var transactionTaxLinesSrch_GrpByTaxCODEID = _.indexBy(transactionTaxLinesSrch, 'taxcode');
 
 
-            var FieldsToGetFromSrc =[{nsFieldId: 'linesequencenumber', mapOnFieldId: 'NumeroLinea', formatAs: 'IntNumber'},
-                {nsFieldId: 'item_type', mapOnFieldId: '_ItemType'},
-                {nsFieldId: 'taxItem_custrecord_clu_il_natura', mapOnFieldId: 'NaturaId', formatAs: 'IntNumber'},
-                {nsFieldId: 'taxItem_custrecord_clu_il18', mapOnFieldId: 'isCashBasis', formatAs: 'Boolean'},
-                {nsFieldId: 'taxItem_custrecord_clu_il19', mapOnFieldId: 'isSplitPayment', formatAs: 'Boolean'},
-                {nsFieldId: 'taxItem_custrecord_clu_il_natura_text', mapOnFieldId: 'Natura', evaluateByCallback: function(SublistLine) {
+            var FieldsToGetFromSrc = [{ nsFieldId: 'linesequencenumber', mapOnFieldId: 'NumeroLinea', formatAs: 'IntNumber' },
+            { nsFieldId: 'item_type', mapOnFieldId: '_ItemType' },
+            { nsFieldId: 'taxItem_custrecord_clu_il_natura', mapOnFieldId: 'NaturaId', formatAs: 'IntNumber' },
+            { nsFieldId: 'taxItem_custrecord_clu_il18', mapOnFieldId: 'isCashBasis', formatAs: 'Boolean' },
+            { nsFieldId: 'taxItem_custrecord_clu_il19', mapOnFieldId: 'isSplitPayment', formatAs: 'Boolean' },
+            {
+                nsFieldId: 'taxItem_custrecord_clu_il_natura_text', mapOnFieldId: 'Natura', evaluateByCallback: function (SublistLine) {
 
-                        var NaturaId = SublistLine.NaturaId;
+                    var NaturaId = SublistLine.NaturaId;
 
-                        if (NaturaId){
-                            if (NaturaId > 0){
-                                return NATURA_CODES[NaturaId];
-                            } else {
-                                return ''
-                            }
+                    if (NaturaId) {
+                        if (NaturaId > 0) {
+                            return NATURA_CODES[NaturaId];
                         } else {
                             return ''
                         }
+                    } else {
+                        return ''
+                    }
 
-                    }}
+                }
+            }
             ]; // capire cosa sia da indicare nel documento
             // 2) ESTRAZIONE CAMPI DEL TRACCIATO CHE NON SONO DISPONIBILI SU TRANSAZIONE MA DEVONO ESSERE ESRTATTI DA RICERCA
 
@@ -5490,13 +5490,13 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // IN QUANTO tra le altre cose vengono anche determinate le linee di WHT Tax Line
 
             Documento.DatiGeneraliDocumento._WHTAmount = __WHTAmount;
-            if (__WHTAmount > 0 && transactionTypeInternal == 'creditmemo'){
+            if (__WHTAmount > 0 && transactionTypeInternal == 'creditmemo') {
                 throw 'Utilizzo di ritenuta acconto in Credit Memo non consentito. Rimuoverlo per proseguire'
             }
             // RITENUTA ACCONTO
             var isOW = (nlapiGetContext().getSetting('FEATURE', 'SUBSIDIARIES') == 'T');
             var isMulticurrency = (nlapiGetContext().getSetting('FEATURE', 'MULTICURRENCY') === 'T');
-            if(isMulticurrency) {
+            if (isMulticurrency) {
                 var currencyId = TransactionRecord.getFieldValue('currency');
                 var currencyText = nlapiLookupField('currency', currencyId, 'symbol');
                 Documento.DatiGeneraliDocumento.Divisa = currencyText;
@@ -5510,32 +5510,32 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // questa gestione è parametrica e guidata dal config (LocalConfig) in quanto è una customizzazione cliente
             // con ID cliente e non inclusa nello IAL. In questo modo, sarà anche implementabile nei casi futuri su altre customizzazioni cliente
             //nlapiLogExecution('DEBUG', '_CassaPrevidenza.AliquotaIVA', JSON.stringify(_CassaPrevidenza.AliquotaIVA));
-            if (_CassaPrevidenza.AliquotaIVA != null){
+            if (_CassaPrevidenza.AliquotaIVA != null) {
                 Documento.DatiGeneraliDocumento.CassaPrevidenza = _CassaPrevidenza;
                 Documento.DatiGeneraliDocumento.CassaPrevidenza.ImponibileCassa = Documento.DatiGeneraliDocumento.CassaPrevidenza.ImponibileCassa.toFixed(2);
                 Documento.DatiGeneraliDocumento.CassaPrevidenza.ImportoContributoCassa = Documento.DatiGeneraliDocumento.CassaPrevidenza.ImportoContributoCassa.toFixed(2);
                 Documento.DatiGeneraliDocumento.CassaPrevidenza.AliquotaIVA = Documento.DatiGeneraliDocumento.CassaPrevidenza.AliquotaIVA.toFixed(2);
-                if(OverrideRiferimentoAmministrazione == true) {
-                        Documento.DatiGeneraliDocumento.CassaPrevidenza.RiferimentoAmministrazione = TransactionRecord.getFieldValue(IdFieldOverrideRiferimentoAmministrazione);
+                if (OverrideRiferimentoAmministrazione == true) {
+                    Documento.DatiGeneraliDocumento.CassaPrevidenza.RiferimentoAmministrazione = TransactionRecord.getFieldValue(IdFieldOverrideRiferimentoAmministrazione);
                 }
             }
 
             //Documento.DatiGeneraliDocumento.ImportoTotaleDocumento = !isNaN(parseFloat(TransactionRecord.getFieldValue('total')))?parseFloat(TransactionRecord.getFieldValue('total')):0;
             Documento.DatiGeneraliDocumento.ImportoTotaleDocumento = imponibileImporto.toFixed(2);
-            Documento.DatiGeneraliDocumento._TaxTotal = !isNaN(parseFloat(TransactionRecord.getFieldValue('taxtotal')))?parseFloat(TransactionRecord.getFieldValue('taxtotal')):0;
-            Documento.DatiGeneraliDocumento._SubtotalNoShippingNoHandling = !isNaN(parseFloat(TransactionRecord.getFieldValue('subtotal')))?parseFloat(TransactionRecord.getFieldValue('subtotal')):0;
+            Documento.DatiGeneraliDocumento._TaxTotal = !isNaN(parseFloat(TransactionRecord.getFieldValue('taxtotal'))) ? parseFloat(TransactionRecord.getFieldValue('taxtotal')) : 0;
+            Documento.DatiGeneraliDocumento._SubtotalNoShippingNoHandling = !isNaN(parseFloat(TransactionRecord.getFieldValue('subtotal'))) ? parseFloat(TransactionRecord.getFieldValue('subtotal')) : 0;
 
             // GESTIONE HANDLING COSTS
-            Documento.DatiGeneraliDocumento._HandlingCost = !isNaN(parseFloat(TransactionRecord.getFieldValue('althandlingcost')))?parseFloat(TransactionRecord.getFieldValue('althandlingcost')):0;
-            Documento.DatiGeneraliDocumento._HandlingTaxAmount = !isNaN(parseFloat(TransactionRecord.getFieldValue('handlingtax1amt')))?parseFloat(TransactionRecord.getFieldValue('handlingtax1amt')):0;
-            Documento.DatiGeneraliDocumento._HandlingAliquota = !isNaN(parseFloat(TransactionRecord.getFieldValue('handlingtax1rate')))?parseFloat(TransactionRecord.getFieldValue('handlingtax1rate')):-1;
-            Documento.DatiGeneraliDocumento._HandlingTaxCodeId = !isNaN(parseInt(TransactionRecord.getFieldValue('handlingtaxcode')))?parseInt(TransactionRecord.getFieldValue('handlingtaxcode')):-1;
+            Documento.DatiGeneraliDocumento._HandlingCost = !isNaN(parseFloat(TransactionRecord.getFieldValue('althandlingcost'))) ? parseFloat(TransactionRecord.getFieldValue('althandlingcost')) : 0;
+            Documento.DatiGeneraliDocumento._HandlingTaxAmount = !isNaN(parseFloat(TransactionRecord.getFieldValue('handlingtax1amt'))) ? parseFloat(TransactionRecord.getFieldValue('handlingtax1amt')) : 0;
+            Documento.DatiGeneraliDocumento._HandlingAliquota = !isNaN(parseFloat(TransactionRecord.getFieldValue('handlingtax1rate'))) ? parseFloat(TransactionRecord.getFieldValue('handlingtax1rate')) : -1;
+            Documento.DatiGeneraliDocumento._HandlingTaxCodeId = !isNaN(parseInt(TransactionRecord.getFieldValue('handlingtaxcode'))) ? parseInt(TransactionRecord.getFieldValue('handlingtaxcode')) : -1;
             Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID = '';
             Documento.DatiGeneraliDocumento._HandlingTaxCodeNatura = '';
             Documento.DatiGeneraliDocumento._HandlingTaxCodeIsSplitPayment = false;
             Documento.DatiGeneraliDocumento._HandlingTaxCodeIsCashBasis = false;
 
-            if (typeof transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._HandlingTaxCodeId] != 'undefined'){
+            if (typeof transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._HandlingTaxCodeId] != 'undefined') {
 
 
                 Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID = transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._HandlingTaxCodeId].taxItem_custrecord_clu_il_natura;
@@ -5543,31 +5543,31 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 Documento.DatiGeneraliDocumento._HandlingTaxCodeIsSplitPayment = transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._HandlingTaxCodeId].taxItem_custrecord_clu_il19 == 'T';
 
 
-                if (!isNaN(parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID,10))){
-                    Documento.DatiGeneraliDocumento._HandlingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID,10)];
-                    Documento.DatiGeneraliDocumento._HandlingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID,10)];
+                if (!isNaN(parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID, 10))) {
+                    Documento.DatiGeneraliDocumento._HandlingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID, 10)];
+                    Documento.DatiGeneraliDocumento._HandlingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._HandlingTaxCodeNaturaID, 10)];
                 }
             }
             // GESTIONE HANDLING COSTS
 
             // GESTIONE SHIPPING COSTS
-            Documento.DatiGeneraliDocumento._ShippingCost = !isNaN(parseFloat(TransactionRecord.getFieldValue('altshippingcost')))?parseFloat(TransactionRecord.getFieldValue('altshippingcost')):0;
-            Documento.DatiGeneraliDocumento._ShippingTaxAmount = !isNaN(parseFloat(TransactionRecord.getFieldValue('shippingtax1amt')))?parseFloat(TransactionRecord.getFieldValue('shippingtax1amt')):0;
-            Documento.DatiGeneraliDocumento._ShippingAliquota = !isNaN(parseFloat(TransactionRecord.getFieldValue('shippingtax1rate')))?parseFloat(TransactionRecord.getFieldValue('shippingtax1rate')):-1;
-            Documento.DatiGeneraliDocumento._ShippingTaxCodeId = !isNaN(parseInt(TransactionRecord.getFieldValue('shippingtaxcode')))?parseInt(TransactionRecord.getFieldValue('shippingtaxcode')):-1;
+            Documento.DatiGeneraliDocumento._ShippingCost = !isNaN(parseFloat(TransactionRecord.getFieldValue('altshippingcost'))) ? parseFloat(TransactionRecord.getFieldValue('altshippingcost')) : 0;
+            Documento.DatiGeneraliDocumento._ShippingTaxAmount = !isNaN(parseFloat(TransactionRecord.getFieldValue('shippingtax1amt'))) ? parseFloat(TransactionRecord.getFieldValue('shippingtax1amt')) : 0;
+            Documento.DatiGeneraliDocumento._ShippingAliquota = !isNaN(parseFloat(TransactionRecord.getFieldValue('shippingtax1rate'))) ? parseFloat(TransactionRecord.getFieldValue('shippingtax1rate')) : -1;
+            Documento.DatiGeneraliDocumento._ShippingTaxCodeId = !isNaN(parseInt(TransactionRecord.getFieldValue('shippingtaxcode'))) ? parseInt(TransactionRecord.getFieldValue('shippingtaxcode')) : -1;
             Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID = '';
             Documento.DatiGeneraliDocumento._ShippingTaxCodeNatura = '';
             Documento.DatiGeneraliDocumento._ShippingTaxCodeIsSplitPayment = false;
             Documento.DatiGeneraliDocumento._ShippingTaxCodeIsCashBasis = false;
 
-            if (typeof transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._ShippingTaxCodeId] != 'undefined'){
+            if (typeof transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._ShippingTaxCodeId] != 'undefined') {
 
                 Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID = transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._ShippingTaxCodeId].taxItem_custrecord_clu_il_natura;
                 Documento.DatiGeneraliDocumento._ShippingTaxCodeIsCashBasis = transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._ShippingTaxCodeId].taxItem_custrecord_clu_il18 == 'T';
                 Documento.DatiGeneraliDocumento._ShippingTaxCodeIsSplitPayment = transactionTaxLinesSrch_GrpByTaxCODEID[Documento.DatiGeneraliDocumento._ShippingTaxCodeId].taxItem_custrecord_clu_il19 == 'T';
 
-                if (!isNaN(parseInt(Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID,10))){
-                    Documento.DatiGeneraliDocumento._ShippingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID,10)];
+                if (!isNaN(parseInt(Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID, 10))) {
+                    Documento.DatiGeneraliDocumento._ShippingTaxCodeNatura = NATURA_CODES[parseInt(Documento.DatiGeneraliDocumento._ShippingTaxCodeNaturaID, 10)];
                 }
             }
             // GESTIONE SHIPPING COSTS
@@ -5580,23 +5580,23 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             // RAGGRUPPARE I VALORI PER OGNI TAX CODE PER OTTENERE I DATI RIEPILOGO
             var DatiRiepilogo = {};
             nlapiLogExecution('DEBUG', 'ItemsSublist before eval', JSON.stringify(ItemsSublist));
-            _evaluateDatiRiepilogoFromSublist(DatiRiepilogo,ItemsSublist);
-            _evaluateDatiRiepilogoFromSublist(DatiRiepilogo,ExpensesSublist);
+            _evaluateDatiRiepilogoFromSublist(DatiRiepilogo, ItemsSublist);
+            _evaluateDatiRiepilogoFromSublist(DatiRiepilogo, ExpensesSublist);
 
             var _EvaluatedVatTotal = 0;
             var _EvaluatedAmountTotal = 0;
             nlapiLogExecution('DEBUG', 'einv 2022', 'DatiRiepilogoFromTaxLines: ' + JSON.stringify(DatiRiepilogoFromTaxLines));
-            for (var RiepilogoIvaKey in DatiRiepilogo){
+            for (var RiepilogoIvaKey in DatiRiepilogo) {
                 nlapiLogExecution('DEBUG', 'einv 2022', 'RiepilogoIvaKey: ' + RiepilogoIvaKey);
 
                 var currentAliquotaIvaData = DatiRiepilogo[RiepilogoIvaKey];
 
 
-                var Imponibile = !isNaN(currentAliquotaIvaData.Imponibile)?currentAliquotaIvaData.Imponibile:0;
-                var SpeseAccessorie = !isNaN(currentAliquotaIvaData.SpeseAccessorie)?currentAliquotaIvaData.SpeseAccessorie:0;
-                var Imposta = !isNaN(currentAliquotaIvaData.Imposta)?currentAliquotaIvaData.Imposta:0;
+                var Imponibile = !isNaN(currentAliquotaIvaData.Imponibile) ? currentAliquotaIvaData.Imponibile : 0;
+                var SpeseAccessorie = !isNaN(currentAliquotaIvaData.SpeseAccessorie) ? currentAliquotaIvaData.SpeseAccessorie : 0;
+                var Imposta = !isNaN(currentAliquotaIvaData.Imposta) ? currentAliquotaIvaData.Imposta : 0;
 
-                if (SpeseAccessorie>0){
+                if (SpeseAccessorie > 0) {
                     var debugSpeseAccessiore = 1;
                 }
 
@@ -5607,53 +5607,53 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 var Arrotondamento = 0;
                 var RiferimentoNormativo = '';
 
-                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] != 'undefined' ){
+                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] != 'undefined') {
                     RiferimentoNormativo = DatiRiepilogoFromTaxLines[RiepilogoIvaKey].RiferimentoNormativo;
                 }
-                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] != 'undefined' && evaluateArrotondamento){
-                    var FromLinesImposta = round_number(Imposta,2);
-                    var FromTaxGLLinesImposta = round_number(DatiRiepilogoFromTaxLines[RiepilogoIvaKey].Imposta,2);
+                if (typeof DatiRiepilogoFromTaxLines[RiepilogoIvaKey] != 'undefined' && evaluateArrotondamento) {
+                    var FromLinesImposta = round_number(Imposta, 2);
+                    var FromTaxGLLinesImposta = round_number(DatiRiepilogoFromTaxLines[RiepilogoIvaKey].Imposta, 2);
                     var differenzaIVA_Calcolata_LettaDaGL = (FromLinesImposta - FromTaxGLLinesImposta);
-                    if (Math.abs(differenzaIVA_Calcolata_LettaDaGL) >= SogliaPossibileArrotondamento_Iva){
+                    if (Math.abs(differenzaIVA_Calcolata_LettaDaGL) >= SogliaPossibileArrotondamento_Iva) {
                         Arrotondamento = Math.abs(differenzaIVA_Calcolata_LettaDaGL);
                     }
                 }
-                if(currentAliquotaIvaData.taxCodeAliquota>0){
+                if (currentAliquotaIvaData.taxCodeAliquota > 0) {
                     delete currentAliquotaIvaData.Natura;
                 }
 
-                if (currentAliquotaIvaData.Natura){
+                if (currentAliquotaIvaData.Natura) {
                     //DatiRiepilogoObj.Natura = currentAliquotaIvaData.Natura;
 
                     DatiRiepilogoObj = {
-                        AliquotaIVA: currentAliquotaIvaData.taxCodeAliquota?currentAliquotaIvaData.taxCodeAliquota:0,
+                        AliquotaIVA: currentAliquotaIvaData.taxCodeAliquota ? currentAliquotaIvaData.taxCodeAliquota : 0,
                         Natura: currentAliquotaIvaData.Natura,
-                        SpeseAccessorie: currentAliquotaIvaData.SpeseAccessorie?currentAliquotaIvaData.SpeseAccessorie:0,
-                        Arrotondamento: Arrotondamento?Arrotondamento:0,
-                        ImponibileImporto: Imponibile?Imponibile:0,
-                        Imposta: Imposta?Imposta:0
+                        SpeseAccessorie: currentAliquotaIvaData.SpeseAccessorie ? currentAliquotaIvaData.SpeseAccessorie : 0,
+                        Arrotondamento: Arrotondamento ? Arrotondamento : 0,
+                        ImponibileImporto: Imponibile ? Imponibile : 0,
+                        Imposta: Imposta ? Imposta : 0
                     };
 
                     //Gestione Bivalente
                     nlapiLogExecution('DEBUG', 'DatiRiepilogoObj.AliquotaIVA', JSON.stringify(DatiRiepilogoObj.AliquotaIVA));
-                    if (isRappresentanzaFiscaleConFatturaBivalente && DatiRiepilogoObj.AliquotaIVA==0) {
+                    if (isRappresentanzaFiscaleConFatturaBivalente && DatiRiepilogoObj.AliquotaIVA == 0) {
                         DatiRiepilogoObj.Imposta = 0;
                     }
                     //end Gestione Bivalente
 
                 } else {
                     var DatiRiepilogoObj = {
-                        AliquotaIVA: currentAliquotaIvaData.taxCodeAliquota?currentAliquotaIvaData.taxCodeAliquota:0,
-                        SpeseAccessorie: currentAliquotaIvaData.SpeseAccessorie?currentAliquotaIvaData.SpeseAccessorie:0,
-                        Arrotondamento: Arrotondamento?Arrotondamento:0,
-                        ImponibileImporto: Imponibile?Imponibile:0,
-                        Imposta: Imposta?Imposta:0
+                        AliquotaIVA: currentAliquotaIvaData.taxCodeAliquota ? currentAliquotaIvaData.taxCodeAliquota : 0,
+                        SpeseAccessorie: currentAliquotaIvaData.SpeseAccessorie ? currentAliquotaIvaData.SpeseAccessorie : 0,
+                        Arrotondamento: Arrotondamento ? Arrotondamento : 0,
+                        ImponibileImporto: Imponibile ? Imponibile : 0,
+                        Imposta: Imposta ? Imposta : 0
                     };
                 }
 
                 //if 2022
-                var imposta = ((parseFloat(DatiRiepilogoObj.ImponibileImporto) * parseFloat(DatiRiepilogoObj.AliquotaIVA))/100);
-                if(isNaN(imposta)){
+                var imposta = ((parseFloat(DatiRiepilogoObj.ImponibileImporto) * parseFloat(DatiRiepilogoObj.AliquotaIVA)) / 100);
+                if (isNaN(imposta)) {
                     imposta = 0;
                 }
                 DatiRiepilogoObj.Imposta = imposta;
@@ -5668,11 +5668,11 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
                 var EsigibilitaIVA = _getEsigibilitaIVA(currentAliquotaIvaData._isSplitPayment, currentAliquotaIvaData._isCashBasis, currentAliquotaIvaData.Natura)
 
-                if (EsigibilitaIVA){
+                if (EsigibilitaIVA) {
                     DatiRiepilogoObj.EsigibilitaIVA = EsigibilitaIVA
                 }
 
-                if (currentAliquotaIvaData.taxCodeAliquota == 0 && currentAliquotaIvaData.RiferimentoNormativo){
+                if (currentAliquotaIvaData.taxCodeAliquota == 0 && currentAliquotaIvaData.RiferimentoNormativo) {
                     DatiRiepilogoObj.RiferimentoNormativo = currentAliquotaIvaData.RiferimentoNormativo
                 }
                 nlapiLogExecution('DEBUG', 'einv 2022', 'DatiRiepilogoObj: ' + JSON.stringify(DatiRiepilogoObj));
@@ -5686,9 +5686,9 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             Documento.DatiGeneraliDocumento._EvaluatedAmountTotal = _EvaluatedAmountTotal;
             Documento.DatiGeneraliDocumento._EvaluatedImportoTotaleDocumento = _EvaluatedImportoTotaleDocumento;
 
-            var _DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento = round_number(Documento.DatiGeneraliDocumento._EvaluatedImportoTotaleDocumento,2) - round_number(Documento.DatiGeneraliDocumento.ImportoTotaleDocumento,2);
+            var _DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento = round_number(Documento.DatiGeneraliDocumento._EvaluatedImportoTotaleDocumento, 2) - round_number(Documento.DatiGeneraliDocumento.ImportoTotaleDocumento, 2);
 
-            if (Math.abs(_DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento) >= SogliaPossibileArrotondamento_Documento){
+            if (Math.abs(_DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento) >= SogliaPossibileArrotondamento_Documento) {
                 Documento.DatiGeneraliDocumento._Arrotondamento = _DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento;
             }
             Documento.DatiGeneraliDocumento._DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento = _DifferenceFrom_ReadFromTransactionTotaleDocumento_and_EvaluatedImportoTotaleDocumento;
@@ -5711,22 +5711,22 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
             var DiscountItem = TransactionRecord.getFieldValue('discountitem');
 
-            if (DiscountItem){
+            if (DiscountItem) {
                 var DiscountRate_IsPercent = TransactionRecord.getFieldValue('discountrate').indexOf('%') > -1;
                 var DiscountRate = parseFloat(TransactionRecord.getFieldValue('discountrate'));
-                var DiscountTotal =  parseFloat(TransactionRecord.getFieldValue('discounttotal'));
+                var DiscountTotal = parseFloat(TransactionRecord.getFieldValue('discounttotal'));
 
                 Documento.DatiGeneraliDocumento.ScontoMaggiorazione = {};
 
-                if (DiscountRate < 0){
+                if (DiscountRate < 0) {
                     Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Tipo = 'SC';
                 } else {
                     Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Tipo = 'MG';
                 }
 
-                if (DiscountRate_IsPercent){
+                if (DiscountRate_IsPercent) {
                     Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Percentuale = DiscountRate.toFixed(2);
-                    if (Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Percentuale<0){ //la percentuale deve essere positiva
+                    if (Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Percentuale < 0) { //la percentuale deve essere positiva
                         Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Percentuale = (-1 * Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Percentuale).toFixed(2);
                     }
                     Documento.DatiGeneraliDocumento.ScontoMaggiorazione.Importo = DiscountTotal.toFixed(2);
@@ -5750,24 +5750,24 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
             nlapiLogExecution('DEBUG', 'einv2022', 'transcationType: ' + transactionType);
 
-            if(transactionType == 'VendCred'){
+            if (transactionType == 'VendCred') {
                 nlapiLogExecution('DEBUG', 'einv2022', 'Documento.DatiGeneraliDocumento.ImportoTotaleDocumento: ' + Documento.DatiGeneraliDocumento.ImportoTotaleDocumento);
                 Documento.DatiGeneraliDocumento.ImportoTotaleDocumento = (parseFloat(Documento.DatiGeneraliDocumento.ImportoTotaleDocumento) * -1).toFixed(2);
                 nlapiLogExecution('DEBUG', 'einv2022', 'Documento.DatiGeneraliDocumento.ImportoTotaleDocumento: ' + Documento.DatiGeneraliDocumento.ImportoTotaleDocumento);
-                _.each(Documento.DettaglioLinee, function(linea){
+                _.each(Documento.DettaglioLinee, function (linea) {
                     linea.PrezzoUnitario = (parseFloat(linea.PrezzoUnitario) * -1).toFixed(2);
                     linea.PrezzoTotale = (parseFloat(linea.PrezzoTotale) * -1).toFixed(2);
-                    if(linea.ScontoMaggiorazione) {
+                    if (linea.ScontoMaggiorazione) {
                         linea.ScontoMaggiorazione.Importo = (parseFloat(linea.ScontoMaggiorazione.Importo) * -1).toFixed(2);
                     }
                 });
-                _.each(Documento.DatiRiepilogo, function(linea){
+                _.each(Documento.DatiRiepilogo, function (linea) {
                     linea.ImponibileImporto = (parseFloat(linea.ImponibileImporto) * -1).toFixed(2);
                     linea.Imposta = (parseFloat(linea.Imposta) * -1).toFixed(2);
                 });
             }
 
-            if (isDebug){
+            if (isDebug) {
                 return {
                     debugData: {
                         ItemsSublist: ItemsSublist,
@@ -5792,69 +5792,69 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONE MAIN
 
         // ******** FUNZIONE PER CREAZIONE DETTAGLIO LINEE
-        var _addSublistToDettaglioLinee = function(Sublist, DettaglioLinee, transactionRecord, isRappresentanzaFiscaleConFatturaBivalente){
+        var _addSublistToDettaglioLinee = function (Sublist, DettaglioLinee, transactionRecord, isRappresentanzaFiscaleConFatturaBivalente) {
             var CurrentSublistLine;
             var exchangeRate = transactionRecord.getFieldValue('exchangerate');
             var isOW = (nlapiGetContext().getSetting('FEATURE', 'SUBSIDIARIES') === 'T');
-            for (var iCountCurrentSublistItems = 0; iCountCurrentSublistItems < Sublist.length; iCountCurrentSublistItems++){
+            for (var iCountCurrentSublistItems = 0; iCountCurrentSublistItems < Sublist.length; iCountCurrentSublistItems++) {
                 CurrentSublistLine = Sublist[iCountCurrentSublistItems];
 
                 var Linea = {};
                 var SpiralitBolloRequestIsEnabled = false;
-                if (LocalConfig){
-                    if (typeof LocalConfig.overridedFields != 'undefined'){
-                        if (typeof LocalConfig.OverrideRiferimentoNumeroLinea_DDT != 'undefined'){
-                            if (LocalConfig.OverrideRiferimentoNumeroLinea_DDT){
-                                if (LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT 
-                                    && typeof LocalConfig.IdFieldRiferimentoNumeroLinea_DDT != 'undefined'){
+                if (LocalConfig) {
+                    if (typeof LocalConfig.overridedFields != 'undefined') {
+                        if (typeof LocalConfig.OverrideRiferimentoNumeroLinea_DDT != 'undefined') {
+                            if (LocalConfig.OverrideRiferimentoNumeroLinea_DDT) {
+                                if (LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT
+                                    && typeof LocalConfig.IdFieldRiferimentoNumeroLinea_DDT != 'undefined') {
                                     Linea.NumeroLinea = CurrentSublistLine.IdFieldRiferimentoNumeroLinea_DDT;
                                 } else {
-                                    Linea.NumeroLinea =  DettaglioLinee.length+1;
+                                    Linea.NumeroLinea = DettaglioLinee.length + 1;
                                 }
                             }
                         } else {
-	                        Linea.NumeroLinea =  DettaglioLinee.length+1;
+                            Linea.NumeroLinea = DettaglioLinee.length + 1;
                         }
                     } else {
-	                    Linea.NumeroLinea =  DettaglioLinee.length+1;
+                        Linea.NumeroLinea = DettaglioLinee.length + 1;
                     }
 
                 } else {
-                    Linea.NumeroLinea =  DettaglioLinee.length+1;
+                    Linea.NumeroLinea = DettaglioLinee.length + 1;
                 }
 
-                if (CurrentSublistLine._LineUniqueKey){
-                    Linea.LineUniqueKey =  CurrentSublistLine._LineUniqueKey;
+                if (CurrentSublistLine._LineUniqueKey) {
+                    Linea.LineUniqueKey = CurrentSublistLine._LineUniqueKey;
                 }
 
 
-                Linea.Descrizione =  'Reverse Charge ex Art. 17 DPR 633/72';
-                Linea.Quantita =  "1.00";
+                Linea.Descrizione = 'Reverse Charge ex Art. 17 DPR 633/72';
+                Linea.Quantita = "1.00";
 
-                if (CurrentSublistLine.PrezzoUnitario || CurrentSublistLine.PrezzoUnitario == 0){
+                if (CurrentSublistLine.PrezzoUnitario || CurrentSublistLine.PrezzoUnitario == 0) {
                     Linea.PrezzoUnitario = CurrentSublistLine.PrezzoUnitario.toFixed(2);
                 }
 
-                var ScontoMaggiorazionePercentuale = !isNaN(CurrentSublistLine._ScontoMaggiorazione_Percentuale)?CurrentSublistLine._ScontoMaggiorazione_Percentuale:0;
-                if (ScontoMaggiorazionePercentuale > 0){
+                var ScontoMaggiorazionePercentuale = !isNaN(CurrentSublistLine._ScontoMaggiorazione_Percentuale) ? CurrentSublistLine._ScontoMaggiorazione_Percentuale : 0;
+                if (ScontoMaggiorazionePercentuale > 0) {
                     Linea.ScontoMaggiorazione = {};
                     Linea.ScontoMaggiorazione.Tipo = CurrentSublistLine._ScontoMaggiorazione_Tipo;
                     Linea.ScontoMaggiorazione.Percentuale = ScontoMaggiorazionePercentuale.toFixed(2);
                     //Linea.ScontoMaggiorazione.Importo = !isNaN(CurrentSublistLine._ScontoMaggiorazione_Importo)?CurrentSublistLine._ScontoMaggiorazione_Importo.toFixed(2):0;
                 }
 
-                if (CurrentSublistLine.PrezzoTotale || CurrentSublistLine.PrezzoTotale == 0){
-                    Linea.PrezzoTotale =  CurrentSublistLine.PrezzoTotale.toFixed(2);
+                if (CurrentSublistLine.PrezzoTotale || CurrentSublistLine.PrezzoTotale == 0) {
+                    Linea.PrezzoTotale = CurrentSublistLine.PrezzoTotale.toFixed(2);
                 }
 
-                if (CurrentSublistLine.AliquotaIVA || CurrentSublistLine.AliquotaIVA == 0){
-                    Linea.AliquotaIVA =  CurrentSublistLine.AliquotaIVA.toFixed(2);
+                if (CurrentSublistLine.AliquotaIVA || CurrentSublistLine.AliquotaIVA == 0) {
+                    Linea.AliquotaIVA = CurrentSublistLine.AliquotaIVA.toFixed(2);
                 }
 
-                if (CurrentSublistLine.Natura){
+                if (CurrentSublistLine.Natura) {
                     Linea.Natura = CurrentSublistLine.Natura;
                 }
-                if(CurrentSublistLine.AliquotaIVA > 0){
+                if (CurrentSublistLine.AliquotaIVA > 0) {
                     delete Linea.Natura;
                 }
                 //
@@ -5876,14 +5876,14 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 // }
 
                 // vengono aggiunte solo le linee che hanno il flag APPLY = CHECKED, qualora la sublist gestisse questo concetto
-                if (typeof CurrentSublistLine._IsApplied != 'undefined'){
-                    if (CurrentSublistLine._IsApplied){
+                if (typeof CurrentSublistLine._IsApplied != 'undefined') {
+                    if (CurrentSublistLine._IsApplied) {
                         DettaglioLinee.push(Linea);
                     }
                 } else {
                     // se non sono linee con il concetto di apply, non aggiungiamo
                     // SOLAMENTE LE LINEE DI CASSA PREVIDENZA
-                    if (!CurrentSublistLine._isCassaPrevidenzaRow){
+                    if (!CurrentSublistLine._isCassaPrevidenzaRow) {
                         DettaglioLinee.push(Linea);
                     }
                 }
@@ -5892,69 +5892,69 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONE PER CREAZIONE DETTAGLIO LINEE
 
         // ******** FUNZIONI DI MAPPATURA SUBLISTS
-        var _getItemsSublistConfig = function(){
+        var _getItemsSublistConfig = function () {
 
             var ItemsSublistConfig = [
-                {nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber'},
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'taxcode_display', mapOnFieldId: '_TaxCodeName'},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore'},
-                {nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item'},
-                {nsFieldId: 'description', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item Description'}, // forse è più corretto 'item_display'
-                {mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: 'units_display', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true},
-                {nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo'},
-                {nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo'},
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo', defValue: 0}, // da mappare dopo ricerca con amount Discount
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
+                { nsFieldId: 'item', mapOnFieldId: '_ItemId', formatAs: 'IntNumber' },
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'taxcode_display', mapOnFieldId: '_TaxCodeName' },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: null, mapOnFieldId: 'CodiceTipo', setAsUndefinedIfNullOrEmpty: true, defValue: 'Codice Art. fornitore' },
+                { nsFieldId: 'item_display', mapOnFieldId: 'CodiceValore', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item' },
+                { nsFieldId: 'description', mapOnFieldId: 'Descrizione', setAsUndefinedIfNullOrEmpty: true, defValue: 'Generic Item Description' }, // forse è più corretto 'item_display'
+                { mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: 'units_display', mapOnFieldId: 'UnitaMisura', setAsUndefinedIfNullOrEmpty: true },
+                { nsFieldId: 'custcol_mtk_competence_start', mapOnFieldId: 'DataInizioPeriodo' },
+                { nsFieldId: 'custcol_mtk_competence_end', mapOnFieldId: 'DataFinePeriodo' },
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: null, mapOnFieldId: '_ScontoMaggiorazione_Importo', defValue: 0 }, // da mappare dopo ricerca con amount Discount
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
                 //{nsFieldId: null, mapOnFieldId: 'RiferimentoAmministrazione'}, // da capire con Fabio Rosso cosa mappare in questo campo oppure da rimuovere
-                {nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali'},
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'},
-                {nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber'},
-                {nsFieldId: 'custcol_il_ei_is_stamp', mapOnFieldId: '_isStamp'},
-                {nsFieldId: 'custcol_il_ei_spesa_accessoria', mapOnFieldId: '_isSpesaAccessoria'},
-                {nsFieldId: 'custcol_il_ei_is_premio', mapOnFieldId: '_isPremio'},
-                {nsFieldId: 'custcol_il_ei_is_abbuono', mapOnFieldId: '_isAbbuono'},
-                {nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean'}
+                { nsFieldId: null, mapOnFieldId: 'AltriDatiGestionali' },
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' },
+                { nsFieldId: 'grossamt', mapOnFieldId: '_PrezzoTotaleConIVA', formatAs: 'FloatNumber' },
+                { nsFieldId: 'custcol_il_ei_is_stamp', mapOnFieldId: '_isStamp' },
+                { nsFieldId: 'custcol_il_ei_spesa_accessoria', mapOnFieldId: '_isSpesaAccessoria' },
+                { nsFieldId: 'custcol_il_ei_is_premio', mapOnFieldId: '_isPremio' },
+                { nsFieldId: 'custcol_il_ei_is_abbuono', mapOnFieldId: '_isAbbuono' },
+                { nsFieldId: 'custcol_4601_witaxline', mapOnFieldId: '_IsWHTtaxLine', formatAs: 'Boolean' }
             ];
 
             nlapiLogExecution('DEBUG', 'LocalConfig in _getItemsSublistConfig', JSON.stringify(LocalConfig));
 
-            if (LocalConfig){
-                if (typeof LocalConfig.overridedFields != 'undefined'){
-                    if (typeof LocalConfig.OverrideRiferimentoNumeroLinea_DDT != 'undefined'){
-                        if (LocalConfig.OverrideRiferimentoNumeroLinea_DDT){
-                            if (LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT){
-                                ItemsSublistConfig.push({nsFieldId: LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT, mapOnFieldId: 'IdFieldRiferimentoNumeroLinea_DDT'});
+            if (LocalConfig) {
+                if (typeof LocalConfig.overridedFields != 'undefined') {
+                    if (typeof LocalConfig.OverrideRiferimentoNumeroLinea_DDT != 'undefined') {
+                        if (LocalConfig.OverrideRiferimentoNumeroLinea_DDT) {
+                            if (LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT) {
+                                ItemsSublistConfig.push({ nsFieldId: LocalConfig.overridedFields.IdFieldRiferimentoNumeroLinea_DDT, mapOnFieldId: 'IdFieldRiferimentoNumeroLinea_DDT' });
                             }
                         }
                     }
                 }
             }
 
-            if (cassaPrevidenzaIsEnabled){
-                if (cassaPrevidenzaConfig.tipoCassa){
-                    ItemsSublistConfig.push({nsFieldId: cassaPrevidenzaConfig.idColFieldPerIsCassaPrevidenzaRow, mapOnFieldId: '_isCassaPrevidenzaRow', formatAs: 'Boolean'});
-                    ItemsSublistConfig.push({nsFieldId: cassaPrevidenzaConfig.idColFieldPerIsSubjectToCassaRow, mapOnFieldId: '_isSubjectToCassaPrevidenzaRow', formatAs: 'Boolean'});
+            if (cassaPrevidenzaIsEnabled) {
+                if (cassaPrevidenzaConfig.tipoCassa) {
+                    ItemsSublistConfig.push({ nsFieldId: cassaPrevidenzaConfig.idColFieldPerIsCassaPrevidenzaRow, mapOnFieldId: '_isCassaPrevidenzaRow', formatAs: 'Boolean' });
+                    ItemsSublistConfig.push({ nsFieldId: cassaPrevidenzaConfig.idColFieldPerIsSubjectToCassaRow, mapOnFieldId: '_isSubjectToCassaPrevidenzaRow', formatAs: 'Boolean' });
                 }
             }
 
-            if (LocalConfig){
-                if (LocalConfig.centroDiCostoInAltriDatiGestionali){
-                    if (typeof LocalConfig.IdFieldCentroDiCostoInAltriDatiGestionali != 'undefined'){
-                        ItemsSublistConfig.push({nsFieldId: LocalConfig.IdFieldCentroDiCostoInAltriDatiGestionali, mapOnFieldId: '_CentroDiCosto'});
+            if (LocalConfig) {
+                if (LocalConfig.centroDiCostoInAltriDatiGestionali) {
+                    if (typeof LocalConfig.IdFieldCentroDiCostoInAltriDatiGestionali != 'undefined') {
+                        ItemsSublistConfig.push({ nsFieldId: LocalConfig.IdFieldCentroDiCostoInAltriDatiGestionali, mapOnFieldId: '_CentroDiCosto' });
                     }
                 }
             }
 
             return ItemsSublistConfig;
         };
-        var _getExpenseItemsSublistConfig = function(){
+        var _getExpenseItemsSublistConfig = function () {
             var exampleExpenseSubl = [
                 {
                     "custcol_il_exclude_from_esterometro": "F",
@@ -5987,16 +5987,16 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
 
             return [
-                {nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey'},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1},
-                {nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true},
-                {nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber'}, // da mappare dopo ricerca con line uniqueId
-                {nsFieldId: null, mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1},
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber'},
-                {nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber'},
-                {nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber'}, // da Parsare
-                {nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true}, // da estrarre da ricerca su tax codes
-                {nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber'}
+                { nsFieldId: 'lineuniquekey', mapOnFieldId: '_LineUniqueKey' },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeId', formatAs: 'IntNumber', defValue: -1 },
+                { nsFieldId: 'taxcode', mapOnFieldId: '_TaxCodeName', getText: true },
+                { nsFieldId: 'line', mapOnFieldId: '_LineId', formatAs: 'IntNumber' }, // da mappare dopo ricerca con line uniqueId
+                { nsFieldId: null, mapOnFieldId: 'Quantita', formatAs: 'FloatNumber', defValue: 1 },
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoUnitario', formatAs: 'FloatNumber' },
+                { nsFieldId: 'amount', mapOnFieldId: 'PrezzoTotale', formatAs: 'FloatNumber' },
+                { nsFieldId: 'taxrate1', mapOnFieldId: 'AliquotaIVA', formatAs: 'FloatNumber' }, // da Parsare
+                { nsFieldId: null, mapOnFieldId: 'Natura', setAsUndefinedIfNullOrEmpty: true }, // da estrarre da ricerca su tax codes
+                { nsFieldId: 'tax1amt', mapOnFieldId: 'TaxAmount', formatAs: 'FloatNumber' }
             ];
         };
         // ++++++++ FUNZIONI DI MAPPATURA SUBLISTS
@@ -6013,78 +6013,78 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // - tax code ID
         // - valore ritenuta
         // - item type: var itemType = invoiceOrCashSaleRec.getLineItemValue('item', 'itemtype', iCount_line);
-        var _getItemsLinesFromSublistId = function(TransactionRecord, currentSublistId, FieldsToExtract){
+        var _getItemsLinesFromSublistId = function (TransactionRecord, currentSublistId, FieldsToExtract) {
 
             var Lines = [];
-            if (FieldsToExtract.length == 0){
+            if (FieldsToExtract.length == 0) {
                 Lines = SublistUtil.getSublist(TransactionRecord, currentSublistId);
             } else {
                 var totalLineCount = TransactionRecord.getLineItemCount(currentSublistId);
 
                 for (var iCount_Lines = 1; iCount_Lines <= totalLineCount; iCount_Lines++) {
                     var LineObj = {};
-                    for (var iCountFieldsToExtract=0; iCountFieldsToExtract < FieldsToExtract.length ;iCountFieldsToExtract++){
-                        if (!FieldsToExtract[iCountFieldsToExtract].getText){
-                            if (FieldsToExtract[iCountFieldsToExtract].nsFieldId){
+                    for (var iCountFieldsToExtract = 0; iCountFieldsToExtract < FieldsToExtract.length; iCountFieldsToExtract++) {
+                        if (!FieldsToExtract[iCountFieldsToExtract].getText) {
+                            if (FieldsToExtract[iCountFieldsToExtract].nsFieldId) {
 
-                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == 'Descrizione'){
+                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == 'Descrizione') {
                                     var debugDescrizione = 1;
                                 }
 
-                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == '_isCassaPrevidenzaRow'){
+                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == '_isCassaPrevidenzaRow') {
                                     var debugCassa = 1;
                                 }
 
-                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == '_isSubjectToCassaPrevidenzaRow'){
+                                if (FieldsToExtract[iCountFieldsToExtract].mapOnFieldId == '_isSubjectToCassaPrevidenzaRow') {
                                     var debugSubjectToCassa = 1;
                                 }
 
-                                LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] =TransactionRecord.getLineItemValue(currentSublistId, FieldsToExtract[iCountFieldsToExtract].nsFieldId, iCount_Lines);
-                                if (FieldsToExtract[iCountFieldsToExtract].formatAs){
-                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'IntNumber'){
-                                        LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = parseInt(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId],10);
+                                LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = TransactionRecord.getLineItemValue(currentSublistId, FieldsToExtract[iCountFieldsToExtract].nsFieldId, iCount_Lines);
+                                if (FieldsToExtract[iCountFieldsToExtract].formatAs) {
+                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'IntNumber') {
+                                        LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = parseInt(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId], 10);
 
-                                        if (isNaN(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId])){
+                                        if (isNaN(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId])) {
                                             var debugHere = 1
                                             LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = 0;
                                         }
                                     }
 
-                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'FloatNumber'){
+                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'FloatNumber') {
                                         LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = parseFloat(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId]);
 
-                                        if (isNaN(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId])){
+                                        if (isNaN(LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId])) {
                                             var debugHere = 1
                                             LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = 0;
                                         }
                                     }
 
-                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'Boolean'){
+                                    if (FieldsToExtract[iCountFieldsToExtract].formatAs == 'Boolean') {
                                         LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] == 'T';
                                     }
                                 }
                             } else {
-                                if (isDebugGlobal){
+                                if (isDebugGlobal) {
                                     LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = 'UNMAPPED';
                                 }
 
                             }
                         } else {
-                            if (FieldsToExtract[iCountFieldsToExtract].nsFieldId){
-                                LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] =TransactionRecord.getLineItemText(currentSublistId, FieldsToExtract[iCountFieldsToExtract].nsFieldId, iCount_Lines);
+                            if (FieldsToExtract[iCountFieldsToExtract].nsFieldId) {
+                                LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = TransactionRecord.getLineItemText(currentSublistId, FieldsToExtract[iCountFieldsToExtract].nsFieldId, iCount_Lines);
                             } else {
-                                if (isDebugGlobal){
+                                if (isDebugGlobal) {
                                     LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = 'UNMAPPED';
                                 }
                             }
                         }
 
-                        if (FieldsToExtract[iCountFieldsToExtract].defValue && !LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId]){
+                        if (FieldsToExtract[iCountFieldsToExtract].defValue && !LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId]) {
                             LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = FieldsToExtract[iCountFieldsToExtract].defValue;
                         }
 
-                        if (FieldsToExtract[iCountFieldsToExtract].setAsUndefinedIfNullOrEmpty){
-                            if (LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] == null || LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] == ''){
+                        if (FieldsToExtract[iCountFieldsToExtract].setAsUndefinedIfNullOrEmpty) {
+                            if (LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] == null || LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] == '') {
                                 LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId] = undefined;
                                 delete LineObj[FieldsToExtract[iCountFieldsToExtract].mapOnFieldId];
                             }
@@ -6100,12 +6100,12 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONI ESTRAZIONE VALORI SUBLIST DI UNA TRANSAZIONE
 
         // ******** FUNZIONI AGGIUNTA DATI DA RICERCA SU TRANSAZIONE
-        var _addTransactionNotAvailableDataFromTransactionSrc = function(SublistLines, transactionDetailsSrch, FieldsToGetFromSrc){
+        var _addTransactionNotAvailableDataFromTransactionSrc = function (SublistLines, transactionDetailsSrch, FieldsToGetFromSrc) {
             var transactionDetailsSrch_indexBy = _.indexBy(transactionDetailsSrch, 'lineuniquekey');
 
             //nlapiLogExecution('AUDIT','core _addTransactionNotAvailableDataFromTransactionSrc', 'transactionDetailsSrch_indexBy: ' + JSON.stringify(transactionDetailsSrch_indexBy));
 
-            _.each(SublistLines, function(SublistLine){
+            _.each(SublistLines, function (SublistLine) {
                 var lineuniquekey = SublistLine._LineUniqueKey;
 
                 //nlapiLogExecution('AUDIT','core _addTransactionNotAvailableDataFromTransactionSrc', 'lineuniquekey: ' + lineuniquekey);
@@ -6116,34 +6116,34 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
                     var TransactionNotAvailableData = transactionDetailsSrch_indexBy[lineuniquekey];
 
-                    for (var iCountFieldsToGetFromSrc=0; iCountFieldsToGetFromSrc < FieldsToGetFromSrc.length ;iCountFieldsToGetFromSrc++){
+                    for (var iCountFieldsToGetFromSrc = 0; iCountFieldsToGetFromSrc < FieldsToGetFromSrc.length; iCountFieldsToGetFromSrc++) {
                         SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = TransactionNotAvailableData[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].nsFieldId];
 
-                        if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs){
-                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'IntNumber'){
-                                SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = parseInt(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId],10);
+                        if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs) {
+                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'IntNumber') {
+                                SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = parseInt(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId], 10);
 
-                                if (isNaN(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId])){
+                                if (isNaN(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId])) {
                                     var debugHere = 1
                                     SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = 0;
                                 }
                             }
 
-                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'FloatNumber'){
+                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'FloatNumber') {
                                 SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = parseFloat(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId]);
 
-                                if (isNaN(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId])){
+                                if (isNaN(SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId])) {
                                     var debugHere = 1
                                     SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = 0;
                                 }
                             }
 
-                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'Boolean'){
+                            if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].formatAs == 'Boolean') {
                                 SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] == 'T';
                             }
                         }
 
-                        if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].evaluateByCallback){
+                        if (FieldsToGetFromSrc[iCountFieldsToGetFromSrc].evaluateByCallback) {
                             SublistLine[FieldsToGetFromSrc[iCountFieldsToGetFromSrc].mapOnFieldId] = FieldsToGetFromSrc[iCountFieldsToGetFromSrc].evaluateByCallback(SublistLine)
                         }
                     }
@@ -6155,14 +6155,14 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONI AGGIUNTA DATI DA RICERCA SU TRANSAZIONE
 
         // ******** FUNZIONE CORE PER DETERMINAZIONE TIPO LINEE, RIMOZIONE LINEE NON UTILI, CALCOLO CAMPI MANCANTI
-        var _addTransactionLineTypeData_RemoveUselessLines_EvaluateMissingMandatoryFields = function(SublistLines, transactionRecord){
+        var _addTransactionLineTypeData_RemoveUselessLines_EvaluateMissingMandatoryFields = function (SublistLines, transactionRecord) {
 
             var SublistLinesToConsider = [];
 
             var exchangeRate = transactionRecord.getFieldValue('exchangerate');
             var isOW = (nlapiGetContext().getSetting('FEATURE', 'SUBSIDIARIES') === 'T');
             var currentSublistLine;
-            for (var iCountSublistLines=0; iCountSublistLines < SublistLines.length ;iCountSublistLines++){
+            for (var iCountSublistLines = 0; iCountSublistLines < SublistLines.length; iCountSublistLines++) {
                 currentSublistLine = SublistLines[iCountSublistLines];
                 currentSublistLine._isTestataOrCorpoDiscount = false; // gestito
                 currentSublistLine._isRowDiscountOrMarkup = false; // gestito
@@ -6184,15 +6184,15 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 // I markup vengono gestiti come righe normali
                 // le credit memo che contengono sconti e/o markups diamo errore
 
-                if (currentSublistLine._ItemType == 'Discount'){
+                if (currentSublistLine._ItemType == 'Discount') {
 
-                    if (transactionTypeInternal == 'creditmemo'){
+                    if (transactionTypeInternal == 'creditmemo') {
                         throw 'Utilizzo un item di tipo sconto in una Credit Memo non consentito. Rimuoverlo per proseguire'
                     }
 
                     currentSublistLine._isTestataOrCorpoDiscount = true;
                 } else {
-                    if (currentSublistLine._isSpesaAccessorieRow){
+                    if (currentSublistLine._isSpesaAccessorieRow) {
                     } else {
 
                         if (currentSublistLine._isAbbuonoRow) {
@@ -6201,8 +6201,8 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                             }
                         }
 
-                        if (currentSublistLine._ItemType == 'Markup'){
-                            if (transactionTypeInternal == 'creditmemo'){
+                        if (currentSublistLine._ItemType == 'Markup') {
+                            if (transactionTypeInternal == 'creditmemo') {
                                 throw 'Utilizzo un item di tipo Markup in una Credit Memo non consentito. Rimuoverlo per proseguire'
                             }
                         }
@@ -6211,7 +6211,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 }
 
                 // dato che il rate in caso di sconto indica la percentuale di sconto, (10) annulliamo il valore di rate
-                if (currentSublistLine._isTestataOrCorpoDiscount || currentSublistLine._ItemType == 'Markup'){
+                if (currentSublistLine._isTestataOrCorpoDiscount || currentSublistLine._ItemType == 'Markup') {
                     currentSublistLine.PrezzoUnitario = null;
                 }
 
@@ -6221,17 +6221,17 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                     currentSublistLine.PrezzoUnitario = tempPrezzoTotale / currentSublistLine.Quantita;
 
                     //else 2022 currentSublistLine.PrezzoUnitario = currentSublistLine.PrezzoTotale / currentSublistLine.Quantita;
-                    currentSublistLine.PrezzoUnitario = round_number(currentSublistLine.PrezzoUnitario,2);
-                }else{
+                    currentSublistLine.PrezzoUnitario = round_number(currentSublistLine.PrezzoUnitario, 2);
+                } else {
                     //if 2022
                     var tempPrezzoUnitario = currentSublistLine.PrezzoUnitario * parseFloat(exchangeRate);
-                    currentSublistLine.PrezzoUnitario = round_number(tempPrezzoUnitario,2);
+                    currentSublistLine.PrezzoUnitario = round_number(tempPrezzoUnitario, 2);
                     //end if 2022
                 }
 
                 //if 2022
                 var tempPrezzoTotale = currentSublistLine.PrezzoTotale * parseFloat(exchangeRate);
-                currentSublistLine.PrezzoTotale = round_number(tempPrezzoTotale,2);
+                currentSublistLine.PrezzoTotale = round_number(tempPrezzoTotale, 2);
                 //end if 2022
 
                 // a questo punto, avendo sicuramente:
@@ -6243,7 +6243,7 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 currentSublistLine._EvaluedAmount = currentSublistLine.Quantita * currentSublistLine.PrezzoUnitario;
 
                 // se amount calcolato e amount memorizzato sono diversi
-                if (currentSublistLine._EvaluedAmount != currentSublistLine.PrezzoTotale){
+                if (currentSublistLine._EvaluedAmount != currentSublistLine.PrezzoTotale) {
 
                     currentSublistLine._ActualAndStoredAmountDifference = currentSublistLine.PrezzoTotale - currentSublistLine._EvaluedAmount;
 
@@ -6251,15 +6251,15 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                     // se la loro differenza è > del valore che riteniamo il massimo arrotondamento possibile
                     // (trattato poi in algoritmo ad hoc di confronto con tax lines di GL impact)
                     // allora è uno sconto in riga
-                    if (Math.abs(currentSublistLine._ActualAndStoredAmountDifference) > SogliaPossibileArrotondamento_ScontiRiga){
+                    if (Math.abs(currentSublistLine._ActualAndStoredAmountDifference) > SogliaPossibileArrotondamento_ScontiRiga) {
                         currentSublistLine._ScontoMaggiorazione_Importo = Math.abs(currentSublistLine._ActualAndStoredAmountDifference);
 
-                        if (currentSublistLine._EvaluedAmount > currentSublistLine.PrezzoTotale){
+                        if (currentSublistLine._EvaluedAmount > currentSublistLine.PrezzoTotale) {
                             currentSublistLine._ScontoMaggiorazione_Tipo = 'SC';
-                            currentSublistLine._ScontoMaggiorazione_Percentuale = (currentSublistLine._EvaluedAmount - currentSublistLine.PrezzoTotale)/currentSublistLine._EvaluedAmount*100;
+                            currentSublistLine._ScontoMaggiorazione_Percentuale = (currentSublistLine._EvaluedAmount - currentSublistLine.PrezzoTotale) / currentSublistLine._EvaluedAmount * 100;
                         } else {
                             currentSublistLine._ScontoMaggiorazione_Tipo = 'MG';
-                            currentSublistLine._ScontoMaggiorazione_Percentuale = (currentSublistLine.PrezzoTotale - currentSublistLine._EvaluedAmount )/currentSublistLine._EvaluedAmount*100;
+                            currentSublistLine._ScontoMaggiorazione_Percentuale = (currentSublistLine.PrezzoTotale - currentSublistLine._EvaluedAmount) / currentSublistLine._EvaluedAmount * 100;
                         }
 
                         currentSublistLine._isRowDiscountOrMarkup = true;
@@ -6271,53 +6271,53 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
 
                 }
 
-                if (typeof currentSublistLine._IsApplied != 'undefined'){
-                    if (!currentSublistLine._IsApplied){
+                if (typeof currentSublistLine._IsApplied != 'undefined') {
+                    if (!currentSublistLine._IsApplied) {
                         continue;
                     }
                 }
 
-                var prezzoTotaleParsed =  !isNaN(parseFloat(currentSublistLine.PrezzoTotale))?parseFloat(currentSublistLine.PrezzoTotale):0;
+                var prezzoTotaleParsed = !isNaN(parseFloat(currentSublistLine.PrezzoTotale)) ? parseFloat(currentSublistLine.PrezzoTotale) : 0;
 
-				// nlapiLogExecution('DEBUG', 'ImponibileCassa - currentSublistLine.PrezzoTotale', "PrezzoTotale: " + currentSublistLine.PrezzoTotale);
-				// nlapiLogExecution('DEBUG', 'ImponibileCassa - typeof currentSublistLine.PrezzoTotale', typeof currentSublistLine.PrezzoTotale);
-				nlapiLogExecution('DEBUG', 'ImponibileCassa - prezzoTotaleParsed',  "prezzoTotaleParsed: " + prezzoTotaleParsed);
-				nlapiLogExecution('DEBUG', 'ImponibileCassa - typeof prezzoTotaleParsed', typeof prezzoTotaleParsed);
+                // nlapiLogExecution('DEBUG', 'ImponibileCassa - currentSublistLine.PrezzoTotale', "PrezzoTotale: " + currentSublistLine.PrezzoTotale);
+                // nlapiLogExecution('DEBUG', 'ImponibileCassa - typeof currentSublistLine.PrezzoTotale', typeof currentSublistLine.PrezzoTotale);
+                nlapiLogExecution('DEBUG', 'ImponibileCassa - prezzoTotaleParsed', "prezzoTotaleParsed: " + prezzoTotaleParsed);
+                nlapiLogExecution('DEBUG', 'ImponibileCassa - typeof prezzoTotaleParsed', typeof prezzoTotaleParsed);
 
-                if (!cassaPrevidenzaWorkInNegative){
-                    if (currentSublistLine._isSubjectToCassaPrevidenzaRow){
+                if (!cassaPrevidenzaWorkInNegative) {
+                    if (currentSublistLine._isSubjectToCassaPrevidenzaRow) {
                         _CassaPrevidenza.TipoCassa = cassaPrevidenzaConfig.tipoCassa;
                         _CassaPrevidenza.AlCassa = cassaPrevidenzaConfig.AlCassa;
                         _CassaPrevidenza.ImportoContributoCassa = 0;
-						_CassaPrevidenza.ImponibileCassa = parseFloat(_CassaPrevidenza.ImponibileCassa) + parseFloat(prezzoTotaleParsed);
+                        _CassaPrevidenza.ImponibileCassa = parseFloat(_CassaPrevidenza.ImponibileCassa) + parseFloat(prezzoTotaleParsed);
                         _CassaPrevidenza.AliquotaIVA = currentSublistLine.AliquotaIVA;
                     }
 
-                    if (currentSublistLine._isCassaPrevidenzaRow){
+                    if (currentSublistLine._isCassaPrevidenzaRow) {
                         _CassaPrevidenza.ImportoContributoCassa = prezzoTotaleParsed;
                     }
 
                 } else {
-                    if (!currentSublistLine._isSubjectToCassaPrevidenzaRow && !currentSublistLine._isCassaPrevidenzaRow){
+                    if (!currentSublistLine._isSubjectToCassaPrevidenzaRow && !currentSublistLine._isCassaPrevidenzaRow) {
                         _CassaPrevidenza.TipoCassa = cassaPrevidenzaConfig.tipoCassa;
                         _CassaPrevidenza.AlCassa = cassaPrevidenzaConfig.AlCassa;
                         _CassaPrevidenza.ImportoContributoCassa = 0;
-                        _CassaPrevidenza.ImponibileCassa  = parseFloat(_CassaPrevidenza.ImponibileCassa) + parseFloat(prezzoTotaleParsed);
+                        _CassaPrevidenza.ImponibileCassa = parseFloat(_CassaPrevidenza.ImponibileCassa) + parseFloat(prezzoTotaleParsed);
                         _CassaPrevidenza.AliquotaIVA = currentSublistLine.AliquotaIVA;
                     }
 
-                    if (currentSublistLine._isCassaPrevidenzaRow){
+                    if (currentSublistLine._isCassaPrevidenzaRow) {
                         _CassaPrevidenza.ImportoContributoCassa = prezzoTotaleParsed;
                     }
                 }
 
 
-                if (currentSublistLine._IsWHTtaxLine){
-                    __WHTAmount = !isNaN(parseFloat(currentSublistLine.PrezzoTotale))?parseFloat(currentSublistLine.PrezzoTotale).toFixed(2):0;
+                if (currentSublistLine._IsWHTtaxLine) {
+                    __WHTAmount = !isNaN(parseFloat(currentSublistLine.PrezzoTotale)) ? parseFloat(currentSublistLine.PrezzoTotale).toFixed(2) : 0;
                     __WHTAmount = Math.abs(__WHTAmount);
                 }
 
-                if (currentSublistLine._ItemType != 'Description' && currentSublistLine._ItemType != 'Subtotal' && currentSublistLine._ItemType != 'TaxItem' && !currentSublistLine._IsWHTtaxLine){
+                if (currentSublistLine._ItemType != 'Description' && currentSublistLine._ItemType != 'Subtotal' && currentSublistLine._ItemType != 'TaxItem' && !currentSublistLine._IsWHTtaxLine) {
                     if (!currentSublistLine._isTestataOrCorpoDiscount &&
                         !currentSublistLine._isBolloRow &&
                         !currentSublistLine._isHandlingCostRow &&
@@ -6335,17 +6335,17 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
         // ++++++++ FUNZIONE CORE PER DETERMINAZIONE TIPO LINEE, RIMOZIONE LINEE NON UTILI, CALCOLO CAMPI MANCANTI
 
         // ******** FUNZIONE PER CALCOLO DATI RIEPILOGO / IVA
-        var _evaluateDatiRiepilogoFromSublist = function(DatiRiepilogo, SublistLines){
+        var _evaluateDatiRiepilogoFromSublist = function (DatiRiepilogo, SublistLines) {
 
             var CurrentLine;
             var CurrentTaxCodeAliquota;
             nlapiLogExecution('DEBUG', 'SublistLines', JSON.stringify(SublistLines));
-            for (var iCountLines = 0; iCountLines < SublistLines.length; iCountLines++){
+            for (var iCountLines = 0; iCountLines < SublistLines.length; iCountLines++) {
                 CurrentLine = SublistLines[iCountLines];
                 CurrentTaxCodeAliquota = CurrentLine.AliquotaIVA;
 
-                if (typeof CurrentLine._IsApplied != 'undefined'){
-                    if (!CurrentLine._IsApplied){
+                if (typeof CurrentLine._IsApplied != 'undefined') {
+                    if (!CurrentLine._IsApplied) {
                         continue;
                     }
                 }
@@ -6353,26 +6353,26 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
                 var RiepilogoIvaKey = _getRiepilogoIvaKeyFromCurrentLine(CurrentTaxCodeAliquota, CurrentLine.Natura, CurrentLine.taxcode);
                 nlapiLogExecution('DEBUG', 'RiepilogoIvaKey', JSON.stringify(RiepilogoIvaKey));
 
-                if (typeof DatiRiepilogo[RiepilogoIvaKey] == 'undefined'){
+                if (typeof DatiRiepilogo[RiepilogoIvaKey] == 'undefined') {
                     DatiRiepilogo[RiepilogoIvaKey] = {};
                     DatiRiepilogo[RiepilogoIvaKey].taxCodeAliquota = CurrentTaxCodeAliquota;
 
-                    if (CurrentLine.Natura){
+                    if (CurrentLine.Natura) {
                         DatiRiepilogo[RiepilogoIvaKey].Natura = CurrentLine.Natura;
                     }
                     DatiRiepilogo[RiepilogoIvaKey].Imponibile = 0;
                     DatiRiepilogo[RiepilogoIvaKey].Imposta = 0;
                     DatiRiepilogo[RiepilogoIvaKey].SpeseAccessorie = 0;
                     DatiRiepilogo[RiepilogoIvaKey].Arrotondamento = 0;
-                    DatiRiepilogo[RiepilogoIvaKey]._isSplitPayment  = CurrentLine.isSplitPayment;
-                    DatiRiepilogo[RiepilogoIvaKey]._isCashBasis =  CurrentLine.isCashBasis;
-                    DatiRiepilogo[RiepilogoIvaKey]._RiepilogoIvaKey =  RiepilogoIvaKey;
+                    DatiRiepilogo[RiepilogoIvaKey]._isSplitPayment = CurrentLine.isSplitPayment;
+                    DatiRiepilogo[RiepilogoIvaKey]._isCashBasis = CurrentLine.isCashBasis;
+                    DatiRiepilogo[RiepilogoIvaKey]._RiepilogoIvaKey = RiepilogoIvaKey;
                 }
 
                 DatiRiepilogo[RiepilogoIvaKey].RiferimentoNormativo = CurrentLine.rifNormativo;
-                if (CurrentLine._isSpesaAccessorieRow){
-                    DatiRiepilogo[RiepilogoIvaKey].SpeseAccessorie += CurrentLine.PrezzoTotale ;
-                    DatiRiepilogo[RiepilogoIvaKey].Imponibile += CurrentLine.PrezzoTotale ;
+                if (CurrentLine._isSpesaAccessorieRow) {
+                    DatiRiepilogo[RiepilogoIvaKey].SpeseAccessorie += CurrentLine.PrezzoTotale;
+                    DatiRiepilogo[RiepilogoIvaKey].Imponibile += CurrentLine.PrezzoTotale;
                 } else {
                     DatiRiepilogo[RiepilogoIvaKey].Imponibile += CurrentLine.PrezzoTotale;
                 }
@@ -6392,11 +6392,11 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             //
             // Se [IL] Natura=N6 allora TagXML= I
 
-            var ComposedKey = (isSplitPayment?'S-Y':'S-N') + '_' + (isCashBasis?'C-Y':'C-N');
+            var ComposedKey = (isSplitPayment ? 'S-Y' : 'S-N') + '_' + (isCashBasis ? 'C-Y' : 'C-N');
 
             var esigibilita = "I"
             //nlapiLogExecution('DEBUG', 'EsigibilitaIVA', 'ComposedKey=' + JSON.stringify(ComposedKey));
-            switch (ComposedKey){
+            switch (ComposedKey) {
                 case 'S-N_C-N':
                     esigibilita = "I";
                     break;
@@ -6430,35 +6430,35 @@ define('IL_EdocumentNumbersExtractor2022', ['module', 'CLU_Searches_v3', 'CLU_Su
             return esigibilita;
         };
 
-        var _getRiepilogoIvaKeyFromCurrentLine = function(AliquotaIVA, Natura, TaxId){
+        var _getRiepilogoIvaKeyFromCurrentLine = function (AliquotaIVA, Natura, TaxId) {
 
             var RiepilogoIvaKey = 'NO';
 
-            if (AliquotaIVA == 0){
+            if (AliquotaIVA == 0) {
                 RiepilogoIvaKey = Natura
             }
-            if(TaxId){
+            if (TaxId) {
                 RiepilogoIvaKey = TaxId;
             }
 
-            RiepilogoIvaKey = AliquotaIVA +'_'+ RiepilogoIvaKey
+            RiepilogoIvaKey = AliquotaIVA + '_' + RiepilogoIvaKey
 
             return RiepilogoIvaKey;
         }
 
         // ++++++++ FUNZIONE PER CALCOLO DATI RIEPILOGO
 
-        var round_number = function(num, dec) {
+        var round_number = function (num, dec) {
             return Math.round(num * Math.pow(10, dec)) / Math.pow(10, dec);
         }
 
-        var _LoadConfigFileIfExistent = function(){
+        var _LoadConfigFileIfExistent = function () {
 
             var config = null;
             try {
                 var configStr = TemplateProvider_v2.getTemplateFromName('IL_IE_config.json')
                 config = JSON.parse(configStr);
-            } catch (exc){
+            } catch (exc) {
 
                 //'AUDIT','core _LoadConfigFileIfExistent', 'cant load config: ' + exc.toString());
             }
@@ -6501,9 +6501,9 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 currentTransaction = nlapiLoadRecord('invoice', tran.transaction.Internalid);
             } else if (tran.transaction.TipoDocumento == 'CustCred') {
                 currentTransaction = nlapiLoadRecord('creditmemo', tran.transaction.Internalid);
-            } else if(tran.transaction.TipoDocumento == 'VendBill') {
+            } else if (tran.transaction.TipoDocumento == 'VendBill') {
                 currentTransaction = nlapiLoadRecord('vendorbill', tran.transaction.Internalid);
-            } else if(tran.transaction.TipoDocumento == 'VendCred') {
+            } else if (tran.transaction.TipoDocumento == 'VendCred') {
                 currentTransaction = nlapiLoadRecord('vendorcredit', tran.transaction.Internalid);
             }
 
@@ -6687,7 +6687,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 tran.customer.VatRegNumber = customerRec.getFieldValue('vatregnumber') || '';
 
                 tran.customer.IsPerson = customerRec.getFieldValue('isperson') || '';
-                tran.customer.IdPaese =  customerRec.getFieldValue('billcountry') || tran.transaction.BillCountry || '';
+                tran.customer.IdPaese = customerRec.getFieldValue('billcountry') || tran.transaction.BillCountry || '';
 
                 tran.customer.InternalId = customerRec.getId();
                 tran.customer.CodiceFiscale = customerRec.getFieldValue('custentity_clu_il1') || '';
@@ -6726,7 +6726,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 //#endregion
 
                 var formatoTrasmissione = "FPR12";
-                if(tran.subsidiary.SDICode == ""){
+                if (tran.subsidiary.SDICode == "") {
                     if (typeof result.additionalData[tran.transaction.Numero + '_' + tran.transaction.Internalid] == 'undefined') {
                         result.additionalData[tran.transaction.Numero + '_' + tran.transaction.Internalid] = [];
                     }
@@ -6748,12 +6748,12 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 tranObj.FatturaElettronicaHeader.DatiTrasmissione.CodiceDestinatario = tran.subsidiary.SDICode;
                 tranObj.FatturaElettronicaHeader.DatiTrasmissione.required = ["ProgressivoInvio", "FormatoTrasmissione", "CodiceDestinatario"];
 
-                if(tran.subsidiary.TelefonoS || tran.subsidiary.EmailS){
+                if (tran.subsidiary.TelefonoS || tran.subsidiary.EmailS) {
                     tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente = {};
-                    if(tran.subsidiary.TelefonoS){
+                    if (tran.subsidiary.TelefonoS) {
                         tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente.Telefono = tran.subsidiary.TelefonoS;
                     }
-                    if(tran.subsidiary.EmailS){
+                    if (tran.subsidiary.EmailS) {
                         tranObj.FatturaElettronicaHeader.DatiTrasmissione.ContattiTrasmittente.Email = tran.subsidiary.EmailS;
                     }
                 }
@@ -6803,7 +6803,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 tranObj.FatturaElettronicaHeader.CedentePrestatore.DatiAnagrafici.required = ["RegimeFiscale"];
                 tranObj.FatturaElettronicaHeader.CedentePrestatore.DatiAnagrafici.enhancedDiagnosticMessage = ["RegimeFiscale (cedente prestatore)"];
 
-                if (tran.customer.IdPaese == "IT"){
+                if (tran.customer.IdPaese == "IT") {
                     //tranObj.FatturaElettronicaHeader.CedentePrestatore.DatiAnagrafici.required.push("CodiceFiscale");
                     //tranObj.FatturaElettronicaHeader.CedentePrestatore.DatiAnagrafici.enhancedDiagnosticMessage.push("CodiceFiscale (cedente prestatore)");
                 }
@@ -6847,8 +6847,8 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                     tranObj.FatturaElettronicaHeader.RappresentanteFiscale = {};
                     tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici = {};
                     tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA = {};
-                    tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.IdPaese = FiscalRepresVATRegNumb? FiscalRepresVATRegNumb.substr(0,2): '';
-                    tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.IdCodice = FiscalRepresVATRegNumb? FiscalRepresVATRegNumb.replace(/^\D{0,2}/g, ''): '';
+                    tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.IdPaese = FiscalRepresVATRegNumb ? FiscalRepresVATRegNumb.substr(0, 2) : '';
+                    tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.IdCodice = FiscalRepresVATRegNumb ? FiscalRepresVATRegNumb.replace(/^\D{0,2}/g, '') : '';
                     tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.required = ["IdPaese", "IdCodice"];
                     tranObj.FatturaElettronicaHeader.RappresentanteFiscale.DatiAnagrafici.IdFiscaleIVA.enhancedDiagnosticMessage = ["IdPaese (rappresentante fiscale)", "IdCodice (rappresentante fiscale)"];
 
@@ -6877,7 +6877,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 tranObj.FatturaElettronicaHeader.CessionarioCommittente.DatiAnagrafici = {};
                 tranObj.FatturaElettronicaHeader.CessionarioCommittente.DatiAnagrafici.required = [];
                 var skipIdPaeseIdCodice = false;
-                if(tran.subsidiary.IdPaese == "IT") {
+                if (tran.subsidiary.IdPaese == "IT") {
                     if (VatRegNumber.indexOf('8') == 0 || VatRegNumber.indexOf('9') == 0) {
                         skipIdPaeseIdCodice = true;
                     }
@@ -6976,7 +6976,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
 
                 /******************************************/
                 //IAL3STD-561 FT a privato estero
-                if(tranObj.FatturaElettronicaHeader.CessionarioCommittente.Sede.Nazione != 'IT'){
+                if (tranObj.FatturaElettronicaHeader.CessionarioCommittente.Sede.Nazione != 'IT') {
                     var fiscalCode = tran.subsidiary.CodiceFiscale;
                     var paddedCodiceFiscale = '';
                     if (fiscalCode) {
@@ -7061,7 +7061,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                     if (!tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.Anagrafica.CodEORI) {
                         delete tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.Anagrafica.CodEORI;
                     }
-                    if(tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.IdFiscaleIVA.IdPaese == 'IT') {
+                    if (tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.IdFiscaleIVA.IdPaese == 'IT') {
                         tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.required = ["CodiceFiscale"];
                         tranObj.FatturaElettronicaHeader.TerzoIntermediarioOSoggettoEmittente.DatiAnagrafici.enhancedDiagnosticMessage = ["CodiceFiscale (terzo intermediario o soggetto emittente)"];
                     }
@@ -7080,11 +7080,11 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
 
 
                 var tipoDocumento = nlapiLookupField(
-                    tran.transaction.TipoDocumento == "VendBill"?'vendorbill':'vendorcredit',
+                    tran.transaction.TipoDocumento == "VendBill" ? 'vendorbill' : 'vendorcredit',
                     tran.transaction.Internalid,
                     'custbody_il_td_integrazione_autofattur', true);
 
-                tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.TipoDocumento = tipoDocumento.substr(0,tipoDocumento.indexOf(' '));
+                tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.TipoDocumento = tipoDocumento.substr(0, tipoDocumento.indexOf(' '));
 
 
                 if (schedScriptHandler) {
@@ -7097,15 +7097,15 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
 
                 tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento = _formatNumber(datiTransazione.Documento.DatiGeneraliDocumento.ImportoTotaleDocumento, null, 'DatiGeneraliDocumento.ImportoTotaleDocumento');
 
-                if(tran.transaction.TipoDocumento == 'VendCred'){
+                if (tran.transaction.TipoDocumento == 'VendCred') {
                     //FIX perché formatNumber toglie il negativo dal numero
-                    tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento = '-'+tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento;
+                    tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento = '-' + tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento;
                 }
 
-                tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale = tipoDocumento.substr(5,tipoDocumento.length-1);
+                tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Causale = tipoDocumento.substr(5, tipoDocumento.length - 1);
 
                 var transactionData = nlapiLookupField(
-                    tran.transaction.TipoDocumento == "VendBill"?'vendorbill':'vendorcredit',
+                    tran.transaction.TipoDocumento == "VendBill" ? 'vendorbill' : 'vendorcredit',
                     tran.transaction.Internalid,
                     [
                         'custbody_clu_il8',
@@ -7131,9 +7131,9 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 var currency = tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Divisa;
                 //if 2022
                 var exchRate = nlapiLookupField(tran.transaction.TipoDocumento == 'VendBill' ? 'vendorbill' : 'vendorcredit', tran.transaction.Internalid, 'exchangerate');
-                for(var i=0; i<tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee.length; i++){
+                for (var i = 0; i < tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee.length; i++) {
                     exchRate = parseFloat(exchRate);
-                    if(exchRate == 1){
+                    if (exchRate == 1) {
                         exchRate = exchRate.toFixed(8);
                     }
                     var altriDatiGestione = {};
@@ -7142,11 +7142,11 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                     altriDatiGestione.RiferimentoNumero = exchRate;
                     altriDatiGestione.RiferimentoData = tranObj.FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.Data;
 
-                    if(tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali) {
+                    if (tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali) {
                         if (!Array.isArray(tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali)) {
                             tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali = [tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali];
                         }
-                    }else{
+                    } else {
                         tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali = [];
                     }
                     tranObj.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[i].AltriDatiGestionali.push(altriDatiGestione);
@@ -7365,24 +7365,24 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
 
                         if (typeof subObj.enhancedDiagnosticMessage != 'undefined') {
                             _.each(subObj.required, function (requiredValue, index) {
-                                    if (!subObj[requiredValue] && requiredValue != 'Provincia') {
-                                        var enhancedDiagnosticMessage = null;
+                                if (!subObj[requiredValue] && requiredValue != 'Provincia') {
+                                    var enhancedDiagnosticMessage = null;
 
-                                        if (typeof subObj.enhancedDiagnosticMessage[index] != 'undefined') {
-                                            enhancedDiagnosticMessage = subObj.enhancedDiagnosticMessage[index];
+                                    if (typeof subObj.enhancedDiagnosticMessage[index] != 'undefined') {
+                                        enhancedDiagnosticMessage = subObj.enhancedDiagnosticMessage[index];
 
-                                            var chiave = key;
-                                            if (!isNaN(parseInt(key, 10))) {
-                                                chiave = 'Linea ' + parseInt(key, 10) + 1;
-                                            }
-                                            missingFields.push(chiave + '.' + enhancedDiagnosticMessage);
-                                        } else {
-                                            var chiave = key;
-                                            if (!isNaN(parseInt(key, 10))) {
-                                                chiave = 'Linea ' + parseInt(key, 10) + 1;
-                                            }
-                                            missingFields.push(chiave + '.' + requiredValue);
+                                        var chiave = key;
+                                        if (!isNaN(parseInt(key, 10))) {
+                                            chiave = 'Linea ' + parseInt(key, 10) + 1;
                                         }
+                                        missingFields.push(chiave + '.' + enhancedDiagnosticMessage);
+                                    } else {
+                                        var chiave = key;
+                                        if (!isNaN(parseInt(key, 10))) {
+                                            chiave = 'Linea ' + parseInt(key, 10) + 1;
+                                        }
+                                        missingFields.push(chiave + '.' + requiredValue);
+                                    }
                                 }
                             });
                             delete subObj.required;
@@ -7477,13 +7477,13 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 var customerSelfInvoiceRec;
                 var RevChXmlInError = false;
                 var isRevChgXml = false;
-                if(transactionType == 'VendBill' || transactionType == 'VendCred') {
+                if (transactionType == 'VendBill' || transactionType == 'VendCred') {
                     isRevChgXml = true;
                 }
 
-                if(isRevChgXml){
+                if (isRevChgXml) {
                     var filters = [["formulatext: {category}", "is", "Customer Selfinvoice"]];
-                    if(isOW){
+                    if (isOW) {
                         filters.push('AND');
                         filters.push(["subsidiary", "anyof", subsidiaryId]);
                     }
@@ -7494,7 +7494,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                     if (customerSelfInvoiceSearch != null) {
                         var custId = customerSelfInvoiceSearch[0].getId();
                         customerSelfInvoiceRec = nlapiLoadRecord('customer', custId);
-                    }else{
+                    } else {
                         RevChXmlInError = true;
                     }
                 }
@@ -7515,11 +7515,11 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                 //xmlString= xmlString+ '<p:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>'
 
                 var additionalData = {};
-                if(isRevChgXml && RevChXmlInError){
+                if (isRevChgXml && RevChXmlInError) {
                     additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid] = [];
                     additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid].push('Non è possibile generare il documento elettronico in quanto non è presente a sistema un Customer con Category = Customer Selfinvoice. Correggere la mancanza e rigenerare il file .XML');
                     retObj.Errors[transaction.transaction.Numero + '_' + transaction.transaction.Internalid] = additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid];
-                }else {
+                } else {
                     //nlapiLogExecution('DEBUG', '_getXMLEInvoice!!', 'getExecutionContext: ' + nlapiGetContext().getExecutionContext());
                     var resTrans = _getTranObjFromRecord2022(Config, transaction, subRec, customerSelfInvoiceRec, schedScriptHandler);
                     var tranObj = resTrans.tranObj;
@@ -7561,7 +7561,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
                         if (typeof additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid] == 'undefined') {
                             additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid] = [];
                         }
-                        if(responseBody.error) {
+                        if (responseBody.error) {
                             additionalData[transaction.transaction.Numero + '_' + transaction.transaction.Internalid].push('ERROR_ENRINCH_JSON_CUSTOM_TEMPLATE: ' + JSON.stringify(responseBody.error));
                         }
                     }
@@ -7658,7 +7658,7 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
             return newString
         }
 
-        function orderNodes(payload){
+        function orderNodes(payload) {
             var nodoToOrder = payload.nodoToOrder;
             var keysOrder = payload.keysOrder;
             var currentObj = JSON.parse(JSON.stringify(nodoToOrder));
@@ -7697,12 +7697,12 @@ define('IL_EInvoiceModel2022', ['IL_SequenceNumber', 'IL_EdocumentNumbersExtract
 var myGovernanceThreshold = 200, // RESCHEDULE WHEN REMAINING UNITS ARE LOWER THAN THIS PARAM
     myDurationThreshold = 10; // RESCHEDULE WHEN RUNNING FOR MORE MINUTES THAN THIS PARAM
 
-    var schedScriptHandler = new SchedScriptHandler();
+var schedScriptHandler = new SchedScriptHandler();
 schedScriptHandler.init(myGovernanceThreshold, myDurationThreshold);
 
 var objContext = nlapiGetContext();
 define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EInvoiceModel2022'],
-    function(EInvModel, sequenceNumber, EInvModel2022) {
+    function (EInvModel, sequenceNumber, EInvModel2022) {
         function getTransactionReferences(internalIdErrors) {
             var transactionSearch = nlapiSearchRecord("transaction", null,
                 [
@@ -7748,27 +7748,37 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
         function _scheduled_getBulkEInvoices() {
             nlapiLogExecution('DEBUG', 'scheduled_getBulkEInvoices', 'START');
 
-              var selectedTransactions = JSON.parse(objContext.getSetting('script', 'custscript_clu_il_transactions_list'));
-              var isEinv2022 = objContext.getSetting('script', 'custscript_il_is_einv_2022') == 'T';
-              var folderId = objContext.getSetting('script', 'custscript_clu_il_folderId');
+            var selectedTransactions = JSON.parse(objContext.getSetting('script', 'custscript_clu_il_transactions_list'));
+            var isEinv2022 = objContext.getSetting('script', 'custscript_il_is_einv_2022') == 'T';
+            var folderId = objContext.getSetting('script', 'custscript_clu_il_folderId');
 
-              if (!folderId){
+            nlapiLogExecution('DEBUG', 'selectedTransactions:<br>isEinv2022:<br>folderId',
+                selectedTransactions + '<br>' + isEinv2022 + '<br>' + folderId);
+            if (!folderId) {
                 throw 'Missing folderId: ' + folderId;
-              }
+            }
 
             try {
 
                 var statusFile, submittedFileId;
 
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
+                nlapiLogExecution('DEBUG', 'schedScriptHandler.checkIfICanContinueOrRescheduleScript()','schedScriptHandler.checkIfICanContinueOrRescheduleScript()');
                 statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Estrazione dati in corso...');
+                nlapiLogExecution('DEBUG', 'statusFile','statusFile');
+                
                 statusFile.setFolder(-15);
                 nlapiSubmitFile(statusFile);
+                nlapiLogExecution('DEBUG', 'nlapiSubmitFile(statusFile)','nlapiSubmitFile(statusFile)');
                 var EInvoices;
-                if(isEinv2022 == false) {
+                if (isEinv2022 == false) {
+                    nlapiLogExecution('DEBUG', 'isEinv2022:','false: prima di eseguire EInvModel.generateEInvoices');
                     EInvoices = EInvModel.generateEInvoices(selectedTransactions, schedScriptHandler);
-                }else{
+                    nlapiLogExecution('DEBUG', 'isEinv2022:','false');
+                } else {
+                    nlapiLogExecution('DEBUG', 'isEinv2022:','true: prima di eseguire EInvModel.generateEInvoices');
                     EInvoices = EInvModel2022.generateEInvoices(selectedTransactions, schedScriptHandler);
+                    nlapiLogExecution('DEBUG', 'isEinv2022:','true');
                 }
                 nlapiLogExecution('DEBUG', 'scheduled_getBulkEInvoices', 'finisched generation einvoices');
 
@@ -7778,7 +7788,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                 nlapiSubmitFile(statusFile);
 
                 var isError = false;
-                if(_.size(EInvoices.Errors) > 0){
+                if (_.size(EInvoices.Errors) > 0) {
                     isError = true;
                 }
 
@@ -7788,7 +7798,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
 
                 nlapiLogExecution('DEBUG', 'scheduled_getBulkEInvoices', 'finisched generation einvoices');
 
-                if(numberOfTransactions > 0) {
+                if (numberOfTransactions > 0) {
                     var folderName = idPaeseEIdCodice + '_' + sequenceNumber.getAndCreateSequenceNumber('customrecord_clu_il_seqnumb_einv_zipprog', 'customsearch_clu_il_greatseqnumb_einvzip', 5);
                     nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'folderName: ' + folderName);
                     schedScriptHandler.checkIfICanContinueOrRescheduleScript();
@@ -7796,7 +7806,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                         nlapiSubmitField('folder', folderId, 'name', folderName);
                     }
                     catch (err) {
-                        throw 'Folder Already Existing ('+folderName+')';
+                        throw 'Folder Already Existing (' + folderName + ')';
                     }
 
                     nlapiLogExecution('DEBUG', 'scheduled_getBulkEInvoices', 'number of transactions ' + numberOfTransactions);
@@ -7808,24 +7818,24 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                             var tranId = keySplitted[0];
                             var tranType = keySplitted[1];
                             nlapiLogExecution('DEBUG', 'getAndCreateSequenceNumber', 'getbulk');
-                            try {                                
+                            try {
                                 //var fileName = idPaeseEIdCodice + '_' + sequenceNumber.getAndCreateSequenceNumber('customrecord_clu_il_seqnumb_einvname', 'customsearch_clu_il_greatseqnumb_einvnam', 5) + '.xml';
                                 var fileName = idPaeseEIdCodice + '_' + sequenceNumber.generateSequentialUniqueFileCode() + '.xml';
                                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                                 var fileCreatedZipFold = nlapiCreateFile(fileName, 'XMLDOC', einvoice);
                                 fileCreatedZipFold.setFolder(folderId);
                                 var submittedXMLFileIdZipFold = nlapiSubmitFile(fileCreatedZipFold);
-    
+
                                 // Oltre a salvarlo nella cartella per lo zip, lo salvo in un altra con il nome della transazione
                                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                                 var sTranType = '';
-                                if(tranType == 'CustInvc'){
+                                if (tranType == 'CustInvc') {
                                     sTranType = 'invoice';
-                                }else if(tranType == 'CustCred'){
+                                } else if (tranType == 'CustCred') {
                                     sTranType = 'creditmemo';
-                                }else if(tranType == 'VendBill'){
+                                } else if (tranType == 'VendBill') {
                                     sTranType = 'vendorbill';
-                                }else if(tranType == 'VendCred'){
+                                } else if (tranType == 'VendCred') {
                                     sTranType = 'vendorcredit';
                                 }
                                 var documentNumber = nlapiLookupField(sTranType, tranId, 'tranid');
@@ -7839,7 +7849,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                                     throw 'Multiple Output folder found, please contact system administrator'
                                 }
                                 var OutputFolderId = OutputFolderSrc[0].getValue('internalid');
-    
+
                                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                                 var idTransFolder = _getFolderIdOrCreateIt(documentNumber, OutputFolderId);
                                 var fileCreatedTranFold = nlapiCreateFile(fileName, 'XMLDOC', einvoice);
@@ -7847,21 +7857,21 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                                 var submittedXMLFileIdTransFold = nlapiSubmitFile(fileCreatedTranFold);
                                 nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices Trans Folder', 'File created id: ' + submittedXMLFileIdTransFold);
                                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
-    
-                                nlapiSubmitField(sTranType, tranId, ['custbody_clu_il_is_already_printed', 'custbody_clu_il_last_etransaction', 'custbody_il_e_transaction_error','custbody_il_force_generation_etransact'], ['T', submittedXMLFileIdZipFold, '', 'F']);
-    
+
+                                nlapiSubmitField(sTranType, tranId, ['custbody_clu_il_is_already_printed', 'custbody_clu_il_last_etransaction', 'custbody_il_e_transaction_error', 'custbody_il_force_generation_etransact'], ['T', submittedXMLFileIdZipFold, '', 'F']);
+
                                 nlapiLogExecution('DEBUG', 'deb storage', 'selectedTransactions: ' + tranId + ' - submittedXMLFileIdZipFold: ' + submittedXMLFileIdZipFold);
                                 currentStatus = index >= numberOfTransactions ? 'Clicca il pulsante "Scarica E-Transactions" per scaricare lo Zip File con le transazioni create' : 'Creazione Fatture Elettroniche ' + (index + '/' + numberOfTransactions);
                                 nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'currentStatus: ' + currentStatus);
-    
+
                                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
                                 var statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', '' + currentStatus + '');
                                 statusFile.setFolder(-15);
                                 var submittedStatusFileId = nlapiSubmitFile(statusFile);
-                                nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'File Name: '+ fileName +' submittedFileId: ' + submittedStatusFileId + ' content: ' + currentStatus);
+                                nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'File Name: ' + fileName + ' submittedFileId: ' + submittedStatusFileId + ' content: ' + currentStatus);
                                 index++;
                             } catch (error) {
-                                if(EInvoices.Errors[key]){
+                                if (EInvoices.Errors[key]) {
                                     EInvoices.Errors[key].concat([JSON.stringify(error)]);
                                 } else {
                                     EInvoices.Errors[key] = [JSON.stringify(error)];
@@ -7882,8 +7892,8 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                 if (isError) {
                     nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'EInvoices.Errors: ' + JSON.stringify(EInvoices.Errors));
                     var internalIdErrors = [];
-                    _.each(EInvoices.Errors, function(errors, key){
-                        if(errors) {
+                    _.each(EInvoices.Errors, function (errors, key) {
+                        if (errors) {
                             // var keySplitted = key.split('_');
                             // var idTran = keySplitted[0];
                             // var tranNum = keySplitted[1];
@@ -7892,7 +7902,7 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                             var regexGetTranNum = /[^_]*$/g;
                             var tranNum = key.match(regexGetTranNum)[0];
 
-                            if(tranNum == 'CustInvc' || tranNum == 'CustCred'){
+                            if (tranNum == 'CustInvc' || tranNum == 'CustCred') {
                                 internalIdErrors.push(idTran);
                             } else {
                                 internalIdErrors.push(tranNum);
@@ -7903,10 +7913,10 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                     var errorTransactionReferences = getTransactionReferences(internalIdErrors);
                     nlapiLogExecution('DEBUG', 'test errorTransactionReferences', 'errorTransactionReferences: ' + JSON.stringify(errorTransactionReferences));
                     var IsFirstRow = true;
-                    _.each(EInvoices.Errors, function(errors, key){
-                        if(errors) {
+                    _.each(EInvoices.Errors, function (errors, key) {
+                        if (errors) {
 
-                            if (IsFirstRow){
+                            if (IsFirstRow) {
                                 IsFirstRow = false;
                                 strError += '</br><span style="font-size: 14px;">Si sono verificati degli errori durante il processo di creazione massivo</span>';
                             }
@@ -7918,18 +7928,18 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                             var regexGetTranNum = /[^_]*$/g;
                             var tranNum = key.match(regexGetTranNum)[0];
 
-                            if(tranNum == 'CustInvc' || tranNum == 'CustCred'){
+                            if (tranNum == 'CustInvc' || tranNum == 'CustCred') {
                                 nlapiLogExecution('DEBUG', 'test errorTransactionReferences', 'idTran: ' + idTran);
                                 nlapiLogExecution('DEBUG', 'test errorTransactionReferences', 'errorTransactionReferences[idTran]: ' + errorTransactionReferences[idTran]["tranid"]);
                                 var tranId_ = JSON.parse(JSON.stringify(idTran));
                                 idTran = errorTransactionReferences[idTran]["tranid"];
                                 tranNum = tranId_;
                             } else {
-                                var tranId_ = tranNum; 
+                                var tranId_ = tranNum;
                             }
                             savedETransactionError(tranId_, JSON.stringify(errors), errorTransactionReferences);
 
-                            strError += '</br></br><span style="font-size: 12px;">'+ idTran + ' (id: '+ tranNum +'):</span>';
+                            strError += '</br></br><span style="font-size: 12px;">' + idTran + ' (id: ' + tranNum + '):</span>';
                             _.each(errors, function (error) {
                                 strError += '</br><span style="font-size: 10px;">&nbsp;&nbsp;&nbsp;' + error + '</span>';
                             });
@@ -7943,16 +7953,16 @@ define('IL_Get_Bulk_EInvoices', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'IL_EI
                 }
                 nlapiLogExecution('DEBUG', '_scheduled_getBulkEInvoices', 'strError: ' + strError);
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
-                statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Creazione completa; '+strError.replace('Creazione completa,',''));
+                statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Creazione completa; ' + strError.replace('Creazione completa,', ''));
                 statusFile.setFolder(-15);
                 submittedFileId = nlapiSubmitFile(statusFile);
             } catch (exc) {
-                  var ExceptionStr = exc.toString() + ' on line: ' + exc.lineNumber||'unknown';
+                var ExceptionStr = exc.toString() + ' on line: ' + exc.lineNumber || 'unknown';
 
                 nlapiLogExecution('ERROR', 'scheduled_getBulkEInvoices', 'An Error Has Occured, exc: ' + ExceptionStr);
 
                 schedScriptHandler.checkIfICanContinueOrRescheduleScript();
-                var statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Si e\' verificato un errore durante la creazione schedulata dei documenti, contattare il support; Error: ' +  ExceptionStr);
+                var statusFile = nlapiCreateFile('scheduledScriptStatus.txt', 'PLAINTEXT', 'Si e\' verificato un errore durante la creazione schedulata dei documenti, contattare il support; Error: ' + ExceptionStr);
                 statusFile.setFolder(-15); // La folder -15 è SuiteScripts del FileCabinet
                 nlapiSubmitFile(statusFile);
             }
@@ -7972,18 +7982,18 @@ scheduled_getBulkEInvoices = function () {
 var _getFolderIdOrCreateIt = function (folderName, parentFolder) {
     var filters = [];
     filters.push(new nlobjSearchFilter('name', null, 'is', folderName));
-    if(parentFolder){
+    if (parentFolder) {
         filters.push(new nlobjSearchFilter('parent', null, 'is', parentFolder));
     }
 
-    nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'Filters --> folderName:'+folderName+' - parentFolder:'+parentFolder);
+    nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'Filters --> folderName:' + folderName + ' - parentFolder:' + parentFolder);
     var columns = [];
     columns.push(new nlobjSearchColumn('internalid'));
 
     var FolderSrch = nlapiSearchRecord('folder', null, filters, columns);
 
     if (FolderSrch) {
-        nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'FolderSrch.length: '+FolderSrch.length);
+        nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'FolderSrch.length: ' + FolderSrch.length);
         if (FolderSrch.length == 1) {
             return FolderSrch[0].getId();
         } else {
@@ -7994,12 +8004,12 @@ var _getFolderIdOrCreateIt = function (folderName, parentFolder) {
         folder.setFieldValue('parent', parentFolder); // sotto la cartella Fatture Elettroniche che è sotto SuiteScript
         folder.setFieldValue('name', folderName);
         var tranFolderId = nlapiSubmitRecord(folder);
-        nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'Folder with name : '+folderName + ' created. Id: ' + tranFolderId);
+        nlapiLogExecution('DEBUG', '_getFolderIdOrCreateIt', 'Folder with name : ' + folderName + ' created. Id: ' + tranFolderId);
         return tranFolderId;
     }
 };
 
-_paddd = function(n, width, z){
+_paddd = function (n, width, z) {
     z = z || '0';
     n = n + '';
     return n.length >= width ? n : new Array(width - n.length + 1).join(z) + n;
