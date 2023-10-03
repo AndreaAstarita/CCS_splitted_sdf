@@ -11,7 +11,7 @@
             name: 'custscript_il_automatic_gene_einvoic_ss'
         });
         log.debug('einv2022', 'savedSearchId: ' + savedSearchId);
-
+        // AA - QUESTO PARAMETRO DEVE ESSERE FLAGGATO, ALTRIMENTI MI DA UN ERRORE DI "INVALID TYPE": non so per quale motivo!!
         var isEinv2022 = scriptObj.getParameter({
             name: 'custscript_il_is_einvoice_2022'
         }) == true;
