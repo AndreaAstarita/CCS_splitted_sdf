@@ -109,7 +109,29 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
         }
 
     }
+    function EmailRiepilogo(allegato) {
+        // log.error('Stage: ' + stage + ' failed', e);
+        var user = runtime.getCurrentUser();
+        var user_id = user.id
+        var recipient = user.email;
+        log.debug({
+            title: user_id,
+            details: recipient
+        });
+        var author = user_id; // Rappresenta l'InternalId dell'utente registrato in NetSuite. Meglio metterlo come parametro.
+        var recipients = recipient;
+        var subject = 'Pulizia Anagrafiche Clienti';
+        var body = 'Resoconto della pulizia anagrafiche clienti eseguita dallo script "[CCS] Delete Customer".\n' +
+            'In allegato i record eliminati e i record andati in errore.';
 
+        email.send({
+            author: author,
+            recipients: recipients,
+            subject: subject,
+            body: body,
+            attachments: [allegato]
+        });
+    }
     function reduce(context) {
         log.debug({
             title: 'SONO NEL REDUCE'
@@ -122,7 +144,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
         var csv = context.key + context.values.join("\r\n");
         var today = new Date();
         var fileCSV = file.create({
-            name: 'Rapporto_Pulizia_Anagrafiche_'+today+'.csv',
+            name: 'Rapporto_Pulizia_Anagrafiche_' + today + '.csv',
             fileType: file.Type.CSV,
             contents: csv
         });
@@ -136,7 +158,23 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
             title: 'id file CSV: ',
             details: idFileCSV
         });
-
-
+        // REcupero il pdf:
+        var fileCSVLoad = file.load({
+            id: idFileCSV
+        });
+        try{
+            EmailRiepilogo(fileCSVLoad);
+            log.audit({
+                title: 'Email inviata al destinatario: ',
+                details: runtime.getCurrentUser().email
+            });
+        }catch(e){
+            log.error({
+                title: 'Non riesco ad inviare la email di riepilogo: ',
+                details: e
+            });
+        }
+        
     }
+
 });
