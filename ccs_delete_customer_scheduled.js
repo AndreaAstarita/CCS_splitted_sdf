@@ -3,13 +3,13 @@
  * @NScriptType MapReduceScript
  * @NModuleScope SameAccount
  */
-define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file'], function (format, search, log, runtime, record, file) {
+define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/email'], function (format, search, log, runtime, record, file, email) {
 
     return {
         getInputData: getInputData,
-        map: map
+        map: map,
+        reduce: reduce
     }
-
 
     function getInputData() {
 
@@ -40,7 +40,6 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file'], fun
 
     }
 
-
     function getTransactionCustomer(internalidSavedSearch) {
         var ordersSearchObj = search.load({
             id: internalidSavedSearch
@@ -60,7 +59,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file'], fun
                     var oResult = {};
                     oResult.internalIdCustomer = partialResults[i].getValue({
                         name: 'internalid'
-                       // ,summary: "GROUP"
+                        // ,summary: "GROUP"
                     });
                     aResults.push(oResult);
                 }
@@ -72,7 +71,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file'], fun
     }
 
     function map(context) {
-
+        var csvHead = "ID Customer;Eliminato;Errore\r\n";
         try {
 
             var data = JSON.parse(context.value); //read the data
@@ -85,22 +84,59 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file'], fun
                 details: data.internalIdCustomer
             });
 
+            record.delete({
+                type: record.Type.CUSTOMER,
+                id: data.internalIdCustomer,
+            });
 
-                    record.delete({
-                        type: record.Type.CUSTOMER,
-                        id: data.internalIdCustomer,
-                    });
+            context.write({
+                key: csvHead,
+                value: data.internalIdCustomer + ';SI;nessuno'
+            });
 
-            }
-
-          catch
-            (ex) {
-
+        }
+        catch
+        (ex) {
             errorLog = ex;
             log.error({
-                title: 'map: error delete Customer with ID '+ data.internalIdCustomer,
+                title: 'map: error delete Customer with ID ' + data.internalIdCustomer,
                 details: ex
             });
+            context.write({
+                key: csvHead,
+                value: data.internalIdCustomer + ';NO;' + ex
+            });
         }
+
+    }
+
+    function reduce(context) {
+        log.debug({
+            title: 'SONO NEL REDUCE'
+        });
+        log.debug({
+            title: context.key,
+            details: context.values
+        });
+
+        var csv = context.key + context.values.join("\r\n");
+        var today = new Date();
+        var fileCSV = file.create({
+            name: 'Rapporto_Pulizia_Anagrafiche_'+today+'.csv',
+            fileType: file.Type.CSV,
+            contents: csv
+        });
+        var scriptObj = runtime.getCurrentScript();
+        var TEMPFOLDER = scriptObj.getParameter({ name: 'custscript_tempfolder' });
+
+        fileCSV.folder = TEMPFOLDER;
+        // Save the file
+        var idFileCSV = fileCSV.save();
+        log.audit({
+            title: 'id file CSV: ',
+            details: idFileCSV
+        });
+
+
     }
 });
