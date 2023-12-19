@@ -115,22 +115,33 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
         var user_id = user.id
         var recipient = user.email;
         log.debug({
+            title: "Parametri User:",
+            details: user
+        });
+        log.debug({
             title: user_id,
             details: recipient
         });
-        var author = user_id; // Rappresenta l'InternalId dell'utente registrato in NetSuite. Meglio metterlo come parametro.
-        var recipients = recipient;
+        var author = '1308042'; // Rappresenta l'InternalId dell'utente registrato in NetSuite. Meglio metterlo come parametro.
+        var recipients = 'andrea.astarita@m3gcons.it; palma.lombardi@m3gcons.it';
         var subject = 'Pulizia Anagrafiche Clienti';
         var body = 'Resoconto della pulizia anagrafiche clienti eseguita dallo script "[CCS] Delete Customer".\n' +
             'In allegato i record eliminati e i record andati in errore.';
-
-        email.send({
-            author: author,
-            recipients: recipients,
-            subject: subject,
-            body: body,
-            attachments: [allegato]
-        });
+        try {
+            email.send({
+                author: author,
+                recipients: recipients,
+                subject: subject,
+                body: body,
+                attachments: [allegato]
+            });
+        } catch (error) {
+            log.error({
+                title: 'Invio Fallito: ',
+                details: error
+            });
+        }
+        
     }
     function reduce(context) {
         log.debug({
