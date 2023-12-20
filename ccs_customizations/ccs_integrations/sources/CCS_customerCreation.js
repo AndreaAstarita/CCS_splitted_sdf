@@ -6,13 +6,13 @@
  * @NScriptType Restlet
  * @NModuleScope SameAccount
  */
-define(['N/log', 'N/record', 'N/query'],
+define(['N/log', 'N/record', 'N/query', 'N/search'],
     /**
      * @param {log} log
      * @param {record} record
      */
 
-    function (log, record, query) {
+    function (log, record, query, search) {
         // Funzione che estrae l'internal ID a partire dall'external ID
         function cercaID(extID) {
             var sql = 'SELECT '
@@ -69,8 +69,11 @@ define(['N/log', 'N/record', 'N/query'],
                 return true;
             });
             // Object.keys(F)[0]
+            /* // Rinuncio agli oggetti per semplicificare: abbiamo fretta!!!!
             var nazioneProvincia = {};
             nazioneProvincia[nazione] = codiceProv;
+            */
+            var nazioneProvincia = [nazione, codiceProv];
             return nazioneProvincia;
         }
         // Funzione che assegna i campi in base alla tipologia:
@@ -79,14 +82,23 @@ define(['N/log', 'N/record', 'N/query'],
                 // Implementazione dell'eccezione solo per il caso del campo 'state'
                 if (K === 'state' && F.length > 2) {
                     var nazProv = getTranscodProv(F);
-                    const sCountry = ['ITALY', 'UNITED STATES', 'GREAT BRITAIN', 'IRELAND'];
-                    if (sCountry.includes(Object.keys(nazProv)[0])) {
-                        rec.setValue({ fieldId: K, value: nazProv[Object.keys(nazProv)[0]] });
+                    log.debug("nazProv:", nazProv);
+                    // log.debug("Object.keys(nazProv)[0]:", JSON.stringify(Object.keys(nazProv)[0]));
+                    const sCountry = ["ITALY", "UNITED STATES", "GREAT BRITAIN", "IRELAND"];
+                    log.debug("nazProv[0]: ITALY", nazProv[0] === "ITALY");
+                    // Problema con la funzione Includes, altrimenti avrei usato quella. Con gli OR fa schifo ma i tempi sono stretti e non posso farlo in modo più elegante. 
+                    if (nazProv[0] === "ITALY" ||
+                        nazProv[0] === "UNITED STATES" ||
+                        nazProv[0] === "GREAT BRITAIN" ||
+                        nazProv[0] === "IRELAND") {
+                        log.debug("Countries Specifici:", sCountry);
+                        rec.setValue({ fieldId: K, value: nazProv[1] });
                         log.debug({
                             title: K,
                             details: rec.getValue({ fieldId: K })
                         });
                     } else {
+                        log.debug("Countries Non Specifici:", 'dicitura standard EE');
                         rec.setValue({ fieldId: K, value: 'EE' });
                         log.debug({
                             title: K,
