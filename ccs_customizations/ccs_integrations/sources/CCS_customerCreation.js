@@ -39,7 +39,7 @@ define(['N/log', 'N/record', 'N/query', 'N/search'],
                 type: "customrecord_transcode_prov",
                 filters:
                     [
-                        ["custrecord_provincia", "is", cod]
+                        ["formulatext: UPPER({custrecord_provincia})","is",cod.toUpperCase()]
                     ],
                 columns:
                     [
