@@ -469,7 +469,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 });
 
                 // CREATE CONNECTION AND SEND FILES:
-                /*
+                
                 var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
                 log.audit({
                     title: 'Connection',
@@ -515,7 +515,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 file.delete({
                     id: idFilePdf
                 });
-                */
+                
             } catch (e) {
                 log.error({
                     title: e.name,
