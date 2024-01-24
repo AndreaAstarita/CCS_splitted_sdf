@@ -9190,7 +9190,8 @@ define('IL_Bulk_EInvoice_Creation', ['IL_EInvoiceModel', 'IL_SequenceNumber', 'I
                                         ],
                                         ['T', '', 'F', submittedXMLFileId]
                                     );
-
+                                    nlapiLogExecution('parametri assegnati', 'Assegnazione dei Parametri: custbody_clu_il_is_already_printed', documentNumber);
+                                        
                                     response.setContentType('XMLDOC', fileName, 'attachment');
                                     response.write(EInvoicesObj[tranId + '_' + tranType]);
                                     FormFields['custpage_schedstatus'].setDefaultValue('');
