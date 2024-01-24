@@ -2,7 +2,7 @@
  *@NApiVersion 2.0
  *@NScriptType ScheduledScript
  */
- define(['N/record', 'N/search', 'N/task', 'N/runtime','N/utils'], function (record, search, task, runtime,utils) {
+ define(['N/record', 'N/search', 'N/task', 'N/runtime','./utils'], function (record, search, task, runtime,utils) {
 
     function execute(context) {
         log.debug('START');
