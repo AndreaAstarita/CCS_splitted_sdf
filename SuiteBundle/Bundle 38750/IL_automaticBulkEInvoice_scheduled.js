@@ -2,7 +2,7 @@
  *@NApiVersion 2.0
  *@NScriptType ScheduledScript
  */
- define(['N/record', 'N/search', 'N/task', 'N/runtime'], function (record, search, task, runtime) {
+ define(['N/record', 'N/search', 'N/task', 'N/runtime','N/utils'], function (record, search, task, runtime,utils) {
 
     function execute(context) {
         log.debug('START');
@@ -40,17 +40,29 @@
             var folderId = generateFolderFromPath('IAL - Documents/IAL E-Transactions/[IL] ZIP E-Invoices/' + timestamp);
             log.debug('folderId', folderId);
             try {
-                var scheduledScript = task.create({
-                    taskType: task.TaskType.SCHEDULED_SCRIPT
-                });
-                scheduledScript.scriptId = 'customscript_clu_il_get_bulk_einvoices';
-                scheduledScript.deploymentId = 'customdeploy_clu_il_get_bulk_einvoices';
-                scheduledScript.params = {
+                // var scheduledScript = task.create({
+                //     taskType: task.TaskType.SCHEDULED_SCRIPT
+                // });
+                // scheduledScript.scriptId = 'customscript_clu_il_get_bulk_einvoices';
+                // scheduledScript.deploymentId = 'customdeploy_clu_il_get_bulk_einvoices';
+                // scheduledScript.params = {
+                //     'custscript_clu_il_transactions_list': transactions,
+                //     'custscript_clu_il_folderid': folderId,
+                //     'custscript_il_is_einv_2022': (isEinv2022==true?'T':'F')
+                // };
+                var params = {
                     'custscript_clu_il_transactions_list': transactions,
                     'custscript_clu_il_folderid': folderId,
                     'custscript_il_is_einv_2022': (isEinv2022==true?'T':'F')
                 };
-                var taskId = scheduledScript.submit();
+                utils.runMapReduceWithRetry(
+                    "customscript_il_automatic_genera_einvoic",
+                    params,
+                    [
+                        "customdeploy_il_automatic_genera_einvoic",
+                        "customdeploy_il_automatic_genera_einvoi2"
+                    ])
+                // var taskId = scheduledScript.submit();
             } catch (error) {
                 log.debug('Automatic Einvoice Error', error);
             }
