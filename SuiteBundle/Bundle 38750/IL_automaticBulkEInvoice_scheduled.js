@@ -56,11 +56,11 @@
                     'custscript_il_is_einv_2022': (isEinv2022==true?'T':'F')
                 };
                 utils.runMapReduceWithRetry(
-                    "customscript_il_automatic_genera_einvoic",
+                    "customscript_clu_il_get_bulk_einvoices",
                     params,
                     [
-                        "customdeploy_il_automatic_genera_einvoic",
-                        "customdeploy_il_automatic_genera_einvoi2"
+                        "customdeploy_clu_il_get_bulk_einvoices",
+                        "customdeploy_clu_il_get_bulk_einvoices2"
                     ])
                 // var taskId = scheduledScript.submit();
             } catch (error) {

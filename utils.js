@@ -1,6 +1,6 @@
 /**
-* CLASS_SS.js
-* @NApiVersion 2.1
+* @NModuleScope Public
+* @NApiVersion 2.x
 */
 define(["N/task"], function (task) {
     //funzione per gestire chiamate multiple di un map reduce con più deploymentid
