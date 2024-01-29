@@ -55,13 +55,59 @@
                     'custscript_clu_il_folderid': folderId,
                     'custscript_il_is_einv_2022': (isEinv2022==true?'T':'F')
                 };
+                
                 utils.runMapReduceWithRetry(
                     "customscript_clu_il_get_bulk_einvoices",
                     params,
                     [
                         "customdeploy_clu_il_get_bulk_einvoices",
                         "customdeploy_clu_il_get_bulk_einvoices2"
-                    ])
+                    ]);
+                
+
+                    /*
+                    deploymentIds = deploymentIds || [1]; // Default a [1] se non viene fornito nessun deployment ID
+                    var mrTask = task.create({
+                        taskType: task.TaskType.SCHEDULED_SCRIPT,
+                        scriptId: scriptId,
+                        params: params,
+                        deploymentId: deploymentIds[0] // Usa il primo deployment ID
+                    });
+            
+                    try {
+                        var taskId = mrTask.submit();
+                        log.audit('Task SCHEDULED_SCRIPT avviato con ID ' + taskId);
+                        log.debug("mrTask.deploymentId",mrTask.deploymentId)
+                    } catch (e) {
+                        // log.debug("e.code",e.code)
+                        // log.debug("e.name",e.name)
+                        if (e.name === 'FAILED_TO_SUBMIT_JOB_REQUEST_1') {
+                            var shiftSS = 0;
+                            // Se la task è già in esecuzione, cerca un altro deployment ID e riprova
+                            for (var i = 1; i < deploymentIds.length; i++) {
+                                shiftSS = savedSearchResultLimit*i;
+                                // modifico il parametro transazioni e se la SS di riferimento è la stessa:
+                                // Visto che non posso conoscere la SS dell'esecuzione precedente dovrò setttare i deployments in modo da sapere quando si passa da
+                                var transactions = getTransactionToGenerate(savedSearchId, savedSearchResultLimit);
+                                mrTask.deploymentId = deploymentIds[i];
+                                try {
+                                    var taskId = mrTask.submit();
+                                    log.audit('Task SCHEDULED_SCRIPT avviato con ID ' + taskId);
+                                    log.debug("mrTask.deploymentId",mrTask.deploymentId)
+                                    return;
+                                } catch (e) {
+                                    if (e.name !== 'FAILED_TO_SUBMIT_JOB_REQUEST_1') {
+                                        log.error('Errore durante l\'avvio della task SCHEDULED_SCRIPT', e);
+                                        return;
+                                    }
+                                }
+                            }
+                            // Se tutti i deployment ID sono già in esecuzione, esce con errore
+                            log.error('Tutti i deployment ID della task SCHEDULED_SCRIPT sono già in esecuzione');
+                        } else {
+                            log.error('Errore durante l\'avvio della task SCHEDULED_SCRIPT', e);
+                        }
+                    } */
                 // var taskId = scheduledScript.submit();
             } catch (error) {
                 log.debug('Automatic Einvoice Error', error);

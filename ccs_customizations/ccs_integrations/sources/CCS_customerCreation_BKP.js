@@ -75,7 +75,7 @@ define(['N/log', 'N/record', 'N/query'],
 
         // Funzione di creazione dei record:
         function CreateNetSuiteRecord(requestBody, recty) {
-            log.debug('Post body', requestBody);
+            log.audit('Post body', requestBody);
             try {
             // Cerca l'External ID: e restituisce l'Internal ID
                 var Int_ID = cercaID(requestBody.externalid);
@@ -220,7 +220,7 @@ define(['N/log', 'N/record', 'N/query'],
 
                 log.debug('REC: ', REC);
                 var id = REC.save({});
-                log.debug('record save with id', id);
+                log.audit('record save with id', id);
 
                 return { internalId: id, success: true };
             } catch (e) {
