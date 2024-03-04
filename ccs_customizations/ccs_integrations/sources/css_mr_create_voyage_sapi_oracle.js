@@ -391,6 +391,12 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
                     // infine riassegno la variabile al record corrispondente
                     recOracleDup.setValue({ fieldId: 'cseg_dlt_ccs_voyage_filterby_cseg_dlt_ccs_v_sapi', value: listaSapiPulita });
                     recOracleDup.save();
+
+                    // Check sulle associazioni rimosse:
+                    log.debug({
+                        title: 'Associazione SAPI-ORACLE rimossa: ',
+                        details: 'Oracle: '+idOracleDup+'<br>Sapi: '+idVoyageSapi.intId
+                    });
                 }
 
                 // Assegno il record type customrecord_cseg_dlt_ccs_voyage:
