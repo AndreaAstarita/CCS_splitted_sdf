@@ -59,6 +59,45 @@ define(['N/currentRecord', 'N/search', 'N/encode', 'N/file', 'N/format', 'N/log'
             }
         }
 
+        function searchVoyageMulti(name, recordtype) {
+            var voyageSearchObj = search.create({
+                type: recordtype,
+                filters:
+                    [
+                        ['name', 'is', name]
+                    ],
+                columns:
+                    [
+                        search.createColumn({
+                            name: 'name',
+                            sort: search.Sort.ASC,
+                            label: 'Name'
+                        }),
+                        search.createColumn({ name: 'internalid', label: 'Internal ID' }),
+                        search.createColumn({ name: 'externalid', label: 'External ID' })
+                    ]
+            });
+            var res = {
+                intId: '',
+                extId: ''
+            };
+            log.debug({
+                title: 'voyageSearchObj: ',
+                details: voyageSearchObj
+            });
+            var results = []
+            var searchResultCount = voyageSearchObj.runPaged().count;
+            log.debug('voyageSearchObj result count', searchResultCount);
+            voyageSearchObj.run().each(function (result) {
+                res = {};
+                res.intId = result.getValue({ name: 'internalid' });
+                res.extId = result.getValue({ name: 'externalid' });
+                results.push(res);
+                // .run().each has a limit of 4,000 results
+                return true;
+            });
+            return results;
+        }
         function searchVoyage(name, recordtype) {
             var voyageSearchObj = search.create({
                 type: recordtype,
