@@ -5,8 +5,8 @@
 define(['N/search', 'N/runtime', 'N/file', 'N/render', 'N/config', 'N/task', 'N/record', 'N/format', 'N/xml', '../utils/IL_commons', '../utils/underscore.min.js'], function (search, runtime, file, render, config, task, record, format, xml, ialCommons) {
 
 	var MAX_LINES_PER_PAGE = 22; //todo
-	var MAX_PAGES_PER_FILE = 1000; //todo
-	var MAX_LINES_PER_XLS_FILE = 8000;
+	var MAX_PAGES_PER_FILE = 1000; //todo : original 1000
+	var MAX_LINES_PER_XLS_FILE = 8000; // original 8000
 	var PURCHASE_SECTIONAL_TYPE = 9;
 
 	var _updateScriptStatus = function (scriptStatus, registerId, periodId, status) {
@@ -74,7 +74,7 @@ define(['N/search', 'N/runtime', 'N/file', 'N/render', 'N/config', 'N/task', 'N/
 			});
 			var auxiliarPagesNumber = +ScriptObj.getParameter({
 				name: 'custscript_il_bigd_auxiliar_pages'
-			}) || 500;
+			}) || 100; // valore originale: 500 - AA: Diminuendo il valore si previene il problema del SSS_FILE_CONTENT_SIZE_EXCEEDED sui PDF.
 			var invokerStrategyFile = file.load({
 				id: invokerFileId
 			});

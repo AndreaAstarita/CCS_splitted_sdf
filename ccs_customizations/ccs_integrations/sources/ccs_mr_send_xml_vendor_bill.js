@@ -25,6 +25,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
         var HTTPSMODULE;
         var SFTPMODULE;
         var TEMPFOLDER = 191;
+
         function getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout) {
             log.debug({
                 title: 'username',
@@ -41,16 +42,20 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
             log.debug({
                 title: 'hostKey',
                 details: hostKey
-            }); log.debug({
+            });
+            log.debug({
                 title: 'hostKeyType',
                 details: hostKeyType
-            }); log.debug({
+            });
+            log.debug({
                 title: 'port',
                 details: port
-            }); log.debug({
+            });
+            log.debug({
                 title: 'directory',
                 details: directory
-            }); log.debug({
+            });
+            log.debug({
                 title: 'timeout',
                 details: timeout
             });
@@ -60,11 +65,21 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 preConnectionObj.keyId = keyId;
                 preConnectionObj.url = url;
                 preConnectionObj.hostKey = hostKey;
-                if (username) { preConnectionObj.username = username; }
-                if (hostKeyType) { preConnectionObj.hostKeyType = hostKeyType; }
-                if (port) { preConnectionObj.port = Number(port); }
-                if (directory) { preConnectionObj.directory = directory; }
-                if (timeout) { preConnectionObj.timeout = Number(timeout); }
+                if (username) {
+                    preConnectionObj.username = username;
+                }
+                if (hostKeyType) {
+                    preConnectionObj.hostKeyType = hostKeyType;
+                }
+                if (port) {
+                    preConnectionObj.port = Number(port);
+                }
+                if (directory) {
+                    preConnectionObj.directory = directory;
+                }
+                if (timeout) {
+                    preConnectionObj.timeout = Number(timeout);
+                }
 
                 var connectionObj = SFTPMODULE.createConnection(preConnectionObj);
                 return connectionObj;
@@ -75,6 +90,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 });
             }
         }
+
         function EuropeoAnglosassone(dataSearch) {
             log.debug('dataSearch: ' + dataSearch);
             var cmdArray = dataSearch.split('/');
@@ -84,53 +100,45 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
             return newDate;
         }
         const getInputData = (inputContext) => {
-          	log.debug({
-                title: 'SONO NEL GET INPUT',
-                details: 'customsearch_xml_vendor_bill_sftp'
-            });
-          /*
-            var res = {
-                internalid: [],
-                idFile: [],
-                docNumber: [],
-                vendorPiva: [],
-                vendorExtid: [],
-                invDate: []
-            };
-            // getting files to upload using a saved search:
-            try {
-                var getFilesSearch = search.load({
-                    id: 'customsearch_xml_vendor_bill_sftp'
-                });
-                var getFilesSearchResults = getFilesSearch.run();
-                getFilesSearchResults.each(function(result) {
-                    res.idFile.push(result.getValue({ name: 'custbody_clu_il_last_etransaction' }));
-                    res.docNumber.push(result.getValue({ name: 'tranid' }));
-                    res.vendorPiva.push(result.getValue({ name: 'vatregnumber' }));
-                    res.vendorExtid.push(result.getValue({ name: 'externalid' }));
-                    res.invDate.push(result.getValue({ name: 'trandate' }));
-                    res.internalid.push(result.getValue({ name: 'internalid' }));
-                    return true;
-                });
-            } catch (e) {
-                log.error({
-                    title: 'errore:',
-                    details: e.message
-                });
-                res = e;
-            }
-            */
-          	var ss = search.load({
-                id: 'customsearch_xml_vendor_bill_sftp'
-            });
-          	log.debug({
-                title: 'customsearch_xml_vendor_bill_sftp',
-                details: ss
-            });
-
-            return search.load({
-                id: 'customsearch_xml_vendor_bill_sftp'
-            });
+            var searchObj = loadBaseSavedSearch('customsearch_xml_vendor_bill_sftp');
+            log.debug('searchObj', searchObj);
+            var searchResultCount = searchObj.runPaged().count;
+            log.debug('searchObj result count', searchResultCount);
+            var results = getAllResults(searchObj, getResultsFromSavedSearch);
+            return results;
+            // var res = {
+            //     internalid: [],
+            //     idFile: [],
+            //     docNumber: [],
+            //     vendorPiva: [],
+            //     vendorExtid: [],
+            //     invDate: []
+            // };
+            // // getting files to upload using a saved search:
+            // try {
+            //     var getFilesSearch = search.load({
+            //         id: 'customsearch_xml_vendor_bill_sftp'
+            //     });
+            //     var getFilesSearchResults = getFilesSearch.run();
+            //     getFilesSearchResults.each(function(result) {
+            //         res.idFile.push(result.getValue({ name: 'custbody_clu_il_last_etransaction' }));
+            //         res.docNumber.push(result.getValue({ name: 'tranid' }));
+            //         res.vendorPiva.push(result.getValue({ name: 'vatregnumber' }));
+            //         res.vendorExtid.push(result.getValue({ name: 'externalid' }));
+            //         res.invDate.push(result.getValue({ name: 'trandate' }));
+            //         res.internalid.push(result.getValue({ name: 'internalid' }));
+            //         return true;
+            //     });
+            // } catch (e) {
+            //     log.error({
+            //         title: 'errore:',
+            //         details: e.message
+            //     });
+            //     res = e;
+            // }
+            // return search.load({
+            //     id: 'customsearch_xml_vendor_bill_sftp'
+            // });
         };
 
         /**
@@ -151,154 +159,170 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
          */
         const map = (mapContext) => {
             log.debug('SONO NEL MAPPING:');
-			if (runtime.accountId == '7058462')
-			{
-            var ArrElement = JSON.parse(mapContext.value);
-            log.debug({
-                title: 'ArrElement: ',
-                details: ArrElement
-            });
+            if (runtime.accountId == '7058462') {
+                var ArrElement = JSON.parse(mapContext.value);
+                log.debug({
+                    title: 'ArrElement: ',
+                    details: ArrElement
+                });
 
-            /*
-            var valorek = mapContext.key;
-            log.debug({
-                title: 'valorek: ',
-                details: valorek
-            });
-            var ArrElement = mapContext.value;
-            log.debug({
-                title: 'ArrElement: ',
-                details: ArrElement
-            });
-*/
+                log.debug('CREA PARAMETRI CONNESSIONE:');
+                HTTPSMODULE = https;
+                SFTPMODULE = sftp;
+                log.debug('BEGIN');
+                var dummyFileId;
+                var dummyFile;
+                var username;
+                var keyId;
+                var passwordGuid;
+                var url;
+                var hostKey;
+                var hostKeyType;
+                var port;
+                var directory;
+                var timeout;
+                //var sftpInboundFolderId;
 
-            log.debug('CREA PARAMETRI CONNESSIONE:');
-            HTTPSMODULE = https;
-            SFTPMODULE = sftp;
-            log.debug('BEGIN');
-            var dummyFileId;
-            var dummyFile;
-            var username;
-            var keyId;
-            var passwordGuid;
-            var url;
-            var hostKey;
-            var hostKeyType;
-            var port;
-            var directory;
-            var timeout;
-            //var sftpInboundFolderId;
+                // Get Parameters:
+                var scriptObj = runtime.getCurrentScript();
+                log.debug('GUID parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_keyid_vb'
+                }));
+                keyId = scriptObj.getParameter({
+                    name: 'custscript_keyid_vb'
+                });
+                log.debug('GUID parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_passwordGuid_vb'
+                }));
+                passwordGuid = scriptObj.getParameter({
+                    name: 'custscript_passwordGuid_vb'
+                });
+                log.debug({
+                    title: 'HOSTKEY parameter: ',
+                    details: scriptObj.getParameter({
+                        name: 'custscript_hostkey_vb'
+                    })
+                });
+                hostKey = scriptObj.getParameter({
+                    name: 'custscript_hostkey_vb'
+                });
+                log.debug({
+                    title: 'HOSTKEYTYPE parameter: ',
+                    details: scriptObj.getParameter({
+                        name: 'custscript_hostkeytype_vb'
+                    })
+                });
+                hostKeyType = scriptObj.getParameter({
+                    name: 'custscript_hostkeytype_vb'
+                });
+                log.debug('USER parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_username_vb'
+                }));
+                username = scriptObj.getParameter({
+                    name: 'custscript_username_vb'
+                });
+                log.debug('URL parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_url_vb'
+                }));
+                url = scriptObj.getParameter({
+                    name: 'custscript_url_vb'
+                });
+                log.debug('PORT parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_port_vb'
+                }));
+                port = scriptObj.getParameter({
+                    name: 'custscript_port_vb'
+                });
+                log.debug('DIRECTORY parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_directory_in_vb'
+                }));
+                directory = scriptObj.getParameter({
+                    name: 'custscript_directory_in_vb'
+                });
+                log.debug('TIMEOUT parameter: ' + scriptObj.getParameter({
+                    name: 'custscript_timeout_vb'
+                }));
+                timeout = scriptObj.getParameter({
+                    name: 'custscript_timeout_vb'
+                });
+                //log.debug('sftp inbound folder id: ' + scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_vb' }));
+                //sftpInboundFolderId = scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_vb' });
 
-            // Get Parameters:
-            var scriptObj = runtime.getCurrentScript();
-            log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_keyid_vb' }));
-            keyId = scriptObj.getParameter({ name: 'custscript_keyid_vb' });
-            log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_passwordGuid_vb' }));
-            passwordGuid = scriptObj.getParameter({ name: 'custscript_passwordGuid_vb' });
-            log.debug({
-                title: 'HOSTKEY parameter: ',
-                details: scriptObj.getParameter({ name: 'custscript_hostkey_vb' })
-            });
-            hostKey = scriptObj.getParameter({ name: 'custscript_hostkey_vb' });
-            log.debug({
-                title: 'HOSTKEYTYPE parameter: ',
-                details: scriptObj.getParameter({ name: 'custscript_hostkeytype_vb' })
-            });
-            hostKeyType = scriptObj.getParameter({ name: 'custscript_hostkeytype_vb' });
-            log.debug('USER parameter: ' + scriptObj.getParameter({ name: 'custscript_username_vb' }));
-            username = scriptObj.getParameter({ name: 'custscript_username_vb' });
-            log.debug('URL parameter: ' + scriptObj.getParameter({ name: 'custscript_url_vb' }));
-            url = scriptObj.getParameter({ name: 'custscript_url_vb' });
-            log.debug('PORT parameter: ' + scriptObj.getParameter({ name: 'custscript_port_vb' }));
-            port = scriptObj.getParameter({ name: 'custscript_port_vb' });
-            log.debug('DIRECTORY parameter: ' + scriptObj.getParameter({ name: 'custscript_directory_in_vb' }));
-            directory = scriptObj.getParameter({ name: 'custscript_directory_in_vb' });
-            log.debug('TIMEOUT parameter: ' + scriptObj.getParameter({ name: 'custscript_timeout_vb' }));
-            timeout = scriptObj.getParameter({ name: 'custscript_timeout_vb' });
-            //log.debug('sftp inbound folder id: ' + scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_vb' }));
-            //sftpInboundFolderId = scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_vb' });
+                var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
+                log.audit({
+                    title: 'Connection',
+                    details: 'CREATED'
+                });
 
-            var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
-            log.audit({
-                title: 'Connection',
-                details: 'CREATED'
-            });
-
-            var idFile = ArrElement.values.custbody_clu_il_last_etransaction.value;
-            log.audit({
-                title: 'idFile to upload: ',
-                details: idFile
-            });
-            var fileToUpload = file.load(
-                {
+                var idFile = ArrElement.idFile;
+                log.audit({
+                    title: 'idFile to upload: ',
+                    details: idFile
+                });
+                var fileToUpload = file.load({
                     id: idFile
+                });
+
+                log.debug({
+                    title: 'fileToUpload: ',
+                    details: fileToUpload
+                });
+                try {
+                    // Copy, Rename and Upload files:
+                    var copyFile = file.copy({
+                        id: parseInt(idFile, 10),
+                        folder: TEMPFOLDER,
+                        conflictResolution: file.NameConflictResolution.RENAME_TO_UNIQUE
+                    });
+                } catch (e) {
+                    log.debug({
+                        title: e.name,
+                        details: e.message
+                    });
                 }
-            );
+                // Create new file name:
+                try {
+                    let newFileName = ArrElement.internalId;
+                    copyFile.name = newFileName + '.xml';
+                    log.debug({
+                        title: 'Nuovo nome:',
+                        details: copyFile.name
+                    });
+                    var fileId = copyFile.save();
+                    // End copy and Remane
+                    log.debug({
+                        title: 'id copy file:',
+                        details: fileId
+                    });
+                } catch (e) {
+                    log.debug({
+                        title: e.name,
+                        details: e.message
+                    });
+                }
 
-            log.debug({
-                title: 'fileToUpload: ',
-                details: fileToUpload
-            });
-            try {
-                // Copy, Rename and Upload files:
-                var copyFile = file.copy({
-                    id: parseInt(idFile, 10),
-                    folder: TEMPFOLDER,
-                    conflictResolution: file.NameConflictResolution.RENAME_TO_UNIQUE
-                });
-            } catch (e) {
-                log.debug({
-                    title: e.name,
-                    details: e.message
-                });
-            }
-            // Create new file name:
-            try {
-                let dateArray = ArrElement.values.trandate.split('/');
-                let newFileName = ArrElement.values.internalid.value;
-
-                copyFile.name = newFileName + '.xml';
-                log.debug({
-                    title: 'Nuovo nome:',
-                    details: copyFile.name
-                });
-                var fileId = copyFile.save();
-                // End copy and Remane
-                log.debug({
-                    title: 'id copy file:',
-                    details: fileId
-                });
-            } catch (e) {
-                log.debug({
-                    title: e.name,
-                    details: e.message
-                });
-            }
-
-            // Load file Renamed:
-            var fileToUploadRenamed = file.load(
-                {
+                // Load file Renamed:
+                var fileToUploadRenamed = file.load({
                     id: fileId
-                }
-            );
+                });
                 // Upload File renamed:
-            try {
-                sftpConnection.upload({
-                    file: fileToUploadRenamed,
-                    replaceExisting: true
-                });
-            } catch (e) {
-                log.error({
-                    title: 'Exception uploading file id: ' + ArrElement,
-                    details: e
-                });
-            }
-            //delete file in temp folder after upload
+                try {
+                    sftpConnection.upload({
+                        file: fileToUploadRenamed,
+                        replaceExisting: true
+                    });
+                } catch (e) {
+                    log.error({
+                        title: 'Exception uploading file id: ' + ArrElement,
+                        details: e
+                    });
+                }
+                //delete file in temp folder after upload
                 file.delete({
                     id: fileId
                 });
-			}//if
-                
+            } //if
+
         };
 
         /**
@@ -342,6 +366,59 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
         const summarize = (summaryContext) => {
 
         };
+
+        function loadBaseSavedSearch(savedSearchId) {
+            log.debug('loadBaseSavedSearch - savedSearchId', savedSearchId);
+            var searchLoaded = search.load({
+                id: savedSearchId
+            });
+            return searchLoaded;
+        }
+
+        /**
+         * @param {object} baseSearch - Object of the Saved Search Loaded
+         * @param {function name(el, columnResult, labelColums) {}} getResultsFromSavedSearch - Function to get values of the results elements
+         */
+        function getAllResults(baseSearch, getResultsFromSavedSearch) {
+            var searchResults = [];
+            var start = 0;
+            var partialResults = null;
+            var baseSearchObj = baseSearch.run();
+            var labelColums = {};
+
+            function getLabelAndIndexValue(element, index) {
+                labelColums[element.label.trim()] = index;
+            }
+            var columnResult = baseSearchObj.columns;
+            columnResult.forEach(getLabelAndIndexValue);
+            do {
+                partialResults = baseSearchObj.getRange({
+                    start: start,
+                    end: start + 1000
+                });
+                if (partialResults) {
+                    for (var i in partialResults) {
+                        searchResults.push(getResultsFromSavedSearch(partialResults[i], columnResult, labelColums));
+                    }
+                }
+                start += 1000;
+            } while (partialResults && partialResults.length >= 1000);
+            return searchResults;
+        }
+
+        function getResultsFromSavedSearch(el, columnResult, labelColums) {
+            var objSS = {};
+            var singleColumnKeyArray = Object.keys(labelColums);
+            singleColumnKeyArray.forEach(function (singleColumnKey) {
+                objSS[singleColumnKey.replace('_TEXT', '')] = singleColumnKey.indexOf('_TEXT') !== -1 ?
+                    el.getText(columnResult[labelColums[singleColumnKey]]) :
+                    el.getValue(columnResult[labelColums[singleColumnKey]]);
+                if (objSS[singleColumnKey.replace('_TEXT', '')] === '- None -') {
+                    objSS[singleColumnKey.replace('_TEXT', '')] = '';
+                }
+            });
+            return objSS;
+        }
 
         return {
             getInputData,

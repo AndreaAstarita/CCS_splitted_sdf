@@ -6,43 +6,115 @@
  * @NScriptType Restlet
  * @NModuleScope SameAccount
  */
-define(['N/log', 'N/record', 'N/query'],
-/**
- * @param {log} log
- * @param {record} record
- */
+define(['N/log', 'N/record', 'N/query', 'N/search'],
+    /**
+     * @param {log} log
+     * @param {record} record
+     */
 
-    function(log, record, query) {
-    // Funzione che estrae l'internal ID a partire dall'external ID
+    function (log, record, query, search) {
+        // Funzione che estrae l'internal ID a partire dall'external ID
         function cercaID(extID) {
             var sql = 'SELECT '
-            + '  s.id' // ATTENZIONE: SE SCRIVO internalid non lo prende perch� non � una saved search. ignoro il motivo.
-            + ' FROM '
-            + '  customer as s'
-            + ' WHERE '
-            + "  s.externalid = '" + extID + "'";
+                + '  s.id' // ATTENZIONE: SE SCRIVO internalid non lo prende perch� non � una saved search. ignoro il motivo.
+                + ' FROM '
+                + '  customer as s'
+                + ' WHERE '
+                + "  s.externalid = '" + extID + "'";
 
             var results = query.runSuiteQL({
                 query: sql
             });
             var intId = '';
             // Per usare una query bisogna usare la funzione iterator()
-            results.iterator().each(function(row) {
+            results.iterator().each(function (row) {
                 intId = row.value.getValue(0);
                 log.debug('InternalId corrispondente: ' + row.value.getValue(0));
                 return true;
             });
             return intId;
         }
-
+        function getTranscodProv(cod) {
+            var customrecord_transcode_provSearchObj = search.create({
+                type: "customrecord_transcode_prov",
+                filters:
+                    [
+                        ["formulatext: UPPER({custrecord_provincia})","is",cod.toUpperCase()]
+                    ],
+                columns:
+                    [
+                        search.createColumn({
+                            name: "id",
+                            sort: search.Sort.ASC,
+                            label: "ID"
+                        }),
+                        search.createColumn({ name: "scriptid", label: "Script ID" }),
+                        search.createColumn({ name: "custrecord_provincia", label: "Provincia" }),
+                        search.createColumn({ name: "custrecord_nazione", label: "Nazione" }),
+                        search.createColumn({ name: "custrecord_codice_stato", label: "Codice Stato" }),
+                        search.createColumn({ name: "custrecord_codice_provincia", label: "Codice Provincia" })
+                    ]
+            });
+            var searchResultCount = customrecord_transcode_provSearchObj.runPaged().count;
+            var codiceProv = '';
+            var nazione = '';
+            log.debug("customrecord_transcode_provSearchObj result count", searchResultCount);
+            customrecord_transcode_provSearchObj.run().each(function (result) {
+                codiceProv = result.getValue({
+                    name: 'custrecord_codice_provincia'
+                });
+                nazione = result.getValue({
+                    name: 'custrecord_nazione'
+                });
+                return true;
+            });
+            // Object.keys(F)[0]
+            /* // Rinuncio agli oggetti per semplicificare: abbiamo fretta!!!!
+            var nazioneProvincia = {};
+            nazioneProvincia[nazione] = codiceProv;
+            */
+            var nazioneProvincia = [nazione, codiceProv];
+            return nazioneProvincia;
+        }
         // Funzione che assegna i campi in base alla tipologia:
         function testi_liste_date(K, F, rec) {
             if (JSON.stringify(F).indexOf('{') == -1 && K != 'trandate') {
-                rec.setValue({ fieldId: K, value: F });
-                log.debug({
-                    title: K,
-                    details: rec.getValue({ fieldId: K })
-                });
+                // Implementazione dell'eccezione solo per il caso del campo 'state'
+                if (K === 'state' && F.length > 2) {
+                    var nazProv = getTranscodProv(F);
+                    log.debug("nazProv:", nazProv);
+                    // log.debug("Object.keys(nazProv)[0]:", JSON.stringify(Object.keys(nazProv)[0]));
+                    const sCountry = ["ITALY", "UNITED STATES", "GREAT BRITAIN", "IRELAND"];
+                    log.debug("nazProv[0]: ITALY", nazProv[0] === "ITALY");
+                    // Problema con la funzione Includes, altrimenti avrei usato quella. Con gli OR fa schifo ma i tempi sono stretti e non posso farlo in modo più elegante. 
+                    if (nazProv[0] === "ITALY" ||
+                        nazProv[0] === "UNITED STATES" ||
+                        nazProv[0] === "GREAT BRITAIN" ||
+                        nazProv[0] === "IRELAND") {
+                        log.debug("Countries Specifici:", sCountry);
+                        rec.setValue({ fieldId: K, value: nazProv[1] });
+                        log.debug({
+                            title: K,
+                            details: rec.getValue({ fieldId: K })
+                        });
+                    } else {
+                        log.debug("Countries Non Specifici:", 'dicitura standard EE');
+                        rec.setValue({ fieldId: K, value: 'EE' });
+                        log.debug({
+                            title: K,
+                            details: rec.getValue({ fieldId: K })
+                        });
+                    }
+                }
+                // Fine eccezione
+                else {
+                    rec.setValue({ fieldId: K, value: F });
+                    log.debug({
+                        title: K,
+                        details: rec.getValue({ fieldId: K })
+                    });
+                }
+
             } else if (JSON.stringify(F).indexOf('{') != -1) {
                 rec.setValue({ fieldId: K, value: F.internalId });
                 // ECCEZIONE VIENE FATTA PER IL CAMREC DATA: ad esso deve essere associata la funzione data
@@ -77,7 +149,7 @@ define(['N/log', 'N/record', 'N/query'],
         function CreateNetSuiteRecord(requestBody, recty) {
             log.debug('Post body', requestBody);
             try {
-            // Cerca l'External ID: e restituisce l'Internal ID
+                // Cerca l'External ID: e restituisce l'Internal ID
                 var Int_ID = cercaID(requestBody.externalid);
 
                 // SONO IN CREAZIONE:
@@ -121,7 +193,7 @@ define(['N/log', 'N/record', 'N/query'],
                             });
 
                             // CICLO SULLE LINEE:
-                            lines.forEach(function(item) {
+                            lines.forEach(function (item) {
                                 // CICLO SUGLI ELEMENTI DELLA SINGOLA LINEA:
                                 for (var lineakey in item) {
                                     log.debug({
@@ -141,7 +213,7 @@ define(['N/log', 'N/record', 'N/query'],
                                             fieldId: lineakey
                                         });
                                         var subLines = item[lineakey];
-                                        subLines.forEach(function(subrec) {
+                                        subLines.forEach(function (subrec) {
                                             for (var subreckey in subrec) {
                                                 log.debug({
                                                     title: subreckey,
@@ -165,7 +237,7 @@ define(['N/log', 'N/record', 'N/query'],
                             });
 
                             // CICLO SULLE LINEE:
-                            lines.forEach(function(item) {
+                            lines.forEach(function (item) {
                                 // CICLO SUGLI ELEMENTI DELLA SINGOLA LINEA:
                                 for (var lineakey in item) {
                                     log.debug({
@@ -183,7 +255,7 @@ define(['N/log', 'N/record', 'N/query'],
                                                 line: 0
                                             });
                                         } else {
-                                        // eslint-disable-next-line block-scoped-var
+                                            // eslint-disable-next-line block-scoped-var
                                             REC.setSublistValue({
                                                 sublistId: key,
                                                 fieldId: lineakey,
@@ -195,14 +267,14 @@ define(['N/log', 'N/record', 'N/query'],
                                     }
                                     // Se invece ho dei subrecords:
                                     else {
-                                    // eslint-disable-next-line block-scoped-var
+                                        // eslint-disable-next-line block-scoped-var
                                         var subrecordInvDetail = REC.getSublistSubrecord({
                                             sublistId: key,
                                             fieldId: lineakey,
                                             line: 0
                                         });
                                         var subLines = item[lineakey];
-                                        subLines.forEach(function(subrec) {
+                                        subLines.forEach(function (subrec) {
                                             for (var subreckey in subrec) {
                                                 log.debug({
                                                     title: subreckey,
@@ -241,14 +313,14 @@ define(['N/log', 'N/record', 'N/query'],
                     log.debug('e.message is defined. Set error to e.message');
                 }
                 //return { error: error, success: false };
-            /* MODIFICA ERRORE: 22/04/2022 */
-            return {
-                error: {
-                    code: e.name,
-                    message: e.message
-                }
-            };
-            
+                /* MODIFICA ERRORE: 22/04/2022 */
+                return {
+                    error: {
+                        code: e.name,
+                        message: e.message
+                    }
+                };
+
             }
         }
 
@@ -260,7 +332,7 @@ define(['N/log', 'N/record', 'N/query'],
      * @since 2015.1
      */
         function doGet(requestParams) {
-        // Sviluppo futuro: il cliente passa un ID e il servizio GET gli restituisce il Json con tutti i dati del record corrispondente
+            // Sviluppo futuro: il cliente passa un ID e il servizio GET gli restituisce il Json con tutti i dati del record corrispondente
         }
 
         /**
@@ -284,7 +356,7 @@ define(['N/log', 'N/record', 'N/query'],
      * @since 2015.2
      */
         function doPost(requestBody) {
-    	var REC = CreateNetSuiteRecord(requestBody, 'customer');
+            var REC = CreateNetSuiteRecord(requestBody, 'customer');
             if (REC.success) {
                 log.debug('REC: ', REC);
                 return REC;
@@ -305,8 +377,8 @@ define(['N/log', 'N/record', 'N/query'],
         }
 
         return {
-        /* 'get': doGet,
-        put: doPut, */
+            /* 'get': doGet,
+            put: doPut, */
             post: doPost/* ,
         'delete': doDelete */
         };
