@@ -1,0 +1,15 @@
+[11:31] Andrea Astarita
+FATTURE ELETTRONICHE COSTA: 
+è necessario creare 2 script separati da richiamare indipendentemente da diversi deployment dello stesso script principale. Ciascuno script si appoggerà ad una diversa SS, una per le invoice e una per le commissioni.
+Ciascuno dei 2 script chiamati avrà a sua volta diversi deployment e ciascuna chiamata andrà ad appoggiarsi sul primo deployment libero. Mano a mano che le chiamate verranno effettuate quelle successive agiranno su elementi successivi della SS di appoggio.
+in modo da agire in parallelo senza sovrapporsi e risparmiando quindi tempo di esecuzione.
+ 
+Soluzione ottimizzata:
+non tocchiamo il parametro che rimane a 700
+creiamo N deployment del secondo script nominati in 2 modi diversi (per le invoice e per le commissioni)
+nel primo script richiamiamo il corretto gruppo di deployments del secondo script sulla base del parametro della SS. Creiamo hard-coded l'array con i deployments che dobbiamo eseguire in base al parametro della SS.
+Le SS shiftando i dati in base ai deployment occupati di ciascuno dei 2 gruppi.
+[11:32] Andrea Astarita
+Questo sistema crea diversi deploymens per il secondo script, quello che viene chiamato.
+In questo modo, se lo script sta già girando e parte la seconda chiamata, non lo trova occupato perché passa sul deployment successivo, partendo dal record N+1 rispetto all’esecuzione precedente (dove N è un numero arbitrario che decideremo con un po’ di buon senso, potrebbe essere 500).
+Le esecuzioni vanno in parallelo e l’una non blocca l’altra.
