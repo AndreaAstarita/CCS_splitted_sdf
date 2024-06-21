@@ -299,6 +299,10 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
                     }
                     else if (recordType === 'customrecord_cseg_dlt_ccs_v_sapi') {
                         var couple = customrecord_cseg_dlt_ccs_v_sapiObj;
+                        log.debug({
+                            title: 'Estrazione external ID customrecord_cseg_dlt_ccs_v_sapi:',
+                            details: customrecord_cseg_dlt_ccs_v_sapiObj
+                        });
                     }
                     else if (recordType === 'vendor' && typeof vendorObj != "undefined") {
                         var couple = vendorObj;
@@ -354,6 +358,7 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
                 }
                 log.debug({
                     title: 'Data inserita nel sistema: ',
+
                     details: rec.getCurrentSublistValue({ sublistId: list, fieldId: K })
                 });
             }
@@ -496,11 +501,11 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
             //2022.07.01 added for performance
             var vendor_ext_id = [];
             var payload = requestBody;
-
             for (var line in payload.item) {
-                log.debug('line:', line);
+
                 if (typeof payload.item[line].custcol_ccs_id_travel_agent != "undefined") {
                     vendor_ext_id.push(payload.item[line].custcol_ccs_id_travel_agent.vendor__externalid);
+
                 }
             }
             log.debug('vendor ext id', vendor_ext_id);
@@ -646,6 +651,7 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
 
                                     // SE NON HO SUBRECORDS:
                                     if (JSON.stringify(item[lineakey]).indexOf('[') == -1) {
+                                        
                                         // CONDIZIONE PER I CAMPI DI TIPO LISTA
                                         var exception_err = testi_liste_date_sub(key, lineakey, item[lineakey], REC, departmentObj, classificationObj, locationObj, customrecord_cseg_dlt_ccs_v_sapiObj, vendorObj);
                                         if (exception_err) {
@@ -733,21 +739,6 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
                 REC.setValue({ fieldId: 'custbody_clu_il_subsectional_dim', value: ilFields[0] });
                 REC.setValue({ fieldId: 'custbody_clu_il_register', value: ilFields[1] });
                 REC.setValue({ fieldId: 'custbody_clu_il_sectional', value: ilFields[2] });
-                
-                /*
-                    arrResult.push(result.getValue({ name: 'custrecord_il_sub_section' }));
-                    arrResult.push(result.getValue({ name: 'custrecord_il_vat_register' }));
-                    arrResult.push(result.getValue({ name: 'custrecord_il_vat_sectional' }));
-                */
-
-
-                log.debug({
-                    title: 'Mapping Location:',
-                    details: 'subsectional_dim: ' + REC.getValue({ fieldId: 'custbody_clu_il_subsectional_dim' }) + ' - register: ' 
-                            + REC.getValue({ fieldId: 'custbody_clu_il_register' }) + ' - sectional: '
-                            + REC.getValue({ fieldId: 'custbody_clu_il_sectional' })
-                });
-
                 // log.debug('REC: ', REC);
                 log.debug({
                     title: 'ENTITY:',
@@ -768,10 +759,6 @@ define(['N/log', 'N/record', 'N/query', 'N/search', 'N/file'],
                 log.error({
                     title: e.name,
                     details: e.message
-                });
-                log.error({
-                    title: 'ERRORE COMLETO',
-                    details: e
                 });
                 var error = {};
                 if (!e.message) {
