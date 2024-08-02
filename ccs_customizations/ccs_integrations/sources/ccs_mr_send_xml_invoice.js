@@ -98,7 +98,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                     id: 'customsearch_xml_invoice_sftp'
                 });
                 var getFilesSearchResults = getFilesSearch.run();
-                getFilesSearchResults.each(function(result) {
+                getFilesSearchResults.each(function (result) {
                     res.idFile.push(result.getValue({ name: 'custbody_clu_il_last_etransaction' }));
                     res.docNumber.push(result.getValue({ name: 'tranid' }));
                     res.vendorPiva.push(result.getValue({ name: 'vatregnumber' }));
@@ -137,161 +137,174 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
          */
         const map = (mapContext) => {
             log.debug('SONO NEL MAPPING:');
-			if (runtime.accountId == '7058462')
-			{
-            var ArrElement = JSON.parse(mapContext.value);
-            log.debug({
-                title: 'ArrElement: ',
-                details: ArrElement
-            });
 
-            /*
-            var valorek = mapContext.key;
-            log.debug({
-                title: 'valorek: ',
-                details: valorek
-            });
-            var ArrElement = mapContext.value;
-            log.debug({
-                title: 'ArrElement: ',
-                details: ArrElement
-            });
-*/
+            // invia i file solo se è in ambiente di produzione: una pracauzione per evitare di inviare i file dall'ambiente di SBX
+            // if (runtime.accountId == '7058462') {
+                var ArrElement = JSON.parse(mapContext.value);
+                log.debug({
+                    title: 'ArrElement: ',
+                    details: ArrElement
+                });
 
-            log.debug('CREA PARAMETRI CONNESSIONE:');
-            HTTPSMODULE = https;
-            SFTPMODULE = sftp;
-            log.debug('BEGIN');
-            var dummyFileId;
-            var dummyFile;
-            var username;
-            var keyId;
-            var passwordGuid;
-            var url;
-            var hostKey;
-            var hostKeyType;
-            var port;
-            var directory;
-            var timeout;
-            //var sftpInboundFolderId;
+                /*
+                var valorek = mapContext.key;
+                log.debug({
+                    title: 'valorek: ',
+                    details: valorek
+                });
+                var ArrElement = mapContext.value;
+                log.debug({
+                    title: 'ArrElement: ',
+                    details: ArrElement
+                });
+                */
 
-            // Get Parameters:
-            var scriptObj = runtime.getCurrentScript();
-            log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_keyid_xml' }));
-            keyId = scriptObj.getParameter({ name: 'custscript_keyid_xml' });
-            log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_passwordGuid_xml' }));
-            passwordGuid = scriptObj.getParameter({ name: 'custscript_passwordGuid_xml' });
-            log.debug({
-                title: 'HOSTKEY parameter: ',
-                details: scriptObj.getParameter({ name: 'custscript_hostkey_xml' })
-            });
-            hostKey = scriptObj.getParameter({ name: 'custscript_hostkey_xml' });
-            log.debug({
-                title: 'HOSTKEYTYPE parameter: ',
-                details: scriptObj.getParameter({ name: 'custscript_hostkeytype_xml' })
-            });
-            hostKeyType = scriptObj.getParameter({ name: 'custscript_hostkeytype_xml' });
-            log.debug('USER parameter: ' + scriptObj.getParameter({ name: 'custscript_username_xml' }));
-            username = scriptObj.getParameter({ name: 'custscript_username_xml' });
-            log.debug('URL parameter: ' + scriptObj.getParameter({ name: 'custscript_url_xml' }));
-            url = scriptObj.getParameter({ name: 'custscript_url_xml' });
-            log.debug('PORT parameter: ' + scriptObj.getParameter({ name: 'custscript_port_xml' }));
-            port = scriptObj.getParameter({ name: 'custscript_port_xml' });
-            log.debug('DIRECTORY parameter: ' + scriptObj.getParameter({ name: 'custscript_directory_in_xml' }));
-            directory = scriptObj.getParameter({ name: 'custscript_directory_in_xml' });
-            log.debug('TIMEOUT parameter: ' + scriptObj.getParameter({ name: 'custscript_timeout_xml' }));
-            timeout = scriptObj.getParameter({ name: 'custscript_timeout_xml' });
-            //log.debug('sftp inbound folder id: ' + scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_xml' }));
-            //sftpInboundFolderId = scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_xml' });
+                log.debug('CREA PARAMETRI CONNESSIONE:');
+                HTTPSMODULE = https;
+                SFTPMODULE = sftp;
+                log.debug('BEGIN');
+                var dummyFileId;
+                var dummyFile;
+                var username;
+                var keyId;
+                var passwordGuid;
+                var url;
+                var hostKey;
+                var hostKeyType;
+                var port;
+                var directory;
+                var timeout;
+                //var sftpInboundFolderId;
 
-            var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
-            log.audit({
-                title: 'Connection',
-                details: 'CREATED'
-            });
+                // Get Parameters:
+                var scriptObj = runtime.getCurrentScript();
+                log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_keyid_xml' }));
+                keyId = scriptObj.getParameter({ name: 'custscript_keyid_xml' });
+                log.debug('GUID parameter: ' + scriptObj.getParameter({ name: 'custscript_passwordGuid_xml' }));
+                passwordGuid = scriptObj.getParameter({ name: 'custscript_passwordGuid_xml' });
+                log.debug({
+                    title: 'HOSTKEY parameter: ',
+                    details: scriptObj.getParameter({ name: 'custscript_hostkey_xml' })
+                });
+                hostKey = scriptObj.getParameter({ name: 'custscript_hostkey_xml' });
+                log.debug({
+                    title: 'HOSTKEYTYPE parameter: ',
+                    details: scriptObj.getParameter({ name: 'custscript_hostkeytype_xml' })
+                });
+                hostKeyType = scriptObj.getParameter({ name: 'custscript_hostkeytype_xml' });
+                log.debug('USER parameter: ' + scriptObj.getParameter({ name: 'custscript_username_xml' }));
+                username = scriptObj.getParameter({ name: 'custscript_username_xml' });
+                log.debug('URL parameter: ' + scriptObj.getParameter({ name: 'custscript_url_xml' }));
+                url = scriptObj.getParameter({ name: 'custscript_url_xml' });
+                log.debug('PORT parameter: ' + scriptObj.getParameter({ name: 'custscript_port_xml' }));
+                port = scriptObj.getParameter({ name: 'custscript_port_xml' });
+                log.debug('DIRECTORY parameter: ' + scriptObj.getParameter({ name: 'custscript_directory_in_xml' }));
+                directory = scriptObj.getParameter({ name: 'custscript_directory_in_xml' });
+                log.debug('TIMEOUT parameter: ' + scriptObj.getParameter({ name: 'custscript_timeout_xml' }));
+                timeout = scriptObj.getParameter({ name: 'custscript_timeout_xml' });
+                //log.debug('sftp inbound folder id: ' + scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_xml' }));
+                //sftpInboundFolderId = scriptObj.getParameter({ name: 'custscript_sftpinboundfolderid_xml' });
 
-            var idFile = ArrElement.values.custbody_clu_il_last_etransaction.value;
-            log.audit({
-                title: 'idFile to upload: ',
-                details: idFile
-            });
-            var fileToUpload = file.load(
-                {
-                    id: idFile
+                var sftpConnection = getSFTPConnection(username, keyId, url, hostKey, hostKeyType, port, directory, timeout);
+                log.audit({
+                    title: 'Connection',
+                    details: 'CREATED'
+                });
+
+                // Componenti del log:
+                var docNum = ArrElement.values.tranid;
+                var intId = ArrElement.values.internalid.value;
+
+                var idFile = ArrElement.values.custbody_clu_il_last_etransaction.value;
+                log.audit({
+                    title: 'idFile to upload: ',
+                    details: idFile
+                });
+                var fileToUpload = file.load(
+                    {
+                        id: idFile
+                    }
+                );
+
+                log.debug({
+                    title: 'fileToUpload: ',
+                    details: fileToUpload
+                });
+                try {
+                    // Copy, Rename and Upload files:
+                    var copyFile = file.copy({
+                        id: parseInt(idFile, 10),
+                        folder: TEMPFOLDER,
+                        conflictResolution: file.NameConflictResolution.RENAME_TO_UNIQUE
+                    });
+                } catch (e) {
+                    log.debug({
+                        title: e.name,
+                        details: e.message
+                    });
                 }
-            );
+                // Create new file name:
+                try {
+                    let dateArray = ArrElement.values.trandate.split('/');
+                    let newFileName = ArrElement.values.internalid.value
+                        + '_' + ArrElement.values.tranid.replaceAll('/', '-') // we need to remove che backslash in order to send files to remote repository
+                        /* commentato 2022.04.11
+                        + '_' + ArrElement.values['"externalid"']
+                        + '_' + ArrElement.values['"vatregnumber.vendor"']
+                        + '_' + dateArray[2] + dateArray[1]
+                        */
+                        ;
 
-            log.debug({
-                title: 'fileToUpload: ',
-                details: fileToUpload
-            });
-            try {
-                // Copy, Rename and Upload files:
-                var copyFile = file.copy({
-                    id: parseInt(idFile, 10),
-                    folder: TEMPFOLDER,
-                    conflictResolution: file.NameConflictResolution.RENAME_TO_UNIQUE
-                });
-            } catch (e) {
-                log.debug({
-                    title: e.name,
-                    details: e.message
-                });
-            }
-            // Create new file name:
-            try {
-                let dateArray = ArrElement.values.trandate.split('/');
-                let newFileName = ArrElement.values.internalid.value
-                    + '_' + ArrElement.values.tranid.replaceAll('/', '-') // we need to remove che backslash in order to send files to remote repository
-                    /* commentato 2022.04.11
-                    + '_' + ArrElement.values['"externalid"']
-                    + '_' + ArrElement.values['"vatregnumber.vendor"']
-                    + '_' + dateArray[2] + dateArray[1]
-                    */
-                    ;
-
-                copyFile.name = newFileName + '.xml';
-                log.debug({
-                    title: 'Nuovo nome:',
-                    details: copyFile.name
-                });
-                var fileId = copyFile.save();
-                // End copy and Remane
-                log.debug({
-                    title: 'id copy file:',
-                    details: fileId
-                });
-            } catch (e) {
-                log.debug({
-                    title: e.name,
-                    details: e.message
-                });
-            }
-
-            // Load file Renamed:
-            var fileToUploadRenamed = file.load(
-                {
-                    id: fileId
+                    copyFile.name = newFileName + '.xml';
+                    log.debug({
+                        title: 'Nuovo nome:',
+                        details: copyFile.name
+                    });
+                    var fileId = copyFile.save();
+                    // End copy and Remane
+                    log.debug({
+                        title: 'id copy file:',
+                        details: fileId
+                    });
+                } catch (e) {
+                    log.debug({
+                        title: e.name,
+                        details: e.message
+                    });
                 }
-            );
+
+                // Load file Renamed:
+                var fileToUploadRenamed = file.load(
+                    {
+                        id: fileId
+                    }
+                );
                 // Upload File renamed:
-            try {
-                sftpConnection.upload({
-                    file: fileToUploadRenamed,
-                    replaceExisting: true
-                });
-            } catch (e) {
-                log.error({
-                    title: 'Exception uploading file id: ' + ArrElement,
-                    details: e
-                });
-            }
-            //delete file in temp folder after upload
+                try {
+                    sftpConnection.upload({
+                        file: fileToUploadRenamed,
+                        replaceExisting: true
+                    });
+                    log.audit({
+                        title: 'File uploaded:<br>Document Number:<br>Internal Id:',
+                        details: fileToUploadRenamed + '<br>' + docNum + '<br>' + intId
+                    });
+                } catch (e) {
+                    log.error({
+                        title: 'Exception uploading file id: ' + ArrElement,
+                        details: e
+                    });
+                    log.error({
+                        title: 'File NOT uploaded:<br>Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
+                        details: fileToUploadRenamed + '<br>' + docNum + '<br>' + intId
+                    });
+                }
+                //delete file in temp folder after upload
                 file.delete({
                     id: fileId
                 });
-			}//if
-                
+            // }//if
+
         };
 
         /**
