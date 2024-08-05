@@ -159,7 +159,8 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
          */
         const map = (mapContext) => {
             log.debug('SONO NEL MAPPING:');
-            if (runtime.accountId == '7058462') {
+             // invia i file solo se è in ambiente di produzione: una pracauzione per evitare di inviare i file dall'ambiente di SBX
+            // if (runtime.accountId == '7058462') {
                 var ArrElement = JSON.parse(mapContext.value);
                 log.debug({
                     title: 'ArrElement: ',
@@ -254,6 +255,14 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                     details: 'CREATED'
                 });
 
+                // Componenti del log:
+                var docNum = ArrElement['Document Number'];
+                var intId = ArrElement['internalId'];
+                log.debug({
+                    title: 'docNum',
+                    details: docNum
+                });
+
                 var idFile = ArrElement.idFile;
                 log.audit({
                     title: 'idFile to upload: ',
@@ -311,17 +320,25 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         file: fileToUploadRenamed,
                         replaceExisting: true
                     });
+                    log.audit({
+                        title: 'Document Number UPLOADED:<br>Internal Id UPLOADED:',
+                        details: docNum + '<br>' + intId
+                    });
                 } catch (e) {
                     log.error({
                         title: 'Exception uploading file id: ' + ArrElement,
                         details: e
+                    });
+                    log.error({
+                        title: 'Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
+                        details: docNum + '<br>' + intId
                     });
                 }
                 //delete file in temp folder after upload
                 file.delete({
                     id: fileId
                 });
-            } //if
+            //} //if
 
         };
 

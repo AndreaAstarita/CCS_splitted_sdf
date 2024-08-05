@@ -286,8 +286,8 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         replaceExisting: true
                     });
                     log.audit({
-                        title: 'File uploaded:<br>Document Number:<br>Internal Id:',
-                        details: fileToUploadRenamed + '<br>' + docNum + '<br>' + intId
+                        title: 'Document Number UPLOADED:<br>Internal Id UPLOADED:',
+                        details: docNum + '<br>' + intId
                     });
                 } catch (e) {
                     log.error({
@@ -295,8 +295,8 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         details: e
                     });
                     log.error({
-                        title: 'File NOT uploaded:<br>Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
-                        details: fileToUploadRenamed + '<br>' + docNum + '<br>' + intId
+                        title: 'Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
+                        details: docNum + '<br>' + intId
                     });
                 }
                 //delete file in temp folder after upload
