@@ -37,6 +37,11 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
         }
         const getInputData = (inputContext) => {
             log.debug('getInputData', 'INIZIO');
+            var scriptObj = runtime.getCurrentScript();
+            var idFatture = scriptObj.getParameter({ name: 'custscript_id_fatture_non_inviate' });
+            log.debug('idFatture', idFatture);
+            var idFattureArr = idFatture.split(',');
+            log.debug('idFattureArr', idFattureArr);
 
             try {
                 var transactionSearchObj = search.create({
@@ -57,115 +62,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                             // elimino la condizione sulle date perchè tanto è una estrazione puntuale
                             // ["systemnotes.date", "within", "01/08/2024 0:00", "06/08/2024 23:59"],
                             // "AND",
-                            ["internalid", "anyof",
-                                "3200158",
-                                "3201533",
-                                "3201544",
-                                "3201556",
-                                "3201667",
-                                "3201673",
-                                "3201561",
-                                "3201545",
-                                "3201557",
-                                "3201668",
-                                "3195382",
-                                "3195524",
-                                "3195385",
-                                "3195530",
-                                "3195534",
-                                "3195566",
-                                "3195866",
-                                "3195568",
-                                "3195570",
-                                "3195872",
-                                "3195574",
-                                "3195876",
-                                "3195878",
-                                "3195579",
-                                "3195582",
-                                "3195584",
-                                "3195586",
-                                "3195592",
-                                "3195594",
-                                "3195912",
-                                "3195805",
-                                "3195811",
-                                "3195813",
-                                "3195818",
-                                "3201529",
-                                "3201548",
-                                "3201554",
-                                "3201560",
-                                "3195261",
-                                "3195263",
-                                "3195265",
-                                "3195267",
-                                "3195269",
-                                "3195361",
-                                "3195271",
-                                "3195461",
-                                "3195363",
-                                "3195273",
-                                "3195463",
-                                "3195275",
-                                "3195465",
-                                "3195467",
-                                "3195469",
-                                "3195365",
-                                "3195471",
-                                "3195367",
-                                "3195477",
-                                "3195479",
-                                "3195277",
-                                "3195483",
-                                "3195279",
-                                "3195491",
-                                "3195281",
-                                "3195495",
-                                "3195369",
-                                "3195499",
-                                "3195501",
-                                "3195283",
-                                "3195285",
-                                "3195562",
-                                "3195371",
-                                "3195373",
-                                "3195505",
-                                "3195375",
-                                "3195377",
-                                "3195564",
-                                "3195507",
-                                "3195509",
-                                "3195379",
-                                "3195511",
-                                "3195513",
-                                "3195663",
-                                "3195515",
-                                "3195517",
-                                "3195519",
-                                "3195521",
-                                "3195381",
-                                "3195523",
-                                "3195527",
-                                "3195529",
-                                "3195533",
-                                "3195537",
-                                "3195539",
-                                "3195867",
-                                "3195571",
-                                "3195665",
-                                "3195576",
-                                "3195578",
-                                "3195898",
-                                "3195900",
-                                "3195902",
-                                "3195904",
-                                "3195916",
-                                "3195815",
-                                "3195817",
-                                "3201562",
-                                "3201549",
-                                "3201670"]
+                            ["internalid", "anyof", idFattureArr]
                         ],
                     columns:
                         [
@@ -182,7 +79,15 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                         ]
                 });
                 // var searchResultCount = transactionSearchObj.runPaged().count;
-                var resSS = SS_MODULE.ssResults(transactionSearchObj, [])
+                var resSS = SS_MODULE.ssResults(transactionSearchObj, []);
+                if (resSS === 0) {
+                    // Create an error object and throw it
+                    throw error.create({
+                        name: 'ERRORE ESECUZIONE DELLA SEARCH:',
+                        message: e.message,
+                        notifyOff: false
+                    });
+                }
             } catch (error) {
                 log.error({
                     title: 'errore SS:',

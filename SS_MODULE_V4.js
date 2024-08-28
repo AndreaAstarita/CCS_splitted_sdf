@@ -60,8 +60,13 @@ define(["N/search"], function (search) {
 
     var searchResultCount = itemSearchObj.runPaged().count;
     log.debug("itemSearchObj result count", searchResultCount);
+    try {
+      var resultSet = itemSearchObj.run();
+    } catch (e) {
+      log.error("Errore SS_MODULE_V4", e);
+      return 0;
+    }
 
-    var resultSet = itemSearchObj.run();
 
     // now take the first portion of data.
     var currentRange = resultSet.getRange({
