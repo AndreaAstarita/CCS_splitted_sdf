@@ -65,7 +65,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
                 }
                 start += 1000;
             }
-        } while (partialResults && partialResults.length >= 1000 && aResults.length < 10000); // parametro a 10000 da standard Deloitte. Ripristinarlo al valore iniziale!!
+        } while (partialResults && partialResults.length >= 1000 && aResults.length < 30000); // parametro a 10000 da standard Deloitte. Ripristinarlo al valore iniziale!!
 
         return aResults;
     }
