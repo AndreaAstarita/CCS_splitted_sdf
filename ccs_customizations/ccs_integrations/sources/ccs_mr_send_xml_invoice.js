@@ -73,6 +73,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                     title: 'Exception in getSFTPConnection: ',
                     details: exception
                 });
+                return exception;
             }
         }
         function EuropeoAnglosassone(dataSearch) {
@@ -291,8 +292,8 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                     });
                 } catch (e) {
                     log.error({
-                        title: 'Exception uploading file id: ' + ArrElement,
-                        details: e
+                        title: 'Exception uploading Invoice id: ' + intId,
+                        details: 'Errore: '+e+' <br>Connessione: '+ sftpConnection
                     });
                     log.error({
                         title: 'Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
