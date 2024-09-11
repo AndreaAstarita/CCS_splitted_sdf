@@ -529,12 +529,30 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                     title: 'Logs:',
                     details: element
                 });
+                var el = JSON.parse(element);
+                log.debug({
+                    title: 'el.autoInvoiceId:',
+                    details: el.autoInvoiceId
+                });
+                log.debug({
+                    title: 'JSON.stringify(el.errori):',
+                    details: JSON.stringify(el.errori)
+                });
+                log.debug({
+                    title: 'JSON.stringify(el.campiTestata):',
+                    details: JSON.stringify(el.campiTestata)
+                });
+                log.debug({
+                    title: 'JSON.stringify(el.campiLinea):',
+                    details: JSON.stringify(el.campiLinea)
+                });
+
                 // ATTENZIONE: OGNI ELEMENTO DI DATI DEVE ESSERE UN ARRAY
                 dati.push([
-                    { label: 'Errori', value: JSON.stringify(element.errori) },
-                    { label: 'ID Autoinvoice', value: element.autoInvoiceId },
-                    { label: 'Campi Testata', value: JSON.stringify(element.campiTestata) },
-                    { label: 'Campi Linea', value: JSON.stringify(element.campiLinea) }
+                    { label: 'Errori', value: JSON.stringify(el.errori) },
+                    { label: 'ID Autoinvoice', value: el.autoInvoiceId },
+                    { label: 'Campi Testata', value: JSON.stringify(el.campiTestata) },
+                    { label: 'Campi Linea', value: JSON.stringify(el.campiLinea) }
                 ]);
                 return true;
             });
