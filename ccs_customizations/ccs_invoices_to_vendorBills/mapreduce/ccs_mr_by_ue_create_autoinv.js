@@ -4,11 +4,11 @@
  * @NApiVersion 2.1
  * @NScriptType MapReduceScript
  */
-define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
+define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format', 'N/file'],
     /**
      * @param {log} log
      */
-    (log, runtime, record, search, format,file) => {
+    (log, runtime, record, search, format, file) => {
         /**
          * Defines the function that is executed at the beginning of the map/reduce process and generates the input data.
          * @param {Object} inputContext
@@ -21,7 +21,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
          * @returns {Array|Object|Search|ObjectRef|File|Query} The input data to use in the map/reduce process
          * @since 2015.2
          */
-        
+
         var totalRecordsProcessed = [];
         var errorCreaInvoice;
 
@@ -181,7 +181,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
          * @since 2015.2
          */
         const map = (mapContext) => {
-
+            var logObj = {};
             var data = JSON.parse(mapContext.value); //read the data
             log.audit({
                 title: 'MAP: data:',
@@ -240,20 +240,21 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                     });
                     let tDate = vendorBillRecord.getValue('trandate');
                     let internalId = vendorBillRecord.id;
-                    let tranid = vendorBillRecord.getValue('tranid');
-                    let travelAgent = vendorBillRecord.getValue('entity');
+                    var tranid = vendorBillRecord.getValue('tranid');
+                    var travelAgent = vendorBillRecord.getValue('entity');
 
                     log.debug({
                         title: 'travelAgent:',
                         details: travelAgent
                     });
-
+                    logObj.travelAgent = travelAgent; // Assegno questa info da mostrare nel log
                     // Search for the right client:
                     let extIdVendor = searchExtTravelAgent(travelAgent);
                     log.debug({
                         title: 'extIdVendor:',
                         details: extIdVendor
                     });
+                    logObj.extIdVendor = extIdVendor;
                     let customerId = searchIntCustomer(extIdVendor);
                     log.debug({
                         title: 'customerId:',
@@ -263,7 +264,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                     recInvoiceTot.setValue('customform', formId);
                     recInvoiceTot.setValue('entity', customerId);
                     //added 22.07.2022
-
+                    logObj.customerId = recInvoiceTot.getValue('entity');
                     //added 2022.06.27
                     recInvoiceTot.setValue('custbody_clu_il8', '1');
                     //end
@@ -292,6 +293,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                         title: 'sectional:',
                         details: sectional
                     });
+                    logObj.sectional = sectional;
                     log.debug({
                         title: 'secAutoIN:',
                         details: secAutoIN
@@ -325,7 +327,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                         title: 'SUB SEZIONALE ASSEGNATO:',
                         details: recInvoiceTot.getValue('custbody_clu_il_subsectional_dim')
                     });
-
+                    logObj.subSectional = recInvoiceTot.getValue('custbody_clu_il_subsectional_dim');
                     log.debug({
                         title: 'ho creato i campi testata InvoiceTot'
                     });
@@ -423,49 +425,29 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                         title: 'Errore:',
                         details: errorCreaInvoice
                     });
-                    // Report errore da passare al summarize:
-                    totalRecordsProcessed.push({
-                        errori: errorCreaInvoice,
-                        autoInvoiceId: '-' + recInvoiceTotId + '-',
-                        campiTestata: [recInvoiceTot.getValue('custbody_clu_il_sectional'), recInvoiceTot.getValue('custbody_clu_il_subsectional_dim')],
-                        campiLinea: []
-                    });
-                    log.debug({
-                        title: 'totalRecordsProcessed:',
-                        details: totalRecordsProcessed
-                    });
+
+                    // Creazione del log:
+                    logObj.docNumber = tranid;
+                    logObj.errori = errorCreaInvoice;
+                    logObj.autoInvoiceId = '-' + recInvoiceTotId + '-';
+
                     mapContext.write({
                         key: recIdVendor,
-                        value: {
-                            errori: errorCreaInvoice,
-                            autoInvoiceId: '-' + recInvoiceTotId + '-',
-                            campiTestata: [recInvoiceTot.getValue('custbody_clu_il_sectional'), recInvoiceTot.getValue('custbody_clu_il_subsectional_dim')],
-                            campiLinea: []
-                        }
+                        value: logObj
                     });
                 } catch (e) {
                     log.error({
                         title: 'Non riesco ad inserire il riferimento sulla Bill:',
                         details: e
                     });
-                    totalRecordsProcessed.push({
-                        errori: errorCreaInvoice + ' - ' + e,
-                        autoInvoiceId: '-' + recInvoiceTotId + '-',
-                        campiTestata: [recInvoiceTot.getValue('custbody_clu_il_sectional'), recInvoiceTot.getValue('custbody_clu_il_subsectional_dim')],
-                        campiLinea: []
-                    });
-                    log.debug({
-                        title: 'totalRecordsProcessed:',
-                        details: totalRecordsProcessed
-                    });
+
+                    logObj.docNumber = tranid;
+                    logObj.errori = errorCreaInvoice + ' - ' + e;
+                    logObj.autoInvoiceId = '-' + recInvoiceTotId + '-';
+
                     mapContext.write({
                         key: recIdVendor,
-                        value: {
-                            errori: errorCreaInvoice + ' - ' + e,
-                            autoInvoiceId: '-' + recInvoiceTotId + '-',
-                            campiTestata: [recInvoiceTot.getValue('custbody_clu_il_sectional'), recInvoiceTot.getValue('custbody_clu_il_subsectional_dim')],
-                            campiLinea: []
-                        }
+                        value: logObj
                     }); //1719544 1720110
                 }
             } // END CONDITION IVA REGISTER
@@ -475,7 +457,7 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                     details: ivaRegister
                 });
             }
-         
+
         };
 
         /**
@@ -521,7 +503,9 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                 title: 'summaryContext.mapSummary',
                 details: summaryContext.mapSummary
             });
-            const testata = ['Errori', 'ID Autoinvoice', 'Campi Testata', 'Campi Linea'];
+            const testata = ['Vendor Bill ID', 'Document Number', 'Errori', 'ID Autoinvoice',
+                'Travel Agent', 'Ext Vendor ID', 'Customer ID', 'Sectional', 'SubSectional'];
+
             const dati = [];
             // Passaggio diretto:
             summaryContext.output.iterator().each(function (key, element) {
@@ -529,30 +513,19 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                     title: 'Logs:',
                     details: element
                 });
-                var el = JSON.parse(element);
-                log.debug({
-                    title: 'el.autoInvoiceId:',
-                    details: el.autoInvoiceId
-                });
-                log.debug({
-                    title: 'JSON.stringify(el.errori):',
-                    details: JSON.stringify(el.errori)
-                });
-                log.debug({
-                    title: 'JSON.stringify(el.campiTestata):',
-                    details: JSON.stringify(el.campiTestata)
-                });
-                log.debug({
-                    title: 'JSON.stringify(el.campiLinea):',
-                    details: JSON.stringify(el.campiLinea)
-                });
-
+                var el = JSON.parse(element); // IMPORTANTE: DEVO FARE IL PARSING DEL JSON, altrimenti non può essere scompattato.
+                
                 // ATTENZIONE: OGNI ELEMENTO DI DATI DEVE ESSERE UN ARRAY
                 dati.push([
+                    { label: 'Vendor Bill ID', value: key },
+                    { label: 'Document Number', value: el.docNumber },
                     { label: 'Errori', value: JSON.stringify(el.errori) },
                     { label: 'ID Autoinvoice', value: el.autoInvoiceId },
-                    { label: 'Campi Testata', value: JSON.stringify(el.campiTestata) },
-                    { label: 'Campi Linea', value: JSON.stringify(el.campiLinea) }
+                    { label: 'Travel Agent', value: el.travelAgent },
+                    { label: 'Ext Vendor ID', value: el.extIdVendor},
+                    { label: 'Customer ID', value: el.customerId},
+                    { label: 'Sectional', value: el.sectional},
+                    { label: 'SubSectional', value: el.subSectional}
                 ]);
                 return true;
             });
@@ -560,24 +533,16 @@ define(['N/log', 'N/runtime', 'N/record', 'N/search', 'N/format','N/file'],
                 title: 'dati è un array?',
                 details: Array.isArray(dati)
             });
-            // for (let index = 0; index < totalRecordsProcessed.length; index++) {
-            //     const element = totalRecordsProcessed[index];
-            //     dati.push(
-            //         { label: "Errori", value: element.errori },
-            //         { label: "ID Autoinvoice", value: element.autoInvoiceId },
-            //         { label: "Campi Testata", value: element.campiTestata },
-            //         { label: "Campi Linea", value: element.campiLinea }
-            //     );
-            // }
             const separatore = ';';
             var reportLogCSV = creaCSV(testata, dati, separatore);
             log.debug({
                 title: 'reportLogCSV',
                 details: reportLogCSV
             });
+            var datetimeNow = (new Date().toUTCString()).replaceAll(" ", "_");
             try {
                 var csvFile = file.create({
-                    name: 'SCRIPT_LOG_ccs_mr_ue_create_autoinv_' + (new Date().toLocaleDateString("en-US")) + '.csv',
+                    name: 'SCRIPT_LOG_ccs_mr_ue_create_autoinv_' + datetimeNow + '.csv',
                     fileType: file.Type.CSV,
                     contents: reportLogCSV,
                     folder: 5195156
