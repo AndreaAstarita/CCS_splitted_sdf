@@ -69,10 +69,10 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 var connectionObj = SFTPMODULE.createConnection(preConnectionObj);
                 return connectionObj;
             } catch (exception) {
-                log.error({
-                    title: 'Exception in getSFTPConnection: ',
-                    details: exception
-                });
+                // log.error({
+                //     title: 'Exception in getSFTPConnection: ',
+                //     details: exception
+                // });
                 return exception;
             }
         }
