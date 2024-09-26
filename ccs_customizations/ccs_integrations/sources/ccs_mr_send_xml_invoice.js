@@ -138,9 +138,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
          */
         const map = (mapContext) => {
             log.debug('SONO NEL MAPPING:');
-
-            // invia i file solo se è in ambiente di produzione: una pracauzione per evitare di inviare i file dall'ambiente di SBX
-            // if (runtime.accountId == '7058462') {
+            if (runtime.accountId == '7058462') {
                 var ArrElement = JSON.parse(mapContext.value);
                 log.debug({
                     title: 'ArrElement: ',
@@ -158,7 +156,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                     title: 'ArrElement: ',
                     details: ArrElement
                 });
-                */
+    */
 
                 log.debug('CREA PARAMETRI CONNESSIONE:');
                 HTTPSMODULE = https;
@@ -293,7 +291,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 } catch (e) {
                     log.error({
                         title: 'Exception uploading Invoice id: ' + intId,
-                        details: 'Errore: '+e+' <br>Connessione: '+ sftpConnection
+                        details: 'Errore: ' + e + ' <br>Connessione: ' + sftpConnection
                     });
                     log.error({
                         title: 'Document Number NOT UPLOADED:<br>Internal Id NOT UPLOADED:',
@@ -304,7 +302,7 @@ define(['N/file', 'N/https', 'N/sftp', 'N/search', 'N/record', 'N/runtime', 'N/t
                 file.delete({
                     id: fileId
                 });
-            // }//if
+            }//if
 
         };
 
