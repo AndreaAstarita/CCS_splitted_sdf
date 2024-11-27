@@ -141,7 +141,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
                 details: error
             });
         }
-        
+
     }
 
     function reduce(context) {
@@ -155,6 +155,35 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
 
         var csv = context.key + context.values.join("\r\n");
         var today = new Date();
+        
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');  // adds leading zero if needed
+        const day = String(today.getDate()).padStart(2, '0');         // adds leading zero if needed
+        
+        // Example output: year = "2024", month = "01", day = "05"
+        
+        // Create the sub-folder of logs:
+        var folderRecord  = record.create({
+            type: record.Type.FOLDER
+        });
+        // Set folder name
+        folderRecord.setValue({
+            fieldId: 'name',
+            value: year+'-'+month+'-'+day
+        });
+
+        // Set parent folder if specified
+
+        folderRecord.setValue({
+            fieldId: 'parent',
+            value: TEMPFOLDER
+        });
+
+
+        // Save the folder
+        const folderId = folderRecord.save();
+        // Fine creazione sub-folder: ora ci inserisco il file di log
+
         var fileCSV = file.create({
             name: 'Rapporto_Pulizia_Anagrafiche_' + today + '.csv',
             fileType: file.Type.CSV,
@@ -163,7 +192,7 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
         var scriptObj = runtime.getCurrentScript();
         var TEMPFOLDER = scriptObj.getParameter({ name: 'custscript_tempfolder' });
 
-        fileCSV.folder = TEMPFOLDER;
+        fileCSV.folder = folderId;
         // Save the file
         var idFileCSV = fileCSV.save();
         log.audit({
@@ -171,10 +200,11 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
             details: idFileCSV
         });
         // REcupero il pdf:
+        /*
         var fileCSVLoad = file.load({
             id: idFileCSV
         });
-        /*
+        
         try{
             EmailRiepilogo(fileCSVLoad);
             log.audit({
