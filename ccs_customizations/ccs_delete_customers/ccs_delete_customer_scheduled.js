@@ -97,7 +97,6 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
         }
         catch
         (ex) {
-            errorLog = ex;
             log.error({
                 title: 'map: error delete Customer with ID ' + data.internalIdCustomer,
                 details: ex
@@ -152,45 +151,75 @@ define(['N/format', 'N/search', 'N/log', 'N/runtime', 'N/record', 'N/file', 'N/e
             title: context.key,
             details: context.values
         });
-
+        var scriptObj = runtime.getCurrentScript();
+        var TEMPFOLDER = scriptObj.getParameter({ name: 'custscript_tempfolder' });
+        log.debug({
+            title: 'TEMPFOLDER',
+            details: TEMPFOLDER
+        });
         var csv = context.key + context.values.join("\r\n");
         var today = new Date();
-        
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, '0');  // adds leading zero if needed
-        const day = String(today.getDate()).padStart(2, '0');         // adds leading zero if needed
-        
+        try {
+            var year = today.getFullYear();
+            var month = (today.getMonth() + 1).toString();
+            var day = today.getDate().toString();
+
+            // Add leading zeros if needed
+            month = month.length < 2 ? '0' + month : month;
+            day = day.length < 2 ? '0' + day : day;
+
+            log.debug({
+                title: 'day',
+                details: day
+            });
+        } catch (e) {
+            log.error({
+                title: 'Error retrieving dates: ',
+                details: e
+            });
+        }
+
+
+
         // Example output: year = "2024", month = "01", day = "05"
-        
-        // Create the sub-folder of logs:
-        var folderRecord  = record.create({
-            type: record.Type.FOLDER
-        });
-        // Set folder name
-        folderRecord.setValue({
-            fieldId: 'name',
-            value: year+'-'+month+'-'+day
-        });
+        try {
+            // Create the sub-folder of logs:
+            var folderRecord = record.create({
+                type: record.Type.FOLDER
+            });
+            // Set folder name
+            folderRecord.setValue({
+                fieldId: 'name',
+                value: year + '-' + month + '-' + day
+            });
 
-        // Set parent folder if specified
+            // Set parent folder if specified
 
-        folderRecord.setValue({
-            fieldId: 'parent',
-            value: TEMPFOLDER
-        });
+            folderRecord.setValue({
+                fieldId: 'parent',
+                value: TEMPFOLDER
+            });
 
 
-        // Save the folder
-        const folderId = folderRecord.save();
-        // Fine creazione sub-folder: ora ci inserisco il file di log
+            // Save the folder
+            const folderId = folderRecord.save();
+            // Fine creazione sub-folder: ora ci inserisco il file di log
+            log.debug({
+                title: 'folderId',
+                details: folderId
+            });
+        } catch (e) {
+            log.error({
+                title: 'Errore nel recupero delle date: ',
+                details: e
+            });
+        }
 
         var fileCSV = file.create({
             name: 'Rapporto_Pulizia_Anagrafiche_' + today + '.csv',
             fileType: file.Type.CSV,
             contents: csv
         });
-        var scriptObj = runtime.getCurrentScript();
-        var TEMPFOLDER = scriptObj.getParameter({ name: 'custscript_tempfolder' });
 
         fileCSV.folder = folderId;
         // Save the file
